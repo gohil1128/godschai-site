@@ -79,24 +79,28 @@ email: "sip@godschai.com"
 zones:
   saskatoon:
     label: "Saskatoon"
+    tab: "Saskatoon"
     fee: 0
     tax: 0.06
     tax_name: "PST"
     short: "Free delivery"
     how: "We drop it at your door, free, anywhere in Saskatoon."
     when: "Usually within 3 days of your order."
+    when_short: "usually within 3 days"
   canada:
     label: "Anywhere else in Canada"
+    tab: "Rest of Canada"
     fee: 9.99
     free_from: 5
     short: "Canada Post, tracked"
     how: "We ship it by Canada Post Expedited Parcel, with tracking."
     when: "Packed within 2 business days, then usually 2–7 business days in the post."
+    when_short: "2–7 business days"
 
 # The small "Add to your order" box in the cart. It lists every product in
 # _data/premixes.yml that isn't in the cart yet, so a new product appears in
 # it on its own once it's added there (it also needs its Square links).
-upsell_title: "Add to your order"
+upsell_title: "Pairs well with"
 
 # Refunds. days: how long after delivery someone has to ask.
 refund_days: 30

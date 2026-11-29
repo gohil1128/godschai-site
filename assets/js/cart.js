@@ -136,8 +136,11 @@
   }
 
   // ---- render ---------------------------------------------------------
+  var BIN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
   function render() {
     var t = totals(), n = t.n, z = state.z;
+    var hc = root.querySelector('[data-gc-headcount]');
+    if (hc) hc.textContent = n ? '(' + n + ')' : '';
 
     $$('[data-gc-badge]').forEach(function (b) { b.textContent = n; b.hidden = !n; });
     $$('[data-gc-cart-open]').forEach(function (b) {
@@ -145,13 +148,23 @@
     });
 
     root.querySelector('[data-gc-empty]').hidden = !!n;
+    root.querySelector('[data-gc-ship]').hidden = !n;
     root.querySelector('[data-gc-zones]').hidden = !n;
     root.querySelector('[data-gc-foot]').hidden = !n;
     data.blends.forEach(function (k) {
       var q = state.q[k];
       root.querySelector('[data-gc-row="' + k + '"]').hidden = !q;
       root.querySelector('[data-gc-q="' + k + '"]').textContent = q;
-      root.querySelector('[data-gc-less="' + k + '"]').disabled = q <= 0;
+      var less = root.querySelector('[data-gc-less="' + k + '"]');
+      less.disabled = q <= 0;
+      // At one pouch the minus is a bin: it takes the pouch out.
+      var bin = q === 1;
+      if (less._gcBin !== bin) {
+        less._gcBin = bin;
+        less.innerHTML = bin ? BIN : '&minus;';
+        var nm = less.getAttribute('aria-label').replace(/^(One fewer|Remove) /, '');
+        less.setAttribute('aria-label', (bin ? 'Remove ' : 'One fewer ') + nm);
+      }
       root.querySelector('[data-gc-more="' + k + '"]').disabled = q >= data.max;
     });
     // "Add to your order": whatever isn't in the cart yet.
@@ -170,6 +183,7 @@
       input.checked = input.value === z;
       input.closest('.gc-zone').classList.toggle('is-on', input.checked);
     });
+    $$('[data-gc-zone-info]').forEach(function (el) { el.hidden = el.getAttribute('data-gc-zone-info') !== z; });
 
     // Free-shipping progress: the reason to add one more pouch.
     var freeAt = data.free.canada || 0;
@@ -205,10 +219,16 @@
     });
     root.querySelectorAll('[data-gc-up-item] button[data-full]').forEach(function (b) {
       var price = promoOn() ? dollars(saleCents()) : b.getAttribute('data-pair');
-      b.textContent = '+ $' + price;
+      b.textContent = '+ Add $' + price;
       b.setAttribute('aria-label', 'Add ' + b.getAttribute('data-name') + ', $' + price + ' more');
     });
     if (t.saving) root.querySelector('[data-gc-disc]').textContent = '−' + money(t.saving);
+    // One quiet line under the total: what they're saving and why.
+    var saveLine = root.querySelector('[data-gc-saveline]');
+    if (saveLine) {
+      saveLine.hidden = !t.saving;
+      if (t.saving) saveLine.textContent = (promoOn() ? promo.label + ' · ' : 'Pair price · ') + 'you save ' + money(t.saving);
+    }
     root.querySelector('[data-gc-taxrow]').hidden = !t.tax;
     root.querySelector('[data-gc-tax]').textContent = money(t.tax);
     root.querySelector('[data-gc-fee]').textContent = !z ? '—' : t.fee ? money(t.fee) : 'Free';
@@ -331,6 +351,11 @@
   var noteIn = root.querySelector('[data-gc-note]');
   if (noteIn) {
     noteIn.value = state.n || '';
+    var noteBox = root.querySelector('[data-gc-note-d]');
+    if (noteBox) {
+      if (noteIn.value) noteBox.open = true;
+      noteBox.addEventListener('toggle', function () { if (noteBox.open) setTimeout(function () { noteIn.focus(); }, 30); });
+    }
     noteIn.addEventListener('input', function () { state.n = noteIn.value.slice(0, NOTE_MAX); save(); });
   }
   d.addEventListener('keydown', function (e) {
