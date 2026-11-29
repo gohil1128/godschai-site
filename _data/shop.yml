@@ -89,7 +89,7 @@ zones:
     when_short: "usually within 3 days"
   canada:
     label: "Anywhere else in Canada"
-    tab: "Rest of Canada"
+    tab: "Canada"
     fee: 9.99
     free_from: 5
     short: "Canada Post, tracked"
