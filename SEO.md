@@ -1058,9 +1058,27 @@ premixes until the end of Nov 30 (Saskatoon time)**. There is no code to type.
   in `order.js` (and the lines that use it).
 - **Nothing to create in Square.** No coupon is needed.
 
+## Delivery: worked out from the postal code
+
+There's no Saskatoon / Canada choice in the cart. People type their postal code
+in the cart and that decides it:
+
+- **A Saskatoon code** (starting S7H, S7J, S7K, S7L, S7M, S7N, S7P, S7R, S7S, S7T,
+  S7V or S7W) gets **free delivery**, with Saskatchewan PST added.
+- **Any other Canadian code** gets **Canada Post, $9.99** (free on 5+ pouches).
+- The checkout service works it out again from the same code
+  (`checkout/lib/order.js`, `SASKATOON_FSA`), so a page can't get it wrong. The
+  code is also filled in on Square's checkout page for them.
+- **If the address they type on Square doesn't match** (for example a Saskatoon
+  postal code in the cart, then a Calgary address on Square), the new-order email
+  to us starts with "⚠ Check address" and says what to do. Square can't change
+  the delivery fee after the checkout page is made, so this is checked by hand.
+- To add a Saskatoon area, add it to `saskatoon_fsa` in `_data/shop.yml` **and**
+  `SASKATOON_FSA` in `checkout/lib/order.js`.
+
 ## Delivery notes
 
-The cart has an optional **Delivery note** box under "Where's it going?"
+The cart has an optional **Delivery note** (behind "+ Add a delivery note", under the postal code)
 (buzzer code, "leave it at the door"…), up to 200 characters. It's kept with the
 cart and sent with the order. You'll find it:
 

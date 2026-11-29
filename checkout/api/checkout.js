@@ -1,6 +1,6 @@
 // God's Chai — checkout service (Vercel function).
 //
-// The website's cart sends { items: { o: 2, r: 7 }, zone: "canada" } and gets
+// The website's cart sends { items: { o: 2, r: 7 }, postal: "S7K1A1" } and gets
 // back a Square checkout URL for exactly that order. The buyer then pays on
 // Square's own page; no card details ever come near this code.
 //
@@ -46,7 +46,11 @@ export default async function handler(req, res) {
   };
   if (o.fee) checkout_options.shipping_fee = { name: SHIPPING_NAME, charge: { amount: o.fee, currency: 'CAD' } };
 
-  const create = (ord) => fetch(SQUARE, {
+  // Their postal code, already typed in our cart, is filled in on Square's page.
+  const prefill = o.postal ? { buyer_address: { postal_code: o.postal.slice(0, 3) + ' ' + o.postal.slice(3), country: 'CA',
+    ...(o.zoneKey === 'saskatoon' ? { locality: 'Saskatoon', administrative_district_level_1: 'SK' } : {}) } } : null;
+
+  const create = (ord, pre) => fetch(SQUARE, {
     method: 'POST',
     headers: {
       Authorization: 'Bearer ' + token,
@@ -58,12 +62,20 @@ export default async function handler(req, res) {
       description: parts.join(' + ') + ', ' + o.zone.label + (o.shipFree ? ' (free shipping)' : ''),
       order: ord,
       checkout_options,
+      ...(pre ? { pre_populated_data: pre } : {}),
       payment_note: o.note,
     }),
   }).catch(() => null);
 
-  let r = await create(order);
+  let r = await create(order, prefill);
   let data = r ? await r.json().catch(() => null) : null;
+  // If Square ever turns the pre-filled address down, go without it: they
+  // just type it on Square's page.
+  if (prefill && r && r.status === 400) {
+    console.error('square_prefill_retry', data && data.errors && data.errors[0] && data.errors[0].code);
+    r = await create(order, null);
+    data = r ? await r.json().catch(() => null) : null;
+  }
   // A delivery note is carried on the order (metadata + a line note) as well as
   // the payment note. If Square ever turns those order fields down, try once
   // more without them: the note still travels in the payment note, and the
@@ -72,7 +84,7 @@ export default async function handler(req, res) {
     const plain = { ...order, line_items: order.line_items.map(({ note, ...l }) => l) };
     delete plain.metadata;
     console.error('square_note_retry', data && data.errors && data.errors[0] && data.errors[0].code);
-    r = await create(plain);
+    r = await create(plain, null);
     data = r ? await r.json().catch(() => null) : null;
   }
   const url = data && data.payment_link && data.payment_link.url;

@@ -76,6 +76,11 @@ email: "sip@godschai.com"
 # links: the Saskatoon links carry Square's 6% PST; the rest-of-Canada links don't.
 # free_from: orders with at least this many pouches ship free, so their Square
 # links carry no shipping fee.
+# The cart works out the zone from the buyer's postal code: these first three
+# characters (Canada Post's areas for the city of Saskatoon) get free Saskatoon
+# delivery, every other Canadian postal code is "canada". The checkout service
+# checks it again (checkout/lib/order.js, SASKATOON_FSA): change both together.
+saskatoon_fsa: ["S7H", "S7J", "S7K", "S7L", "S7M", "S7N", "S7P", "S7R", "S7S", "S7T", "S7V", "S7W"]
 zones:
   saskatoon:
     label: "Saskatoon"
@@ -95,8 +100,7 @@ zones:
     short: "Canada Post, tracked"
     how: "We ship it by Canada Post Expedited Parcel, with tracking."
     when: "Packed within 2 business days, then usually 2–7 business days in the post."
-    when_short: "2–7 business days"
-    info: "Canada Post, tracked · 2–7 days · free on 5+"
+    when_short: "2–7 days"
 
 # The small "Add to your order" box in the cart. It lists every product in
 # _data/premixes.yml that isn't in the cart yet, so a new product appears in

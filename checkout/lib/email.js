@@ -6,6 +6,7 @@
 // `o` comes from orderSummary() below. Email HTML is old-fashioned on
 // purpose: tables, inline styles, web-safe font fallbacks and images hosted on
 // godschai.com, because that's what Gmail, Outlook and Apple Mail all render.
+import { postalZone } from './order.js';
 
 const SITE = 'https://godschai.com';
 const IMG = {
@@ -37,6 +38,10 @@ export function orderSummary(order, payment) {
   const a = rec.address || payment.shipping_address || {};
   // The payment note starts with the zone ("Saskatoon delivery…" or "Canada Post…").
   const zone = /^\s*saskatoon/i.test(payment.note || '') ? 'saskatoon' : 'canada';
+  // The zone came from the postal code in our cart; the address is what they
+  // typed on Square's page. If those disagree, the owner email says so.
+  const pc = String(a.postal_code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const addrZone = /^[A-Z]\d[A-Z]\d[A-Z]\d$/.test(pc) ? postalZone(pc) : '';
   const noteFromPayment = (String(payment.note || '').split(' · Delivery note: ')[1] || '').trim();
   const ship = (order.service_charges || []).reduce((s, c) => s + ((c.total_money || {}).amount || 0), 0);
   return {
@@ -44,6 +49,7 @@ export function orderSummary(order, payment) {
     receiptUrl: payment.receipt_url || '',
     placedAt: payment.created_at || order.created_at,
     zone,
+    mismatch: addrZone && addrZone !== zone ? addrZone : '',
     firstName: a.first_name || (rec.display_name || '').split(' ')[0] || '',
     lastName: a.last_name || (rec.display_name || '').split(' ').slice(1).join(' ') || '',
     name: rec.display_name || [a.first_name, a.last_name].filter(Boolean).join(' '),
@@ -152,9 +158,15 @@ export function customerEmail(o) {
 export function ownerEmail(o) {
   const items = o.items.map((i) => `${i.qty}× ${i.name}`).join(', ');
   const where = o.zone === 'saskatoon' ? 'Saskatoon delivery' : 'Canada Post';
-  const subject = `New order #${o.receipt}: ${items ? items + ', ' : ''}${money(o.total)} (${where})`;
+  const check = o.mismatch === 'canada'
+    ? `⚠ CHECK THE ADDRESS: this order got free Saskatoon delivery, but the address entered on Square (${o.address.join(', ')}) isn't in Saskatoon. Ship it by Canada Post or ask them about the $9.99.`
+    : o.mismatch === 'saskatoon'
+      ? `Heads up: they paid for Canada Post, but the address is in Saskatoon, so you can drop it off instead.`
+      : null;
+  const subject = `${o.mismatch === 'canada' ? '⚠ Check address · ' : ''}New order #${o.receipt}: ${items ? items + ', ' : ''}${money(o.total)} (${where})`;
   const text = [
     `New website order #${o.receipt}`, '',
+    ...(check ? [check, ''] : []),
     ...(o.items.length
       ? o.items.map((i) => `${i.qty} × ${i.name} — ${money(i.total)}`)
       : ['(Square didn’t send the items just now. They’re on the receipt below and in Square Dashboard → Orders.)']),
