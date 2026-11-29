@@ -83,17 +83,18 @@
   .gc-cart-zones[hidden]{display:none}
   .gc-cart-zones legend{padding:0;margin:0 0 8px;font:400 10.5px 'DM Mono',monospace;letter-spacing:0.14em;text-transform:uppercase;color:var(--gc-muted)}
   /* Delivery: two options side by side, one line under them for the chosen one. */
-  .gc-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:rgba(var(--gc-ink-rgb),0.06)}
-  .gc-cart .gc-zone{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;padding:9px 8px;border:0;border-radius:10px;
-    background:transparent;text-align:center;cursor:pointer;transition:background .2s ease,box-shadow .2s ease}
-  .gc-cart .gc-zone input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-  .gc-cart .gc-zone b{font-size:13.5px;font-weight:600;color:var(--gc-fg3)}
-  .gc-cart .gc-zone em{font-size:12px;color:var(--gc-muted)}
-  .gc-cart .gc-zone.is-on{background:var(--gc-bg2);box-shadow:0 1px 3px rgba(var(--gc-shadow-rgb),0.14)}
-  .gc-cart .gc-zone.is-on b{color:var(--gc-fg)}
-  .gc-cart .gc-zone.is-on em{color:var(--gc-gold-t)}
-  .gc-cart .gc-zone:has(input:focus-visible){outline:2px solid var(--gc-gold-t);outline-offset:1px}
-  .gc-zone-info{margin:7px 2px 0;font-size:12.5px;color:var(--gc-muted)}
+  .gc-seg{display:flex;flex-wrap:wrap;gap:6px 22px}
+  .gc-cart .gc-zone{display:inline-flex;align-items:baseline;gap:7px;margin:0;padding:4px 0;border:0;border-radius:0;background:none;cursor:pointer;
+    font-size:13.5px;color:var(--gc-muted);transition:color .2s ease}
+  .gc-cart .gc-zone input{appearance:none;-webkit-appearance:none;flex:none;width:13px;height:13px;margin:0;border-radius:50%;
+    align-self:center;border:1.5px solid rgba(var(--gc-ink-rgb),0.3);background:transparent;transition:border-color .2s ease,box-shadow .2s ease}
+  .gc-cart .gc-zone input:checked{border-color:var(--gc-gold-t);box-shadow:inset 0 0 0 2.5px var(--gc-bg2),inset 0 0 0 7px var(--gc-gold-t)}
+  .gc-cart .gc-zone input:focus-visible{outline:2px solid var(--gc-gold-t);outline-offset:2px}
+  .gc-cart .gc-zone b{font-weight:500;color:inherit}
+  .gc-cart .gc-zone em{font-style:normal;font-family:'DM Mono',monospace;font-size:12px;color:inherit;opacity:0.85}
+  .gc-cart .gc-zone em::before{content:"· ";font-family:'Hanken Grotesk',sans-serif}
+  .gc-cart .gc-zone.is-on{color:var(--gc-fg);background:none}
+  .gc-zone-info{margin:4px 0 0 20px;font-size:12px;color:var(--gc-muted)}
   .gc-zone-info[hidden]{display:none}
   /* The delivery note sits behind one small link until it's wanted. */
   .gc-note-d{margin:12px 2px 0}
@@ -280,7 +281,7 @@
         {%- endfor %}
         </div>
         {%- for z in shop.zones %}
-        <p class="gc-zone-info" data-gc-zone-info="{{ z[0] }}" hidden>{{ z[1].short }}{% if z[1].free_from %} · free on {{ z[1].free_from }}+ pouches{% endif %} · {{ z[1].when_short | default: z[1].when }}</p>
+        <p class="gc-zone-info" data-gc-zone-info="{{ z[0] }}" hidden>{% if z[1].info %}{{ z[1].info }}{% else %}{{ z[1].short }} · {{ z[1].when_short | default: z[1].when }}{% endif %}</p>
         {%- endfor %}
       {%- comment -%} Optional note for whoever delivers it, behind one small link. Sent with the order
         (assets/js/cart.js → checkout service) and shown in Square and the order emails. {%- endcomment %}
