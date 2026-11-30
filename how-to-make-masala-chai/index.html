@@ -69,7 +69,7 @@ og_alt: "Masala chai poured from a steel pot"
   .gc-bg-cups button:disabled{opacity:0.3;cursor:default}
   .gc-bg-cups output{min-width:2ch;text-align:center;font:500 1.05rem 'DM Mono',monospace;color:var(--gc-fg)}
   .gc-bg-amts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:clamp(20px,3vw,30px) 0 0}
-  .gc-bg-amts>div{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:18px 10px 16px;border-radius:18px;background:var(--tile);
+  .gc-bg-amts>div{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:18px 10px 16px;border-radius:14px;background:var(--tile);
     border:1px solid var(--line)}
   .gc-bg-ic{display:grid;place-items:center;width:72px;height:72px;margin-bottom:10px;color:var(--gc-fg3)}
   .gc-bg-ic svg{width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -166,14 +166,20 @@ og_alt: "Masala chai poured from a steel pot"
   /* 8. the premix */
   .gc-bg-buy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,40px);align-items:center;margin-top:clamp(56px,8vw,96px);
     padding:clamp(18px,3.4vw,32px);border-radius:28px;background:var(--tile);border:1px solid var(--line)}
-  .gc-bg-buy-pic{display:grid;place-items:center;width:clamp(120px,20vw,200px);aspect-ratio:4/5;border-radius:20px;background:rgba(var(--gc-gold-rgb),0.1)}
-  .gc-bg-buy-pic img{width:72%;height:auto;filter:drop-shadow(0 10px 18px rgba(var(--gc-shadow-rgb),0.25))}
+  .gc-bg-buy-pic{display:grid;place-items:center;width:clamp(120px,20vw,200px);aspect-ratio:4/5;border-radius:14px;background:rgba(var(--gc-gold-rgb),0.1)}
+  .gc-bg-buy-pic img{width:72%;height:auto;border-radius:6px;filter:drop-shadow(0 10px 18px rgba(var(--gc-shadow-rgb),0.25))}
   .gc-bg-buy h2{margin:6px 0 0;font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.05}
   .gc-bg-buy p{margin:8px 0 0;max-width:48ch;font-size:14.5px;line-height:1.55;color:var(--gc-fg4)}
   .gc-bg-buy .gc-bg-price{font:400 12px 'DM Mono',monospace;letter-spacing:0.04em;color:var(--gc-fg3)}
   .gc-bg-buy a{display:inline-block;margin-top:16px;padding:12px 22px;border-radius:999px;background:#AE5839;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14.5px}
   .gc-bg-buy a:hover{background:#9E4F31}
 
+  /* Touch screens: the cup stepper and timer buttons get a full-size hit area. */
+  @media (pointer:coarse){
+    .gc-bg-cups button{width:44px;height:44px}
+    .gc-bg-run{position:relative}
+    .gc-bg-run::after{content:"";position:absolute;inset:-6px -4px}
+  }
   @media (max-width:860px){
     .gc-bg-kit{grid-template-columns:1fr}
     .gc-bg-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -184,7 +190,7 @@ og_alt: "Masala chai poured from a steel pot"
      fit one row, and the steps are a tight list with a small video each. */
   @media (max-width:600px){
     .gc-bg{padding-top:92px;padding-bottom:44px}
-    .gc-bg-k{font-size:9.5px;letter-spacing:0.1em}
+    .gc-bg-k{font-size:10.5px;letter-spacing:0.1em}
     .gc-bg-sec{margin-top:36px}
     .gc-bg-sec>h2,.gc-bg-sh legend h2{font-size:1.65rem}
     .gc-bg-lede{margin-top:4px;font-size:13px;line-height:1.45}
@@ -197,15 +203,15 @@ og_alt: "Masala chai poured from a steel pot"
     .gc-bg-calc{margin-top:24px;padding:14px 10px 12px;border-radius:20px}
     .gc-bg-say{gap:8px;font-size:1.35rem}
     .gc-bg-cups{padding:2px}
-    .gc-bg-cups button{width:30px;height:30px}
+    .gc-bg-cups button{width:40px;height:40px}
     .gc-bg-amts{gap:6px;margin-top:12px}
-    .gc-bg-amts>div{padding:10px 4px 9px;border-radius:14px}
+    .gc-bg-amts>div{padding:10px 4px 9px;border-radius:10px}
     .gc-bg-ic{width:38px;height:38px;margin-bottom:5px}
     .gc-bg-ic svg{width:32px;height:32px}
     .gc-bg-ic img{height:38px}
     .gc-bg-amts b{font-size:1.05rem}
-    .gc-bg-amts small{font-size:9.5px}
-    .gc-bg-amts dt{font-size:8.5px;letter-spacing:0.04em;line-height:1.3}
+    .gc-bg-amts small{font-size:10.5px}
+    .gc-bg-amts dt{font-size:10px;letter-spacing:0.02em;line-height:1.3}
     .gc-bg-note{margin-top:8px;font-size:12px}
     .gc-bg-kit{gap:14px;margin-top:20px}
     .gc-bg-tools{margin-top:6px}
@@ -218,8 +224,8 @@ og_alt: "Masala chai poured from a steel pot"
     .gc-bg-sw{aspect-ratio:4/3;margin-bottom:4px;border-radius:12px}
     .gc-bg-tiles label:has(input:checked) .gc-bg-sw{box-shadow:inset 0 -14px 26px rgba(52,24,6,0.22),0 0 0 2px var(--gc-bg),0 0 0 3.5px #AE5839}
     .gc-bg-nm{font-size:12px;line-height:1.2}
-    .gc-bg-min{font-size:10px}
-    .gc-bg-house{margin-top:2px;padding:2px 6px;font-size:8.5px;letter-spacing:0.06em}
+    .gc-bg-min{font-size:10.5px}
+    .gc-bg-house{margin-top:2px;padding:2px 6px;font-size:9.5px;letter-spacing:0.04em}
     .gc-bg-wide,.gc-bg-house-l{display:none}.gc-bg-house-s{display:inline}
     .gc-bg-shnote{margin-top:10px;font-size:12.5px;line-height:1.4}
     /* the steps: a tight list */
@@ -227,13 +233,14 @@ og_alt: "Masala chai poured from a steel pot"
     .gc-bg-steps>li{display:grid;grid-template-columns:92px minmax(0,1fr);border-radius:16px}
     .gc-bg-clip{aspect-ratio:auto;min-height:92px}
     .gc-bg-clip video{position:absolute;inset:0}
-    .gc-bg-no{left:8px;top:7px;font-size:10px}
-    .gc-bg-tag{top:auto;right:auto;left:8px;bottom:7px;font-size:9.5px}
+    .gc-bg-no{left:8px;top:7px;font-size:10.5px}
+    .gc-bg-tag{top:auto;right:auto;left:8px;bottom:7px;font-size:10.5px}
     .gc-bg-body{padding:9px 12px 10px}
     .gc-bg-body h3{font-size:1.05rem}
     .gc-bg-body p{margin-top:3px;font-size:12.5px;line-height:1.4}
     .gc-bg-timer{padding-top:8px}
-    .gc-bg-run{padding:5px 11px}
+    .gc-bg-run{padding:5px 11px;min-height:34px;position:relative}
+    .gc-bg-run::after{content:"";position:absolute;inset:-5px -4px}
     .gc-bg-reset{margin-top:4px}
     .gc-bg-cue{margin-top:4px;font-size:12.5px}
     .gc-bg-fb{margin-top:28px;padding:14px;border-radius:18px}
@@ -244,10 +251,10 @@ og_alt: "Masala chai poured from a steel pot"
     .gc-bg-faq summary{padding:11px 14px;font-size:14px}
     .gc-bg-faq details p{padding:0 14px 12px;font-size:13px}
     .gc-bg-buy{grid-template-columns:96px minmax(0,1fr);gap:14px;margin-top:36px;padding:14px;border-radius:20px}
-    .gc-bg-buy-pic{width:96px;border-radius:14px}
+    .gc-bg-buy-pic{width:96px;border-radius:10px}
     .gc-bg-buy h2{margin-top:2px;font-size:1.4rem}
     .gc-bg-buy p{margin-top:4px;font-size:12.5px;line-height:1.4}
-    .gc-bg-buy a{margin-top:10px;padding:9px 16px;font-size:13.5px}
+    .gc-bg-buy a{margin-top:10px;padding:9px 16px;font-size:13.5px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
   }
   @media (prefers-reduced-motion:reduce){.gc-bg-fill,.gc-bg-sw,.gc-bg-faq summary::after{transition:none}.gc-bg-tiles label:hover .gc-bg-sw{transform:none}}
 </style>

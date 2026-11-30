@@ -94,15 +94,18 @@ og_alt: "Golden samosas in the God's Chai warmer"
   .gc-bk-err{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:rgba(var(--gc-coral-rgb),0.09);border:1px solid rgba(var(--gc-coral-rgb),0.32);
     color:var(--gc-coral-t);font-size:14px;line-height:1.45}
   .gc-bk-err:empty{display:none}
-  .gc-bk-done{margin:16px 0 0;padding:16px;border-radius:16px;background:rgba(var(--gc-gold-rgb),0.08);border:1px solid rgba(var(--gc-gold-rgb),0.35);font-size:14.5px;line-height:1.5;color:var(--gc-fg2)}
+  .gc-bk-done{margin:16px 0 0;padding:16px;border-radius:12px;background:rgba(var(--gc-gold-rgb),0.08);border:1px solid rgba(var(--gc-gold-rgb),0.35);font-size:14.5px;line-height:1.5;color:var(--gc-fg2)}
   .gc-bk-done[hidden]{display:none}
   .gc-bk-done b{color:var(--gc-fg)}
   .gc-bk-done p{margin:0 0 10px}
   .gc-bk-done a{color:var(--gc-gold-t)}
-  .gc-bk-text{margin:10px 0 0;padding:12px;max-height:220px;overflow:auto;border-radius:12px;background:rgba(var(--gc-bg-rgb),0.6);border:1px solid rgba(var(--gc-ink-rgb),0.1);
+  .gc-bk-text{margin:10px 0 0;padding:12px;max-height:220px;overflow:auto;border-radius:6px;background:rgba(var(--gc-bg-rgb),0.6);border:1px solid rgba(var(--gc-ink-rgb),0.1);
     font:400 12.5px/1.5 'DM Mono',monospace;color:var(--gc-fg3);white-space:pre-wrap;word-break:break-word}
   .gc-bk-copy{margin:10px 0 0;padding:9px 16px;border-radius:999px;border:1px solid rgba(var(--gc-gold-rgb),0.6);background:transparent;color:var(--gc-gold-t);
     font:700 13.5px 'Hanken Grotesk',sans-serif;cursor:pointer}
+
+  /* Phones: the +/- buttons get a full 44px to tap. */
+  @media (max-width:760px),(pointer:coarse){.gc-bk-step button{width:44px;height:44px}.gc-bk-step input{min-height:44px}}
 
   /* How it works */
   @media (prefers-reduced-motion:reduce){.gc-bk-step button,.gc-bk-f input,.gc-bk-f textarea{transition:none}}
