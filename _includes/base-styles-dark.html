@@ -123,6 +123,9 @@
   .gc-hit,.gc-more,.gc-tabnext,.gc-pcard-t a,.gc-bf-pill{position:relative}
   .gc-hit::after,.gc-more::after,.gc-tabnext::after,.gc-pcard-t a::after,.gc-bf-pill::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
   .gc-bf-pill{position:fixed}
+  /* The corner pill / "10% off" dot sit over the page's last line: leave room
+     under the footer so Shipping, Refunds and Privacy stay tappable. */
+  body:has(.gc-bf-pill:not([hidden])) footer,body:has(.gc-club-dot:not([hidden])) footer{padding-bottom:68px}
   /* Phones and touch tablets: buttons and links a full 44px to tap. */
   @media (max-width:760px),(pointer:coarse){
     .gc-menubtn{width:44px;height:44px}
