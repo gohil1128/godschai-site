@@ -53,10 +53,10 @@ layout: default
 
 <section class="gc-prod" aria-labelledby="page-h1">
   <div class="gc-prod-pic">
-    {% include img.html base=p.scene ext="jpg" widths="480,960" sizes="(max-width:820px) 92vw, 560px" w="960" h="1200" alt=p.alt priority=true wrap="display:block" style="width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:28px" %}
+    {% include img.html base=p.scene ext="jpg" widths="480,960" sizes="(max-width:820px) 92vw, 560px" w="960" h="1200" alt=p.alt priority=true wrap="display:block" style="width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block" %}
   </div>
   <div>
-    <a href="{{ '/premixes/' | relative_url }}" style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gc-gold-t);text-decoration:none">← Masala chai premix</a>
+    <a href="{{ '/premixes/' | relative_url }}" class="gc-hit" style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gc-gold-t);text-decoration:none">← Masala chai premix</a>
     <h1 id="page-h1">{{ p.name }}</h1>
     <div class="gc-pcard-notes" style="margin-top:12px">{{ p.notes }}</div>
     <p class="gc-prod-lede">{{ p.blurb }}</p>

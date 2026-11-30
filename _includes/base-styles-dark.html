@@ -118,6 +118,22 @@
      Vertical padding grows the hit area without moving anything visually. */
   header nav > div > a{padding:13px 0!important;white-space:nowrap}
   footer .gc-footer-links a{padding:6px 0!important;margin:-3px 0!important;display:inline-block}
+  /* Small text links (and the Black Friday pill) get an invisible 44px-tall
+     hit area, so they're easy to tap without looking any bigger. */
+  .gc-hit,.gc-more,.gc-tabnext,.gc-pcard-t a,.gc-bf-pill{position:relative}
+  .gc-hit::after,.gc-more::after,.gc-tabnext::after,.gc-pcard-t a::after,.gc-bf-pill::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+  .gc-bf-pill{position:fixed}
+  /* Phones and touch tablets: buttons and links a full 44px to tap. */
+  @media (max-width:760px),(pointer:coarse){
+    .gc-menubtn{width:44px;height:44px}
+    footer .gc-footer-links a{display:inline-flex!important;align-items:center;min-height:44px;padding:0!important;margin:0!important}
+    .gc-fl{gap:0 18px;margin-top:10px}
+    .gc-fl-guides{gap:0 14px;margin-top:0}
+    footer .gc-ico{width:44px!important;height:44px!important}
+    form[data-gc-signup] button[type="submit"],.gc-add{min-height:44px}
+    .gc-tab{min-height:44px;box-sizing:border-box}
+  }
+  @media (pointer:coarse){header .gc-nav-ig{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}}
   /* The hot-chai card's panels carry min-width:260/300px, which is wider than a
      320px screen's content box — it forced the card to overflow. */
   @media (max-width:430px){
