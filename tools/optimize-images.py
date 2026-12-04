@@ -83,7 +83,11 @@ PRODUCT = {
     "pouch-masala-front.png": (250, 500),
     "pouch-rose-front.png": (250, 500),
     # Real photos of the two pouches (cropped to the same 4:7 shape as the
-    # renders above); these are what the site shows.
+    # renders above); these are what the site shows. Dec 2026: the front
+    # photos from the pouch shoot (white backdrop, flowers), graded warm and
+    # matte to the site; the scene, offer and "make it at home" pictures and
+    # the og-*.jpg previews are cut from the same graded shots
+    # (pouch-*-back.jpg in _src are the graded backs).
     "pouch-masala-real.jpg": (250, 500),
     "pouch-rose-real.jpg": (250, 500),
 }
