@@ -35,8 +35,11 @@ export const CODES = {
 // `until` is the last moment (Saskatoon time, UTC-6); after it, orders are
 // priced as usual. It replaces the pair price, and any discount code is
 // ignored. Matches `promo` in _data/shop.yml.
-export const SALE = { percent: '25', name: 'Black Friday · 25% off', until: Date.parse('2026-11-30T23:59:59-06:00') };
-const saleOn = () => Date.now() <= SALE.until;
+// No sale running. For one, e.g.:
+// export const SALE = { percent: '25', name: 'Black Friday · 25% off', until: Date.parse('2026-11-30T23:59:59-06:00') };
+// and the matching promo block in _data/shop.yml.
+export const SALE = null;
+const saleOn = () => !!SALE && Date.now() <= SALE.until;
 export const MAX_EACH = 99;
 // The buyer's delivery note from the cart (buzzer code, "leave it at the
 // door"…): one line of plain text, at most this many characters.

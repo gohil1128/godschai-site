@@ -26,8 +26,6 @@ mailchimp:
   f_id: "0099dbe0f0"
   host: "godschai.us9.list-manage.com"
 
-# Season label shown on the menu
-season: "Summer 2026"
 # Year the events in _data/events.yml take place (used to build ISO dates)
 events_year: 2026
 

@@ -77,6 +77,8 @@ heading above has scrolled away. {%- endcomment -%}
 {%- endif %}
 
 {%- assign to = site.data.shop.email -%}
+{%- comment -%} The checkout service also emails enquiries to the shop (checkout/api/enquiry.js). {%- endcomment -%}
+{%- assign enquiry_api = "" -%}{%- if site.data.shop.open and site.data.shop.checkout_api != "" -%}{%- assign enquiry_api = site.data.shop.checkout_api | replace: "/api/checkout", "/api/enquiry" -%}{%- endif -%}
 <style>
   .gc-eq{max-width:1240px;margin:0 auto;padding:clamp(46px,6vw,84px) clamp(18px,4vw,40px) 0;scroll-margin-top:84px}
   .gc-eq form{max-width:640px}
@@ -100,11 +102,14 @@ heading above has scrolled away. {%- endcomment -%}
   .gc-eq-err{min-height:1.2em;margin:4px 0 12px;font-size:14px;color:var(--gc-coral-t)}
   .gc-eq-done{margin:16px 0 0;font-size:14.5px;line-height:1.55;color:var(--gc-fg3)}
   .gc-eq-done[hidden]{display:none}
+  .gc-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+  .gc-eq [hidden]{display:none!important}
 </style>
 <section id="book" class="gc-eq" aria-labelledby="book-h2">
   <h2 id="book-h2" style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(1.9rem,4.4vw,2.8rem);letter-spacing:0;margin:0 0 12px;color:var(--gc-fg)">Check your date</h2>
   <p style="font-size:1.05rem;line-height:1.6;color:var(--gc-fg3);max-width:56ch;margin:0 0 24px">Tell us about the event and we'll reply with whether we're free, a plan and a price. Nothing to pay to ask.</p>
-  <form data-gc-enquiry data-to="{{ to }}" novalidate>
+  <form data-gc-enquiry data-to="{{ to }}" data-api="{{ enquiry_api }}" novalidate>
+    <label class="gc-hp" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
     <div class="gc-eq-2">
       <label><span>Event date</span><input type="date" name="date" required></label>
       <label><span>Rough headcount</span><input type="number" name="guests" min="1" max="5000" inputmode="numeric" placeholder="e.g. 120" required></label>
@@ -127,6 +132,7 @@ heading above has scrolled away. {%- endcomment -%}
     <label><span>Anything else? <small>(optional)</small></span><textarea name="notes" placeholder="Start and finish times, drinks you'd like, samosas…"></textarea></label>
     <p class="gc-eq-err" data-gc-enquiry-err role="alert"></p>
     <button type="submit" class="gc-pill" style="border:0;cursor:pointer;background:#AE5839;color:#FFFFFF;font:600 15px 'Hanken Grotesk',sans-serif;padding:12px 22px;border-radius:999px">Send my enquiry</button>
+    <p class="gc-eq-done" data-gc-enquiry-sent hidden tabindex="-1"><b>Sent. Thank you!</b> We'll reply to your email, usually within a day, with whether we're free, a plan and a price.</p>
     <p class="gc-eq-done" data-gc-enquiry-done hidden tabindex="-1">Your email app should have opened with everything filled in: just press send. Nothing opened? Write to {% if to != "" %}<a href="mailto:{{ to }}" data-gc-enquiry-mailto>{{ to }}</a> or {% endif %}message us on <a href="{{ site.social.instagram }}" target="_blank" rel="noopener">Instagram</a>.</p>
   </form>
 </section>

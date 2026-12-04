@@ -9,12 +9,14 @@ og_alt: "Golden samosas in the God's Chai warmer"
 {%- comment -%}
   Bulk orders: hot chai and samosas for a crowd. What's on offer, the notice
   and the pickup/delivery wording all come from _data/bulk.yml.
-  assets/js/bulk.js runs the form: it checks the request, then opens an email
+  assets/js/bulk.js runs the form: it checks the request, then sends it (checkout/api/enquiry.js), or opens an email
   to the shop (email in _data/shop.yml) with everything filled in. Nothing is
   paid here; the shop replies with a quote and a payment link.
 {%- endcomment -%}
 {%- assign bulk = site.data.bulk -%}
 {%- assign to = site.data.shop.email -%}
+{%- comment -%} The checkout service also emails requests to the shop (checkout/api/enquiry.js). {%- endcomment -%}
+{%- assign enquiry_api = "" -%}{%- if site.data.shop.open and site.data.shop.checkout_api != "" -%}{%- assign enquiry_api = site.data.shop.checkout_api | replace: "/api/checkout", "/api/enquiry" -%}{%- endif -%}
 <style>
   .gc-bk{max-width:1120px;margin:0 auto;padding:clamp(108px,13vh,150px) clamp(16px,4vw,40px) clamp(30px,5vw,56px)}
   .gc-bk-kicker{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gc-coral-t);margin-bottom:14px}
@@ -98,6 +100,7 @@ og_alt: "Golden samosas in the God's Chai warmer"
   .gc-bk-done[hidden]{display:none}
   .gc-bk-done b{color:var(--gc-fg)}
   .gc-bk-done p{margin:0 0 10px}
+  .gc-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
   .gc-bk-done a{color:var(--gc-gold-t)}
   .gc-bk-text{margin:10px 0 0;padding:12px;max-height:220px;overflow:auto;border-radius:6px;background:rgba(var(--gc-bg-rgb),0.6);border:1px solid rgba(var(--gc-ink-rgb),0.1);
     font:400 12.5px/1.5 'DM Mono',monospace;color:var(--gc-fg3);white-space:pre-wrap;word-break:break-word}
@@ -116,7 +119,7 @@ og_alt: "Golden samosas in the God's Chai warmer"
   <h1 id="page-h1">Bulk chai &amp; samosas <em>for a crowd</em></h1>
   <p class="gc-bk-lede">Hot masala chai by the cup and samosas by the dozen, for the office, the family or the whole group chat. Pickup or delivery anywhere in Saskatoon. Just give us {{ bulk.notice_hours }} hours' notice.</p>
 
-  <form class="gc-bk-grid" data-gc-bulk data-to="{{ to }}" data-notice="{{ bulk.notice_hours }}" novalidate>
+  <form class="gc-bk-grid" data-gc-bulk data-to="{{ to }}" data-api="{{ enquiry_api }}" data-notice="{{ bulk.notice_hours }}" novalidate>
     <div>
       <fieldset>
         <legend><span>1</span>What you'd like</legend>
@@ -184,6 +187,10 @@ og_alt: "Golden samosas in the God's Chai warmer"
       <button type="submit" class="gc-bk-send gc-pill">Send my request</button>
       <p class="gc-bk-err" data-gc-bulk-err role="alert"></p>
       <p class="gc-bk-small">Nothing to pay yet. We'll check we're free, then reply with a quote and a payment link.</p>
+      <label class="gc-hp" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="gc-bk-done" data-gc-bulk-sent role="status" tabindex="-1" hidden>
+        <p style="margin:0"><b>Sent. Thank you!</b> We'll check we're free and reply to your email with a quote and a payment link, usually within a day.</p>
+      </div>
       <div class="gc-bk-done" data-gc-bulk-done role="status" tabindex="-1" hidden>
         <p><b>Almost there!</b> {% if to != "" %}Your email app should have opened with everything filled in. Just hit send.{% else %}Copy your request below and send it to us on Instagram.{% endif %}</p>
         <p style="margin:0">Nothing opened? Copy your request and send it to {% if to != "" %}<a href="mailto:{{ to }}" data-gc-bulk-mailto>{{ to }}</a> or {% endif %}DM us on <a href="{{ site.social.instagram }}" target="_blank" rel="noopener">Instagram</a>.</p>

@@ -1,8 +1,9 @@
 /* God's Chai — the bulk order form (/bulk-orders/).
  *
- * Keeps "Your request" up to date, checks the form, then opens an email to the
- * shop with the whole order filled in. The same text is shown to copy, in case
- * no email app opens. Nothing is sent from here and nothing is paid: the shop
+ * Keeps "Your request" up to date, checks the form, then sends it to the shop
+ * through the checkout service (checkout/api/enquiry.js). If that isn't there
+ * or fails, it opens an email with the whole order filled in instead, and shows
+ * the same text to copy, in case no email app opens. Nothing is sent from here and nothing is paid: the shop
  * replies with a quote and a payment link. Settings live in _data/bulk.yml.
  */
 (function () {
@@ -18,6 +19,7 @@
   var address = form.elements.address, name = form.elements.name, email = form.elements.email;
   var addressBox = form.querySelector('[data-gc-bulk-address]');
   var done = form.querySelector('[data-gc-bulk-done]');
+  var sent = form.querySelector('[data-gc-bulk-sent]');
   var err = form.querySelector('[data-gc-bulk-err]');
   var textBox = form.querySelector('[data-gc-bulk-text]');
   var tried = false; // problems only show once someone has pressed Send
@@ -133,6 +135,7 @@
     if (tried) mark(problems());
     // Anything changed after sending means the email that opened is out of date.
     done.hidden = true;
+    if (sent) sent.hidden = true;
   }
   form.addEventListener('input', update);
   form.addEventListener('change', update);
@@ -170,13 +173,26 @@
     }
     var text = lines();
     var href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject()) + '&body=' + encodeURIComponent(text.replace(/\n/g, '\r\n'));
-    textBox.textContent = text;
-    var link = form.querySelector('[data-gc-bulk-mailto]');
-    if (link) link.href = href;
-    done.hidden = false;
-    done.focus({ preventScroll: true });
-    if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form: 'bulk' });
-    if (TO) window.location.href = href;
+    function lead(how) { if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form: 'bulk', method: how }); }
+    function byEmail() {
+      textBox.textContent = text;
+      var link = form.querySelector('[data-gc-bulk-mailto]');
+      if (link) link.href = href;
+      done.hidden = false;
+      done.focus({ preventScroll: true });
+      lead('email_app');
+      if (TO) window.location.href = href;
+    }
+    // Sent straight to the shop when the checkout service is there (site.js,
+    // gcSendEnquiry); otherwise, or if it fails, the email app opens as before.
+    var send = window.gcSendEnquiry;
+    if (!send) return byEmail();
+    send(form, { kind: 'bulk', subject: subject(), text: text, name: name.value.trim(), email: email.value.trim() },
+      form.querySelector('button[type="submit"]'), function () {
+        sent.hidden = false;
+        sent.focus({ preventScroll: true });
+        lead('sent');
+      }, byEmail);
   });
 
   form.querySelector('[data-gc-bulk-copy]').addEventListener('click', function () {

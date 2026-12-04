@@ -317,9 +317,32 @@ layout: null
     if (empty && remaining === 0) { empty.hidden = false; empty.style.display = 'flex'; }
   }
 
+  /* Sends a catering or bulk enquiry to the checkout service, which emails it
+     to the shop. ok() when it went; fallback() when there's no service or it
+     failed, so the form can open the visitor's email app instead. Shared with
+     assets/js/bulk.js through window.gcSendEnquiry. */
+  function sendEnquiry(form, payload, btn, ok, fallback) {
+    var api = form.getAttribute('data-api') || '';
+    if (!api || !window.fetch) return fallback();
+    var hp = form.elements.website;
+    payload.website = hp ? hp.value : '';
+    var label = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (j) { if (!j || !j.ok) throw 0; ok(); })
+      .catch(function () { fallback(); })
+      .then(function () { clearTimeout(timer); if (btn) { btn.disabled = false; btn.textContent = label; } });
+  }
+  window.gcSendEnquiry = sendEnquiry;
+
   /* ---------- 5b. Catering enquiry (catering page) ----------
-     Checks the form, then opens an email to the shop with everything filled in.
-     The page also shows the address, in case no email app opens. */
+     Checks the form, then sends it to the shop through the checkout service
+     (checkout/api/enquiry.js, the form's data-api). If that isn't set up or
+     fails, it opens an email to the shop with everything filled in instead,
+     and the page shows the address in case no email app opens. */
   var enq = d.querySelector('[data-gc-enquiry]');
   if (enq) {
     var enqErr = enq.querySelector('[data-gc-enquiry-err]');
@@ -344,13 +367,25 @@ layout: null
        .concat(v('notes') ? ['', v('notes')] : [])
        .concat(['', 'Are you free, and what would it cost? Thanks!']).join('\r\n');
       var to = enq.getAttribute('data-to') || '';
-      var href = 'mailto:' + to + '?subject=' + encodeURIComponent('Chai catering: ' + v('type') + ', ' + when) + '&body=' + encodeURIComponent(text);
-      var link = enq.querySelector('[data-gc-enquiry-mailto]');
-      if (link) link.href = href;
-      enqDone.hidden = false;
-      enqDone.focus({ preventScroll: true });
-      if (typeof gtag === 'function') gtag('event', 'generate_lead', { form: 'catering' });
-      if (to) window.location.href = href;
+      var subj = 'Chai catering: ' + v('type') + ', ' + when;
+      var href = 'mailto:' + to + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(text);
+      var btn = enq.querySelector('button[type="submit"]');
+      var sentBox = enq.querySelector('[data-gc-enquiry-sent]');
+      var lead = function (how) { if (typeof gtag === 'function') gtag('event', 'generate_lead', { form: 'catering', method: how }); };
+      var byEmail = function () {
+        var link = enq.querySelector('[data-gc-enquiry-mailto]');
+        if (link) link.href = href;
+        enqDone.hidden = false;
+        enqDone.focus({ preventScroll: true });
+        lead('email_app');
+        if (to) window.location.href = href;
+      };
+      sendEnquiry(enq, { kind: 'catering', subject: subj, text: text.replace(/\r\n/g, '\n'), name: v('name'), email: v('email') }, btn, function () {
+        [].forEach.call(enq.querySelectorAll('label,.gc-eq-2,button[type="submit"]'), function (el) { el.hidden = true; });
+        sentBox.hidden = false;
+        sentBox.focus({ preventScroll: true });
+        lead('sent');
+      }, byEmail);
     });
   }
 
