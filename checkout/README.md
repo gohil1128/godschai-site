@@ -89,6 +89,15 @@ get no email from Square), set these up:
    can now go to more than one address too, e.g. `ORDER_ALERT_TO` =
    `sip@godschai.com,harshraj.gohil28@gmail.com`. Redeploy.
 
+## Catering and bulk enquiries (`api/enquiry.js`)
+
+The catering form (/catering/) and the bulk order form (/bulk-orders/) post
+here, and it emails the enquiry to `ORDER_ALERT_TO` (default sip@godschai.com)
+with Reply-To set to the customer, so replying answers them. It uses the same
+`RESEND_API_KEY` (and `EMAIL_FROM`, once set) as the order alerts. `GET` says
+`"ready":true` once the key is set. If it isn't, or a send fails, the forms
+open the visitor's email app pre-filled, as they used to.
+
 ## Chai Club joins (`api/club.js`)
 
 The Chai Club card on the website posts `{ email }` here. It adds them to

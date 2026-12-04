@@ -21,20 +21,18 @@ price: 17.99
 # carry the matching discount, so change it in Square too.
 pair_price: 32.99
 
-# A limited-time sale (Black Friday): a percentage off both premixes, with no
-# code to type. While it runs the site shows each price crossed out with the
-# sale price beside it, the cart's total shows the saving, and a small notice
-# appears on the premix pages. It can't be combined with anything else: it
-# replaces the pair price, and discount codes (like the welcome code) are
-# ignored. It only takes money off the pouches, not delivery; PST is worked out
-# on the discounted price. The checkout service applies and ends it itself:
-# checkout/lib/order.js (SALE), so change both together. To take it down, delete
-# this block and the SALE in order.js. `until` is the last moment it runs, in
-# Saskatoon time (UTC-6, no daylight saving).
-promo:
-  label: "Black Friday"
-  percent: 25
-  until: "2026-11-30T23:59:59-06:00"
+# A limited-time sale: a percentage off both premixes, with no code to type.
+# While it runs the site shows each price crossed out with the sale price
+# beside it, the cart's total shows the saving, and a small notice appears on
+# the premix pages. It replaces the pair price and ignores discount codes, and
+# only comes off the pouches, not delivery. The checkout service needs the same
+# sale in checkout/lib/order.js (SALE). To run one, add a block like this here
+# (until = the last moment, Saskatoon time) and set SALE to match:
+#
+# promo:
+#   label: "Black Friday"
+#   percent: 25
+#   until: "2026-11-30T23:59:59-06:00"
 
 # Most pouches of one blend in a single order. Each extra step means more
 # checkout links below, so raise it with care.

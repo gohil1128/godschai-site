@@ -82,17 +82,14 @@ og_alt: "The Original Masala and Rose & Cardamom chai premix pouches"
 </section>
 {%- endif %}
 
+{%- comment -%} Before launch: the launch-note sign-up. Once the shop is open the footer's sign-up is enough. {%- endcomment -%}
+{%- unless site.data.shop.open %}
 <section aria-labelledby="list-h2" style="max-width:1240px;margin:0 auto;padding:clamp(46px,6vw,84px) clamp(18px,4vw,40px)">
-  {%- if site.data.shop.open %}
-  <h2 id="list-h2" style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(1.9rem,4.4vw,2.8rem);letter-spacing:0;margin:0 0 14px;color:var(--gc-fg)">New blends, first</h2>
-  <p style="font-size:1.05rem;line-height:1.6;color:var(--gc-fg3);max-width:46ch;margin:0 0 24px">An email when there's a new blend or a restock. That's it.</p>
-  {% include signup-form.html id="premixfoot" button="Join the list" big=true list="premix-news" %}
-  {%- else %}
   <h2 id="list-h2" style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(1.9rem,4.4vw,2.8rem);letter-spacing:0;margin:0 0 14px;color:var(--gc-fg)">Get the launch note</h2>
   <p style="font-size:1.05rem;line-height:1.6;color:var(--gc-fg3);max-width:46ch;margin:0 0 24px">One email when the premixes go on sale. That's it.</p>
   {% include signup-form.html id="premixfoot" button="Join the list" big=true list="premix-launch" %}
-  {%- endif %}
 </section>
+{%- endunless %}
 
 </div>
 
