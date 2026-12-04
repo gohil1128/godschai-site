@@ -34,27 +34,30 @@
     transform:translateX(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1);outline:none}
   .gc-cart.is-open .gc-cart-scrim{opacity:1}
   .gc-cart.is-open .gc-cart-panel{transform:none}
-  .gc-cart-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 14px;border-bottom:1px solid rgba(var(--gc-ink-rgb),0.1)}
+  .gc-cart-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 10px}
   .gc-cart-head h2{margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:1.6rem;color:var(--gc-fg)}
   .gc-cart-x{width:40px;height:40px;border-radius:999px;border:1px solid rgba(var(--gc-ink-rgb),0.2);background:none;color:var(--gc-fg);font-size:22px;line-height:1;cursor:pointer}
-  .gc-cart-ship{padding:12px 20px 14px;border-bottom:1px solid rgba(var(--gc-ink-rgb),0.08);font-size:13.5px;color:var(--gc-fg2)}
-  .gc-cart-bar{height:6px;border-radius:999px;background:rgba(var(--gc-ink-rgb),0.1);margin-top:9px;overflow:hidden}
+  .gc-cart-head h2 small{font:400 13px 'DM Mono',monospace;color:var(--gc-muted);margin-left:6px}
+  .gc-cart-ship{padding:0 20px 12px;border-bottom:1px solid rgba(var(--gc-ink-rgb),0.08);font-size:12.5px;color:var(--gc-muted)}
+  .gc-cart-ship[hidden]{display:none}
+  .gc-cart-bar{height:3px;border-radius:999px;background:rgba(var(--gc-ink-rgb),0.1);margin-top:7px;overflow:hidden}
   .gc-cart-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8E472C,#D7835F);transition:width .45s cubic-bezier(.2,.8,.2,1)}
   .gc-cart-body{flex:1 1 auto;overflow-y:auto;padding:6px 20px 16px;overscroll-behavior:contain}
   .gc-cart-row{position:relative;overflow:hidden;border-bottom:1px solid rgba(var(--gc-ink-rgb),0.08)}
   .gc-cart-row[hidden]{display:none}
-  .gc-cart-slide{display:flex;gap:14px;align-items:center;padding:14px 0;background:var(--gc-bg2);touch-action:pan-y;position:relative}
+  .gc-cart-slide{display:flex;gap:12px;align-items:center;padding:12px 0;background:var(--gc-bg2);touch-action:pan-y;position:relative}
   .gc-cart-slide.is-back{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
   .gc-cart-slide.is-away{transition:transform .22s ease-in;transform:translateX(-110%)}
   /* Revealed behind the row as it's dragged left. */
   .gc-cart-swipe{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:22px;
     background:#B8412F;color:#FFF3E6;font:600 13px 'Hanken Grotesk',sans-serif;letter-spacing:0.04em;opacity:0;transition:opacity .15s}
   .gc-cart-row.is-swiping .gc-cart-swipe{opacity:1}
-  .gc-cart-row img{width:48px;height:auto;border-radius:6px 6px 8px 8px;display:block}
+  .gc-cart-row img{width:40px;height:auto;border-radius:5px 5px 7px 7px;display:block}
   .gc-cart-row .gc-cart-name{flex:1 1 auto;min-width:0}
-  .gc-cart-name a{display:block;font-family:'Instrument Serif',serif;font-size:1.18rem;color:var(--gc-fg);text-decoration:none;line-height:1.15}
-  .gc-cart-name>span{display:block;font-family:'DM Mono',monospace;font-size:11.5px;color:var(--gc-muted);margin-top:4px}
-  .gc-cart-rm{background:none;border:0;padding:4px 0 0;color:var(--gc-muted);font-size:12px;text-decoration:underline;cursor:pointer}
+  .gc-cart-name a{display:block;font-family:'Instrument Serif',serif;font-size:1.12rem;color:var(--gc-fg);text-decoration:none;line-height:1.15}
+  .gc-cart-name>span{display:block;font-family:'DM Mono',monospace;font-size:12px;color:var(--gc-fg3);margin-top:3px}
+  /* At one pouch the minus becomes a bin, so it's clear it takes the pouch out. */
+  .gc-step button svg{display:block}
   .gc-cart-empty{padding:26px 0 8px;text-align:center;color:var(--gc-fg4)}
   .gc-cart-empty[hidden]{display:none}
   .gc-cart-empty p{margin:0 0 18px}
@@ -62,20 +65,41 @@
   .gc-cart-quick button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 10px;border-radius:16px;
     border:1px solid rgba(var(--gc-gold-rgb),0.2);background:rgba(var(--gc-ink-rgb),0.03);color:var(--gc-fg);cursor:pointer;font:600 13.5px 'Hanken Grotesk',sans-serif}
   .gc-cart-quick img{width:56px;height:auto;border-radius:6px}
-  .gc-cart-up{margin:18px 0 0;padding:14px;border-radius:16px;background:rgba(var(--gc-gold-rgb),0.06);border:1px dashed rgba(var(--gc-gold-rgb),0.3)}
+  /* "Pairs well with": one slim, quiet line, so it never reads as something already in the cart. */
+  .gc-cart-up{margin:14px 0 0}
   .gc-cart-up[hidden],.gc-cart-up-item[hidden]{display:none}
-  .gc-cart-up h3{margin:0 0 10px;font-family:'DM Mono',monospace;font-weight:400;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gc-gold-t)}
-  .gc-cart-up-item{display:flex;gap:12px;align-items:center}
-  .gc-cart-up-item + .gc-cart-up-item{margin-top:12px;padding-top:12px;border-top:1px solid rgba(var(--gc-ink-rgb),0.08)}
-  .gc-cart-up-item img{width:40px;height:auto;border-radius:5px 5px 7px 7px;display:block}
-  .gc-cart-up-item div{flex:1 1 auto;min-width:0}
-  .gc-cart-up-item b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:1.08rem;color:var(--gc-fg);line-height:1.15}
-  .gc-cart-up-item small{display:block;font-size:12.5px;line-height:1.35;color:var(--gc-muted);margin-top:2px}
-  .gc-cart-up-item button{flex:0 0 auto;border:1px solid rgba(var(--gc-gold-rgb),0.6);background:transparent;color:var(--gc-gold-t);cursor:pointer;
-    font:700 13px 'Hanken Grotesk',sans-serif;padding:9px 14px;border-radius:999px;white-space:nowrap}
+  .gc-cart-up h3{margin:0 0 6px;font:400 10.5px 'DM Mono',monospace;letter-spacing:0.14em;text-transform:uppercase;color:var(--gc-muted)}
+  .gc-cart-up-item{display:flex;gap:10px;align-items:center;padding:6px 6px 6px 8px;border-radius:12px;background:rgba(var(--gc-ink-rgb),0.035)}
+  .gc-cart-up-item + .gc-cart-up-item{margin-top:6px}
+  .gc-cart-up-item img{width:22px;height:auto;border-radius:3px 3px 4px 4px;display:block;opacity:0.9}
+  .gc-cart-up-item div{flex:1 1 auto;min-width:0;font-size:13.5px;color:var(--gc-fg3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gc-cart-up-item small{font-size:12px;color:var(--gc-muted)}
+  .gc-cart-up-item small:empty{display:none}
+  .gc-cart-up-item small::before{content:" · "}
+  .gc-cart-up-item button{flex:0 0 auto;border:0;background:transparent;color:var(--gc-gold-t);cursor:pointer;
+    font:600 13px 'Hanken Grotesk',sans-serif;padding:7px 10px;border-radius:999px;white-space:nowrap}
+  .gc-cart-up-item button:hover,.gc-cart-up-item button:focus-visible{background:rgba(var(--gc-gold-rgb),0.12)}
   .gc-cart-zones{border:0;margin:18px 0 0;padding:0;min-width:0}
   .gc-cart-zones[hidden]{display:none}
-  .gc-cart-zones legend{padding:0;margin:0 0 10px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gc-gold-t)}
+  .gc-cart-zones legend{padding:0;margin:0 0 8px;font:400 10.5px 'DM Mono',monospace;letter-spacing:0.14em;text-transform:uppercase;color:var(--gc-muted)}
+  /* Delivery: two options side by side, one line under them for the chosen one. */
+  /* Delivery: one soft postal-code field; the line under it says what they get. */
+  .gc-pc-label{display:block;margin:0 0 8px;font:400 10.5px 'DM Mono',monospace;letter-spacing:0.14em;text-transform:uppercase;color:var(--gc-muted)}
+  .gc-pc{display:block;width:100%;box-sizing:border-box;padding:11px 16px;border:0;border-radius:999px;background:rgba(var(--gc-ink-rgb),0.045);
+    color:var(--gc-fg);font:500 16px 'Hanken Grotesk',sans-serif;letter-spacing:0.04em;text-transform:uppercase;outline:none;transition:background .2s ease,box-shadow .2s ease}
+  .gc-pc::placeholder{color:var(--gc-muted);opacity:0.8;text-transform:none;letter-spacing:0;font-weight:400}
+  .gc-pc:focus{background:rgba(var(--gc-gold-rgb),0.08);box-shadow:0 0 0 1.5px rgba(var(--gc-gold-rgb),0.45)}
+  .gc-zone-info{margin:8px 0 0 16px;font-size:12.5px;color:var(--gc-muted)}
+  .gc-zone-info b{font-weight:600;color:var(--gc-fg3)}
+  .gc-zone-info i{display:inline-block;width:6px;height:6px;margin:0 7px 1px 0;border-radius:50%;background:var(--gc-gold-t)}
+  .gc-zone-info[hidden]{display:none}
+  /* The delivery note sits behind one small link until it's wanted. */
+  .gc-note-d{margin:12px 2px 0}
+  .gc-note-d summary{display:inline-block;list-style:none;cursor:pointer;font-size:13px;color:var(--gc-gold-t);border-bottom:1px solid rgba(var(--gc-gold-rgb),0.35)}
+  .gc-note-d summary::-webkit-details-marker{display:none}
+  .gc-note-d[open] summary{margin-bottom:4px}
+  .gc-save-line{margin:-4px 0 10px;font-size:12.5px;color:var(--gc-coral-t);text-align:right}
+  .gc-save-line[hidden]{display:none}
   .gc-cart-foot{padding:12px 20px 14px;border-top:1px solid rgba(var(--gc-ink-rgb),0.12);background:var(--gc-bg2)}
   .gc-cart-foot[hidden]{display:none}
 
@@ -182,7 +206,7 @@
   <div class="gc-cart-scrim" data-gc-cart-close></div>
   <div class="gc-cart-panel" role="dialog" aria-modal="true" aria-labelledby="gc-cart-h" tabindex="-1">
     <div class="gc-cart-head">
-      <h2 id="gc-cart-h">Your cart</h2>
+      <h2 id="gc-cart-h">Your cart<small data-gc-headcount></small></h2>
       <button type="button" class="gc-cart-x" data-gc-cart-close aria-label="Close cart">&times;</button>
     </div>
     <div class="gc-cart-ship" data-gc-ship aria-live="polite">
@@ -211,8 +235,7 @@
         <a href="{{ '/premixes/' | relative_url }}{{ p.slug }}/" tabindex="-1" aria-hidden="true">{% include img.html base=p.img ext="jpg" widths="250" sizes="48px" w="544" h="952" alt="" %}</a>
         <div class="gc-cart-name">
           <a href="{{ '/premixes/' | relative_url }}{{ p.slug }}/">{{ p.name }}</a>
-          <span>{% include price.html v=shop.price %} · 125 g · 25 cups</span>
-          <button type="button" class="gc-cart-rm" data-gc-remove="{{ p.key }}">Remove</button>
+          <span>{% include price.html v=shop.price %}</span>
         </div>
         <div class="gc-step" role="group" aria-label="{{ p.name }} pouches">
           <button type="button" class="gc-ico" data-gc-less="{{ p.key }}" aria-label="One fewer {{ p.name }}">&minus;</button>
@@ -231,35 +254,43 @@
         its own picks, and once everything's in.
       {%- endcomment %}
       <section class="gc-cart-up" data-gc-up hidden aria-labelledby="gc-up-h">
-        <h3 id="gc-up-h">{{ shop.upsell_title | default: "Add to your order" }}</h3>
+        <h3 id="gc-up-h">{{ shop.upsell_title | default: "Pairs well with" }}</h3>
         {%- for p in site.data.premixes %}
         <div class="gc-cart-up-item" data-gc-up-item="{{ p.key }}" hidden>
-          {% include img.html base=p.img ext="jpg" widths="250" sizes="40px" w="544" h="952" alt="" %}
+          {% include img.html base=p.img ext="jpg" widths="250" sizes="22px" w="544" h="952" alt="" %}
           {%- if shop.pair_price %}{% assign up_price = shop.pair_price | minus: shop.price %}{% else %}{% assign up_price = shop.price %}{% endif %}
-          <div><b>{{ p.name }}</b><small data-gc-up-text data-plain="{{ p.tagline | escape }}">{% if shop.pair_price %}Make it a pair: both for ${% include money.html v=shop.pair_price %}{% else %}{{ p.tagline }}{% endif %}</small></div>
-          <button type="button" data-gc-add="{{ p.key }}" data-name="{{ p.name | escape }}" data-pair="{% include money.html v=up_price %}" data-full="{% include money.html v=shop.price %}" aria-label="Add {{ p.name }}, ${% include money.html v=up_price %} more">+ ${% include money.html v=up_price %}</button>
+          <div>{{ p.name }}<small data-gc-up-text data-plain="">{% if shop.pair_price %}both for ${% include money.html v=shop.pair_price %}{% endif %}</small></div>
+          <button type="button" data-gc-add="{{ p.key }}" data-name="{{ p.name | escape }}" data-pair="{% include money.html v=up_price %}" data-full="{% include money.html v=shop.price %}" aria-label="Add {{ p.name }}, ${% include money.html v=up_price %} more">+ Add ${% include money.html v=up_price %}</button>
         </div>
         {%- endfor %}
       </section>
 
-      <fieldset class="gc-cart-zones" data-gc-zones hidden>
-        <legend>Where's it going?</legend>
-        {%- for z in shop.zones %}
-        {%- assign zfee = z[1].fee %}
-        <label class="gc-zone gc-card">
-          <input type="radio" name="gc-zone" value="{{ z[0] }}">
-          <span><b>{{ z[1].label }}</b><small>{{ z[1].short }} · {{ z[1].when }}</small></span>
-          <em>{% if zfee == 0 %}Free{% else %}${% include money.html v=zfee %}{% if z[1].free_from %}<span>free on {{ z[1].free_from }}+</span>{% endif %}{% endif %}</em>
-        </label>
-        {%- endfor %}
-        <p style="margin:2px 2px 0;font-size:12.5px;color:var(--gc-muted)">No pickups — every order comes to you. <a href="{{ '/shipping/' | relative_url }}">How delivery works</a></p>
-      {%- comment -%} Optional note for whoever delivers it. Sent with the order
+      {%- comment -%}
+        Delivery: no choosing. Their postal code decides it (assets/js/cart.js):
+        a Saskatoon one (saskatoon_fsa in shop.yml) is free delivery, any other
+        Canadian one is Canada Post. The checkout service decides it again from
+        the same code and pre-fills it on Square's page.
+      {%- endcomment %}
+      {%- assign sk = shop.zones.saskatoon %}{% assign ca = shop.zones.canada %}
+      <div class="gc-cart-zones" data-gc-zones hidden>
+        <label class="gc-pc-label" for="gc-postal">Delivery</label>
+        <input id="gc-postal" class="gc-pc" type="text" data-gc-postal maxlength="7" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="Your postal code" aria-describedby="gc-pc-info">
+        <div id="gc-pc-info" aria-live="polite">
+          <p class="gc-zone-info" data-gc-zone-info="">Free delivery anywhere in Saskatoon.</p>
+          <p class="gc-zone-info" data-gc-zone-info="saskatoon" hidden><i aria-hidden="true"></i><b>Saskatoon · free delivery</b> · {{ sk.when_short | default: sk.when }}</p>
+          <p class="gc-zone-info" data-gc-zone-info="canada" hidden><i aria-hidden="true"></i><b>Canada Post, tracked · <span data-gc-pc-fee>${% include money.html v=ca.fee %}</span></b> · {{ ca.when_short | default: ca.when }}{% if ca.free_from %}<span data-gc-pc-freeat> · free on {{ ca.free_from }}+</span>{% endif %}</p>
+          <p class="gc-zone-info" data-gc-zone-info="bad" hidden>That doesn't look like a Canadian postal code (like S7K 1A1).</p>
+        </div>
+      {%- comment -%} Optional note for whoever delivers it, behind one small link. Sent with the order
         (assets/js/cart.js → checkout service) and shown in Square and the order emails. {%- endcomment %}
-      <label class="gc-note-f" for="gc-note">
-        <span>Delivery note <small>(optional)</small></span>
-        <input id="gc-note" class="gc-su-in" type="text" data-gc-note maxlength="200" autocomplete="off" enterkeyhint="done" placeholder="Buzzer code, leave at the door…">
-      </label>
-      </fieldset>
+      <details class="gc-note-d" data-gc-note-d>
+        <summary>+ Add a delivery note</summary>
+        <label class="gc-note-f" for="gc-note" style="margin-top:6px">
+          <span class="gc-vh">Delivery note (optional)</span>
+          <input id="gc-note" class="gc-su-in" type="text" data-gc-note maxlength="200" autocomplete="off" enterkeyhint="done" placeholder="Buzzer code, leave at the door…">
+        </label>
+      </details>
+      </div>
     </div>
 
     <div class="gc-cart-foot" data-gc-foot hidden>
@@ -278,7 +309,6 @@
         Kept small on purpose: the total, a button, one quiet line. The breakdown
         (pouches, pair price, tax, delivery) opens from the total.
       {%- endcomment %}
-      {% include promo-note.html %}
       <details class="gc-sum" aria-live="polite">
         <summary><span>Total <i aria-hidden="true"></i></span><span data-gc-total>$0.00</span></summary>
         <div><span data-gc-count>Pouches</span><span data-gc-sub>$0.00</span></div>
@@ -288,6 +318,7 @@
         <div data-gc-taxrow hidden><span>{{ shop.zones.saskatoon.tax_name | default: "Tax" }}</span><span data-gc-tax></span></div>
         <div><span>Delivery</span><span data-gc-fee>—</span></div>
       </details>
+      <p class="gc-save-line" data-gc-saveline hidden></p>
       <button type="button" class="gc-go gc-pill" data-gc-go disabled>Checkout</button>
       <p class="gc-hint" data-gc-hint aria-live="polite"></p>
       <p class="gc-safe">
@@ -298,5 +329,5 @@
   </div>
 </div>
 {% include brew-loader.html %}
-<script type="application/json" data-gc-cart-data>{"price":{{ shop.price }},"payPage":{% if shop.pay_on_site and shop.checkout_api != "" %}{{ '/checkout/' | relative_url | jsonify }}{% else %}""{% endif %},"max":{{ shop_max }},"pair":{% if shop.pair_price %}{{ shop.price | times: 2 | minus: shop.pair_price | times: 100 | round }}{% else %}0{% endif %},"api":{{ shop.checkout_api | jsonify }},"blends":[{% for p in site.data.premixes %}{{ p.key | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}],"fees":{ {%- for z in shop.zones -%}{{ z[0] | jsonify }}:{{ z[1].fee }}{% unless forloop.last %},{% endunless %}{%- endfor -%} },"tax":{ {%- for z in shop.zones -%}{{ z[0] | jsonify }}:{{ z[1].tax | default: 0 }}{% unless forloop.last %},{% endunless %}{%- endfor -%} },"free":{ {%- for z in shop.zones -%}{{ z[0] | jsonify }}:{{ z[1].free_from | default: 0 }}{% unless forloop.last %},{% endunless %}{%- endfor -%} },"links":{{ shop.links | jsonify }},"instagram":{{ site.social.instagram | jsonify }}{% if shop.promo.percent %},"promo":{"label":{{ shop.promo.label | jsonify }},"percent":{{ shop.promo.percent }},"until":{{ shop.promo.until | jsonify }}}{% endif %}}</script>
+<script type="application/json" data-gc-cart-data>{"price":{{ shop.price }},"payPage":{% if shop.pay_on_site and shop.checkout_api != "" %}{{ '/checkout/' | relative_url | jsonify }}{% else %}""{% endif %},"max":{{ shop_max }},"pair":{% if shop.pair_price %}{{ shop.price | times: 2 | minus: shop.pair_price | times: 100 | round }}{% else %}0{% endif %},"api":{{ shop.checkout_api | jsonify }},"blends":[{% for p in site.data.premixes %}{{ p.key | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}],"fees":{ {%- for z in shop.zones -%}{{ z[0] | jsonify }}:{{ z[1].fee }}{% unless forloop.last %},{% endunless %}{%- endfor -%} },"tax":{ {%- for z in shop.zones -%}{{ z[0] | jsonify }}:{{ z[1].tax | default: 0 }}{% unless forloop.last %},{% endunless %}{%- endfor -%} },"free":{ {%- for z in shop.zones -%}{{ z[0] | jsonify }}:{{ z[1].free_from | default: 0 }}{% unless forloop.last %},{% endunless %}{%- endfor -%} },"links":{{ shop.links | jsonify }},"instagram":{{ site.social.instagram | jsonify }},"local":{{ shop.saskatoon_fsa | jsonify }}{% if shop.promo.percent %},"promo":{"label":{{ shop.promo.label | jsonify }},"percent":{{ shop.promo.percent }},"until":{{ shop.promo.until | jsonify }}}{% endif %}}</script>
 <script src="{{ '/assets/js/cart.js' | relative_url }}" defer></script>

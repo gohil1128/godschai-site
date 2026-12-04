@@ -36,11 +36,21 @@
   var url = '', lastFocus = null;
 
   function money(n) { return '$' + n.toFixed(2); }
+  // Delivery comes from the postal code: one of Saskatoon's areas (data.local,
+  // from shop.yml) is free delivery, any other Canadian one is Canada Post.
+  // The checkout service works it out again from the same code.
+  function cleanPostal(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); }
+  function zoneFor(p) {
+    if (!/^[ABCEGHJ-NPRSTVXY]\d[A-Z]/.test(p)) return '';
+    return (data.local || []).indexOf(p.slice(0, 3)) >= 0 ? 'saskatoon' : 'canada';
+  }
+  function showPostal(p) { return p.length > 3 ? p.slice(0, 3) + ' ' + p.slice(3) : p; }
   function $$(sel) { return [].slice.call(d.querySelectorAll(sel)); }
 
   // ---- state ----------------------------------------------------------
-  // q: pouches of each blend; z: delivery zone; n: the buyer's delivery note.
-  var state = { q: {}, z: '', n: '' };
+  // q: pouches of each blend; p: their postal code; z: the delivery zone,
+  // worked out from p; n: the buyer's delivery note.
+  var state = { q: {}, p: '', z: '', n: '' };
   var NOTE_MAX = 200;
   data.blends.forEach(function (k) { state.q[k] = 0; });
   try {
@@ -50,10 +60,11 @@
         var v = parseInt(saved.q[k], 10);
         state.q[k] = v > 0 ? Math.min(v, data.max) : 0;
       });
-      if (data.fees.hasOwnProperty(saved.z)) state.z = saved.z;
+      if (typeof saved.p === 'string') state.p = cleanPostal(saved.p);
       if (typeof saved.n === 'string') state.n = saved.n.slice(0, NOTE_MAX);
     }
   } catch (e) {}
+  state.z = zoneFor(state.p);
   // A limited-time sale (_data/shop.yml `promo`): a percentage off, no code.
   // While it runs the pair price is dropped (they don't combine), prices show
   // crossed out with the sale price beside them, and no discount code is sent.
@@ -136,8 +147,11 @@
   }
 
   // ---- render ---------------------------------------------------------
+  var BIN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
   function render() {
     var t = totals(), n = t.n, z = state.z;
+    var hc = root.querySelector('[data-gc-headcount]');
+    if (hc) hc.textContent = n ? '(' + n + ')' : '';
 
     $$('[data-gc-badge]').forEach(function (b) { b.textContent = n; b.hidden = !n; });
     $$('[data-gc-cart-open]').forEach(function (b) {
@@ -145,13 +159,23 @@
     });
 
     root.querySelector('[data-gc-empty]').hidden = !!n;
+    root.querySelector('[data-gc-ship]').hidden = !n;
     root.querySelector('[data-gc-zones]').hidden = !n;
     root.querySelector('[data-gc-foot]').hidden = !n;
     data.blends.forEach(function (k) {
       var q = state.q[k];
       root.querySelector('[data-gc-row="' + k + '"]').hidden = !q;
       root.querySelector('[data-gc-q="' + k + '"]').textContent = q;
-      root.querySelector('[data-gc-less="' + k + '"]').disabled = q <= 0;
+      var less = root.querySelector('[data-gc-less="' + k + '"]');
+      less.disabled = q <= 0;
+      // At one pouch the minus is a bin: it takes the pouch out.
+      var bin = q === 1;
+      if (less._gcBin !== bin) {
+        less._gcBin = bin;
+        less.innerHTML = bin ? BIN : '&minus;';
+        var nm = less.getAttribute('aria-label').replace(/^(One fewer|Remove) /, '');
+        less.setAttribute('aria-label', (bin ? 'Remove ' : 'One fewer ') + nm);
+      }
       root.querySelector('[data-gc-more="' + k + '"]').disabled = q >= data.max;
     });
     // "Add to your order": whatever isn't in the cart yet.
@@ -170,6 +194,12 @@
       input.checked = input.value === z;
       input.closest('.gc-zone').classList.toggle('is-on', input.checked);
     });
+    var pcKey = z || (state.p.length >= 3 ? 'bad' : '');
+    $$('[data-gc-zone-info]').forEach(function (el) { el.hidden = el.getAttribute('data-gc-zone-info') !== pcKey; });
+    var pcFee = root.querySelector('[data-gc-pc-fee]'), pcFreeAt = root.querySelector('[data-gc-pc-freeat]');
+    var caFree = data.free.canada && n >= data.free.canada;
+    if (pcFee) pcFee.textContent = caFree ? 'free' : money(data.fees.canada);
+    if (pcFreeAt) pcFreeAt.hidden = !!caFree;
 
     // Free-shipping progress: the reason to add one more pouch.
     var freeAt = data.free.canada || 0;
@@ -205,10 +235,16 @@
     });
     root.querySelectorAll('[data-gc-up-item] button[data-full]').forEach(function (b) {
       var price = promoOn() ? dollars(saleCents()) : b.getAttribute('data-pair');
-      b.textContent = '+ $' + price;
+      b.textContent = '+ Add $' + price;
       b.setAttribute('aria-label', 'Add ' + b.getAttribute('data-name') + ', $' + price + ' more');
     });
     if (t.saving) root.querySelector('[data-gc-disc]').textContent = '−' + money(t.saving);
+    // One quiet line under the total: what they're saving and why.
+    var saveLine = root.querySelector('[data-gc-saveline]');
+    if (saveLine) {
+      saveLine.hidden = !t.saving;
+      if (t.saving) saveLine.textContent = (promoOn() ? promo.label + ' · ' : 'Pair price · ') + 'you save ' + money(t.saving);
+    }
     root.querySelector('[data-gc-taxrow]').hidden = !t.tax;
     root.querySelector('[data-gc-tax]').textContent = money(t.tax);
     root.querySelector('[data-gc-fee]').textContent = !z ? '—' : t.fee ? money(t.fee) : 'Free';
@@ -222,7 +258,7 @@
     if (n && z && data.api) url = url || 'api';
     go.disabled = !url;
     hint.textContent = '';
-    if (n && !z) hint.textContent = 'Choose where it’s going to see your total.';
+    if (n && !z) hint.textContent = 'Add your postal code to see your total.';
     else if (n && z && !url) {
       hint.textContent = 'That order can’t be checked out online yet — message us on ';
       var a = d.createElement('a');
@@ -326,11 +362,28 @@
   zones.forEach(function (z) {
     z.addEventListener('change', function () { state.z = z.value; save(); render(); });
   });
+  var postalIn = root.querySelector('[data-gc-postal]');
+  if (postalIn) {
+    postalIn.value = showPostal(state.p);
+    postalIn.addEventListener('input', function () {
+      state.p = cleanPostal(postalIn.value);
+      var shown = showPostal(state.p);
+      if (postalIn.value !== shown) postalIn.value = shown;
+      state.z = zoneFor(state.p);
+      save(); render();
+    });
+    postalIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') postalIn.blur(); });
+  }
   // Delivery note (buzzer code, "leave it at the door"…): kept with the cart,
   // sent along with the order, shown in Square and in the order emails.
   var noteIn = root.querySelector('[data-gc-note]');
   if (noteIn) {
     noteIn.value = state.n || '';
+    var noteBox = root.querySelector('[data-gc-note-d]');
+    if (noteBox) {
+      if (noteIn.value) noteBox.open = true;
+      noteBox.addEventListener('toggle', function () { if (noteBox.open) setTimeout(function () { noteIn.focus(); }, 30); });
+    }
     noteIn.addEventListener('input', function () { state.n = noteIn.value.slice(0, NOTE_MAX); save(); });
   }
   d.addEventListener('keydown', function (e) {
@@ -399,6 +452,7 @@
     };
     if (!data.api) { done(fallback); return; }
     var body = { items: state.q, zone: state.z };
+    if (state.p.length === 6) body.postal = state.p;
     if (state.n && state.n.trim()) body.note = state.n.trim();
     if (activeCode()) body.code = activeCode();
     fetch(data.api, {

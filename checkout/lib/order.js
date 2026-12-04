@@ -22,6 +22,15 @@ export const ZONES = {
   canada: { tax: false, fee: 999, freeFrom: 5, note: 'Canada Post shipping', label: 'shipped in Canada' },
 };
 export const SHIPPING_NAME = 'Canada Post Expedited (tracked)';
+// The buyer's postal code decides the zone: these are Canada Post's areas for
+// the city of Saskatoon (free delivery); any other Canadian code is "canada".
+// Matches saskatoon_fsa in _data/shop.yml.
+export const SASKATOON_FSA = ['S7H', 'S7J', 'S7K', 'S7L', 'S7M', 'S7N', 'S7P', 'S7R', 'S7S', 'S7T', 'S7V', 'S7W'];
+export function cleanPostal(v) {
+  const p = String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  return /^[ABCEGHJ-NPRSTVXY]\d[A-Z]\d[A-Z]\d$/.test(p) ? p : '';
+}
+export const postalZone = (p) => (SASKATOON_FSA.includes(p.slice(0, 3)) ? 'saskatoon' : 'canada');
 // "Try both": each Original + Rose pair costs $32.99 instead of $35.98.
 // Matches pair_price in _data/shop.yml. Comes off before PST.
 export const PAIR_SAVING = 299;
@@ -72,7 +81,11 @@ export function jsonBody(req) {
 
 // { items: { o: 2, r: 1 }, zone: 'canada' } → the order, or { error } for a 400.
 export function readOrder(body) {
-  const zone = body && ZONES[body.zone];
+  // A full postal code decides the zone; without one (an older page), the
+  // zone the cart sent.
+  const postal = body ? cleanPostal(body.postal) : '';
+  const zoneKey = postal ? postalZone(postal) : body && body.zone;
+  const zone = ZONES[zoneKey];
   if (!zone || !body.items || typeof body.items !== 'object') return { error: 'bad_request' };
   const lines = [], parts = [];
   let count = 0;
@@ -98,7 +111,7 @@ export function readOrder(body) {
   const deliveryNote = cleanNote(body.note);
   return {
     badCode: !!codeKey && !code && !sale, code, sale,
-    zoneKey: body.zone, zone, lines, parts, count, pairs, shipFree,
+    zoneKey, zone, postal, lines, parts, count, pairs, shipFree,
     fee: zone.fee && !shipFree ? zone.fee : 0,
     deliveryNote,
     // The payment's note in Square. It starts with the zone (the order emails
