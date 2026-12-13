@@ -60,64 +60,11 @@
   gods-chai-logo [data-layer="swash"]{background-color:#D3A849!important}
   /* The fixed nav is 100px tall with the 76px lockup, so anchored sections need
      to clear more than the 84px they carry inline. */
-  section[id]{scroll-margin-top:108px!important}
+  section[id]{scroll-margin-top:96px!important}
 
-  /* Phones: the nav's four links + @godschai pill overflow past the viewport edge
-     (and get silently clipped by overflow-x:clip), so tighten it up down there. */
-  @media (max-width:560px){
-    header nav{gap:8px!important;padding-left:13px!important;padding-right:13px!important}
-    header nav gods-chai-logo,header nav img{height:56px!important;width:56px!important}
-    header nav > div{gap:10px!important;font-size:13px!important}
-    header nav .gc-navend > a{font-size:12px!important;padding:10px 11px!important}
-    header nav .gc-nav-long{display:none}
-    section[id]{scroll-margin-top:88px!important}
-  }
-  @media (max-width:400px){
-    header nav{gap:5px!important;padding-left:10px!important;padding-right:10px!important}
-    header nav gods-chai-logo,header nav img{height:46px!important;width:46px!important}
-    header nav > div{gap:6px!important;font-size:11.5px!important}
-    header nav .gc-navend > a{font-size:11px!important;padding:9px 9px!important}
-    section[id]{scroll-margin-top:78px!important}
-  }
-  @media (max-width:355px){
-    header nav{flex-wrap:wrap!important;justify-content:center!important;row-gap:6px!important}
-    /* the wrapped nav is taller again, so the anchor offset has to clear that */
-    section[id]{scroll-margin-top:124px!important}
-  }
-
-  /* Footer links: one short line of the main pages, one of the guides. */
-  .gc-fl{display:flex;flex-wrap:wrap;gap:2px 18px;margin:18px 0 0;font-size:15px}
-  .gc-fl a{text-decoration:none;color:var(--gc-fg)}
-  .gc-fl-guides{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:8px 0 0;font-size:13.5px}
-  .gc-fl-guides span{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gc-muted)}
-  .gc-fl-guides a{text-decoration:none;color:var(--gc-muted)}
-  .gc-fl a:hover,.gc-fl-guides a:hover{color:var(--gc-coral-t)}
-
-  /* Phone menu: below 760px the nav links and the @godschai pill fold into one
-     button that opens this panel (site.js, "phone menu"). */
-  .gc-menubtn{display:none;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:999px;cursor:pointer;
-    background:transparent;color:var(--gc-fg);border:1px solid rgba(var(--gc-ink-rgb),0.22)}
-  .gc-menubtn path{transition:transform .25s ease;transform-origin:12px 12px}
-  .gc-menubtn[aria-expanded="true"] .gc-mb-a{transform:translateY(3px) rotate(45deg)}
-  .gc-menubtn[aria-expanded="true"] .gc-mb-b{transform:translateY(-3px) rotate(-45deg)}
-  .gc-nmenu{position:absolute;top:calc(100% + 6px);left:12px;right:12px;padding:10px 22px 20px;border-radius:24px;
-    background:var(--gc-bg);color:var(--gc-fg);border:1px solid rgba(var(--gc-ink-rgb),0.12);
-    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 24px 60px rgba(0,0,0,0.25)}
-  .gc-nmenu[hidden]{display:none}
-  .gc-nmenu > a{display:block;padding:11px 0;text-decoration:none;color:var(--gc-fg);font:400 1.6rem/1.15 'Instrument Serif',serif;
-    border-bottom:1px solid rgba(var(--gc-ink-rgb),0.08)}
-  .gc-nmenu-soc{display:flex;gap:10px;margin-top:16px}
-  @media (max-width:760px){
-    header nav .gc-navlinks,header nav .gc-nav-ig{display:none!important}
-    .gc-menubtn{display:flex}
-  }
-  @media (min-width:761px){.gc-nmenu{display:none!important}}
-  @media (prefers-reduced-motion:reduce){.gc-menubtn path{transition:none}}
-
-  /* Tap targets: the nav and footer links are only 14-18px tall on their own.
-     Vertical padding grows the hit area without moving anything visually. */
-  header nav > div > a{padding:13px 0!important;white-space:nowrap}
-  footer .gc-footer-links a{padding:6px 0!important;margin:-3px 0!important;display:inline-block}
+  /* (The old fixed nav, its phone menu and the old footer link rows lived here.
+     The header and footer are now _includes/sp-header.html / sp-footer.html,
+     styled by assets/sp/site.css.) */
   /* Small text links (and the Black Friday pill) get an invisible 44px-tall
      hit area, so they're easy to tap without looking any bigger. */
   .gc-hit,.gc-more,.gc-tabnext,.gc-pcard-t a,.gc-bf-pill{position:relative}
@@ -202,11 +149,6 @@
   /* Prose and nav links. The nav had no feedback at all; this draws a rule
      under the link from the left rather than switching a colour on. */
   a{transition:color .22s ease}
-  header nav > div > a{position:relative}
-  header nav > div > a::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1.5px;
-    background:#AE5839;transform:scaleX(0);transform-origin:left center;
-    transition:transform .34s cubic-bezier(.2,.7,.2,1)}
-  header nav > div > a:hover::after,header nav > div > a:focus-visible::after{transform:scaleX(1)}
 
   /* Email fields. Their only feedback was the focus ring the browser draws
      around them; the field itself never acknowledged the cursor. */

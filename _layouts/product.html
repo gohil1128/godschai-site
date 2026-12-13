@@ -4,7 +4,7 @@ layout: default
 {%- comment -%}
   A premix's own page: /premixes/<slug>/. The page file only names the blend
   (front matter "blend: o"); everything else comes from _data/premixes.yml
-  and _data/shop.yml. Buying goes through the cart (assets/js/cart.js).
+  and _data/shop.yml. Buying goes through the cart (assets/sp/cart.js).
 {%- endcomment -%}
 {%- assign shop = site.data.shop -%}
 {%- assign p = site.data.premixes | where: "key", page.blend | first -%}

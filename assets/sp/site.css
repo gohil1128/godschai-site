@@ -1,0 +1,207 @@
+/* VOICE: calm, warm, a little cheeky. Fewer words, bigger photos.
+   IDEA: a quiet photo book from the cart: cream pages, real pictures cut into playful shapes.
+   PICTURE: hero trio of shaped photos under a heavy, logo-like headline.
+   COLOUR and TYPE: cream, espresso, rust only. Bricolage Grotesque ExtraBold for the hero line, Instrument Serif heads, Hanken Grotesk body and numbers. All three self-hosted in fonts/.
+   LAYOUT: lots of air, one idea per band; motion is smooth and each section moves its own way. */
+@font-face{font-family:"Bricolage Grotesque";src:url(/assets/sp/fonts/bricolage.woff2) format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(/assets/sp/fonts/hanken.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(/assets/sp/fonts/instrument-serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(/assets/sp/fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#F2EBE1,#100A05);--ink:light-dark(#3C2116,#F2EBE1);--soft:light-dark(#6b5145,#cbbcae);--line:light-dark(#3c211626,#f2ebe126);--paper:light-dark(#fbf7f1,#1b120c);--rust:#AE5839;--esp:#3C2116;--cream:#F2EBE1;--ease:cubic-bezier(.16,.84,.24,1);--spring:cubic-bezier(.34,1.5,.5,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+/* the base rules below only touch the new-design parts: the header, the footer and pages wrapped in .sp,
+   so the older pages keep their own layout */
+:where(.sp,#hd,footer,.club) :is(img,video){display:block;width:100%;height:100%;object-fit:cover}
+:where(.sp,#hd,footer) a{color:inherit}
+:where(.sp) :is(h1,h2,h3),.club h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+.sp h2,.club h2{font-size:clamp(36px,4.8vw,56px)}.sp h3{font-size:26px}
+:where(.sp,.club) em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--rust);letter-spacing:-.01em}
+:where(.sp,#hd,footer,.club) p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:0;min-height:50px;padding:0 26px;border-radius:99px;background:var(--ink);color:var(--bg);font:600 16px/1 "Hanken Grotesk",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:color .4s var(--ease),transform .4s var(--spring),box-shadow .4s}
+/* hover: rust rises through the button like chai filling a cup */
+.btn::before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--rust);border-radius:42% 46% 0 0/18px 18px 0 0;transform:translateY(104%);transition:transform .6s var(--ease),border-radius .6s var(--ease)}
+.btn:hover::before,.btn:focus-visible::before{transform:none;border-radius:0}
+.btn:hover{color:#fff}
+.btn:active{transform:scale(.95)}
+a.btn::after{content:"→";display:inline-block;width:0;opacity:0;transform:translateX(-6px);transition:width .45s var(--ease),opacity .3s,transform .45s var(--ease),margin .45s var(--ease)}
+a.btn:hover::after,a.btn:focus-visible::after{width:1em;margin-left:8px;opacity:1;transform:none}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost::before{background:var(--ink)}.btn.ghost:hover{color:var(--bg)}
+.btn.rust{background:var(--rust);color:#fff}.btn.rust::before{background:var(--esp)}
+.btn.done{background:var(--rust);color:#fff}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.mono{font-family:"Hanken Grotesk",sans-serif;font-size:14px;font-variant-numeric:tabular-nums}
+.lede{font-size:19px;color:var(--soft);max-width:34em}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,52px)}
+.head .lede{margin-top:12px}
+
+
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .4s,transform .5s var(--ease)}
+header.on{border-color:var(--line)}
+header.hide{transform:translateY(-100%)}
+header .wrap{display:flex;align-items:center;gap:28px;padding:12px max(5vw,18px);max-width:calc(1240px + 10vw)}
+.logo{width:58px;flex:none;transition:transform .6s var(--spring)}.logo:hover{transform:rotate(-6deg) scale(1.05)}
+.logo img{object-fit:contain}
+.logo .dk{display:none}
+:root[data-theme=dark] .logo .lt{display:none}:root[data-theme=dark] .logo .dk{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .lt{display:none}:root:not([data-theme=light]) .logo .dk{display:block}}
+nav{display:flex;gap:26px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0;background:linear-gradient(var(--rust),var(--rust)) 100% 85%/0 2px no-repeat;transition:background-size .45s var(--ease)}
+nav a:hover,nav a[aria-current]{background-size:100% 2px;background-position:0 85%}
+.cart{position:relative;display:grid;place-items:center;width:50px;height:50px;padding:0;border:0;border-radius:18px;background:var(--ink);color:var(--bg);cursor:pointer;transition:border-radius .5s var(--spring),transform .4s var(--spring)}
+.cart:hover{border-radius:50%;transform:rotate(-6deg)}.cart:active{transform:scale(.92)}
+.cart svg{width:22px;height:22px}.cart.pop svg{animation:hop .6s var(--spring)}
+.cart b{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--rust);color:#fff;font:600 12px/22px "Hanken Grotesk",sans-serif;text-align:center;box-shadow:0 0 0 3px var(--bg);transform:scale(0);transition:transform .5s var(--spring)}
+.cart.has b{transform:none}.cart.pop b{animation:bump .5s var(--spring)}
+@keyframes bump{40%{transform:scale(1.35)}}
+@keyframes hop{40%{transform:translateY(-7px) rotate(-14deg)}}
+.burger{display:none}
+
+.club{background:var(--esp);color:var(--cream);text-align:center;position:relative;overflow:hidden;padding-bottom:clamp(56px,6vw,80px)!important}
+.club .steam{width:70px;height:60px;margin:0 auto 18px;color:var(--rust)}
+.club .steam path{stroke-dasharray:60;animation:steam 3.4s ease-in-out infinite}
+.club .steam path:nth-child(2){animation-delay:.6s}.club .steam path:nth-child(3){animation-delay:1.2s}
+@keyframes steam{0%{stroke-dashoffset:60;opacity:0}40%{opacity:1}100%{stroke-dashoffset:-60;opacity:0}}
+.club p{margin:14px auto 28px;color:#e3d6c8;max-width:30em}
+.club form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:520px;margin:0 auto}
+.club input{flex:1 1 240px;min-height:50px;border-radius:99px;border:1.5px solid #f2ebe166;background:none;color:var(--cream);padding:0 22px;font:16px "Hanken Grotesk",sans-serif;transition:border-color .3s}
+.club input:focus{border-color:var(--cream);outline:0}
+.club input::placeholder{color:#cbbcae}
+.club .btn{background:var(--cream);color:var(--esp)}.club .btn:hover{color:#fff}
+.fmsg{min-height:24px;margin-top:14px;font-size:15px}
+
+/* footer (Dec 13): one compact row: logo, links, socials, then a thin line with the small print */
+footer{background:var(--esp);color:#e3d6c8;padding:0 max(5vw,18px);font-size:15px}
+footer .wrap{display:flex;align-items:center;gap:18px 36px;flex-wrap:wrap;padding:26px 0 20px;border-top:1px solid #f2ebe122}
+footer .flogo{width:52px;flex:none}
+footer img{width:52px;height:auto}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;flex:1 1 auto;line-height:1.3}
+.fl a{padding:8px 0}
+.fb{max-width:var(--max,1240px);margin:0 auto;padding:14px 0 22px;border-top:1px solid #f2ebe114;display:flex;justify-content:space-between;gap:16px;font:400 13px "Hanken Grotesk",sans-serif;color:#cbbcae}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.soc{display:flex;gap:10px;margin-top:0}.soc a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #f2ebe155;color:var(--cream);transition:background .3s,transform .4s var(--spring)}.soc a:hover{background:var(--rust);box-shadow:none;transform:translateY(-3px) rotate(-6deg)}.soc svg{width:20px;height:20px}
+
+.notes{background:var(--paper)}
+.notes .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px}
+.notes h3{font-size:22px}.notes ul{padding-left:18px;color:var(--soft);font-size:16px;margin:10px 0 0}
+.sw{display:flex;gap:8px;margin-top:14px}.sw i{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line)}
+
+/* motion kit: each section picks a different one */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.words .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.words .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.words.in .w>span{transform:none}
+.zoom{overflow:hidden}.zoom img{transform:scale(1.14);transition:transform 1.8s var(--ease)}.zoom.in img{transform:scale(1)}
+
+@media(max-width:900px){
+ nav{display:flex;visibility:hidden;opacity:0;transform:translateY(-8px);position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);padding:8px max(5vw,18px) 18px;border-bottom:1px solid var(--line);transition:opacity .35s var(--ease),transform .45s var(--ease),visibility 0s .45s}
+ header.open nav{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+ nav a{font-size:20px;padding:12px 0}
+ .burger{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--ink);cursor:pointer}
+ .burger path{transition:transform .4s var(--ease);transform-origin:center}
+ header.open .burger path:first-child{transform:translateY(4px) rotate(45deg)}header.open .burger path:last-child{transform:translateY(-4px) rotate(-45deg)}
+ header .wrap{gap:10px}
+ .cart{margin-left:auto;width:46px;height:46px}
+ footer .wrap{justify-content:center;text-align:center;gap:14px 24px}
+ .fl{flex:1 1 100%;justify-content:center;order:2;gap:0 20px}
+ footer .soc{order:3}
+ .fb{flex-direction:column;align-items:center;text-align:center;gap:4px}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .fl{gap:0 16px}.fl a{padding:11px 2px}
+ .logo{width:48px}
+ .notes .cols{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.words .w>span,.zoom img{opacity:1;transform:none}}
+
+/* ---------- Steam buttons (chosen Dec 11): soft pills with a glow and a small round icon that turns ----------
+   Pages opt in with <body class="steam">. Colours stay cream, espresso and rust, and follow the dark theme. */
+.steam .btn{padding:0 7px 0 22px;gap:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 14%,transparent),transparent),var(--ink);color:var(--bg);box-shadow:0 10px 22px -12px color-mix(in srgb,var(--esp) 80%,transparent);transition:transform .35s var(--spring),box-shadow .35s,background-color .3s}
+.steam .btn::before{display:none}
+.steam .btn::after,.steam a.btn::after{content:"→";display:grid;place-items:center;flex:none;width:36px;height:36px;margin:0;border-radius:50%;background:color-mix(in srgb,var(--bg) 18%,transparent);opacity:1;transform:none;font:600 16px/1 "Hanken Grotesk",sans-serif;transition:transform .4s var(--spring),background .3s}
+.steam .btn:hover{transform:translateY(-2px);box-shadow:0 16px 28px -12px color-mix(in srgb,var(--esp) 80%,transparent);color:var(--bg)}
+.steam .btn:hover::after,.steam a.btn:hover::after{transform:rotate(-45deg);width:36px;margin:0}
+.steam .btn:active{transform:translateY(0) scale(.97)}
+.steam .btn.add::after{content:"+";font-size:20px}.steam .btn.add:hover::after{transform:rotate(90deg)}
+.steam .btn.done{background:linear-gradient(180deg,#c86a48,var(--rust));color:#fff}.steam .btn.done::after{display:none}.steam .btn.done{padding:0 22px}
+.steam .btn.ghost{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);box-shadow:none}
+.steam .btn.ghost::after{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.steam .btn.ghost:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:0 10px 20px -14px color-mix(in srgb,var(--esp) 60%,transparent)}
+.steam .btn.rust{background:linear-gradient(180deg,#c86a48,var(--rust));color:#fff;box-shadow:0 10px 22px -10px #ae5839cc}.steam .btn.rust:hover{color:#fff;box-shadow:0 16px 30px -10px #ae5839cc}
+.steam .btn.rust::after{background:#ffffff2e}
+.steam .club .btn{background:linear-gradient(180deg,#fffaf3,var(--cream));color:var(--esp);box-shadow:0 0 0 6px #f2ebe114}.steam .club .btn::after{background:#3c211614}
+.steam .club .btn:hover{color:var(--esp);box-shadow:0 0 0 9px #f2ebe11c}
+.steam #reset::after{content:"↺"}.steam #reset:hover::after{transform:rotate(-180deg)}
+.steam #run::after{content:"▸";font-size:14px}.steam #run:hover::after{transform:scale(1.1)}
+/* cart, menu button, social icons */
+.steam .cart{border-radius:50%;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 14%,transparent),transparent),var(--ink);box-shadow:0 10px 20px -10px color-mix(in srgb,var(--esp) 80%,transparent)}
+.steam .cart:hover{transform:translateY(-2px)}
+.steam .burger{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.steam .soc a{box-shadow:none;background:#f2ebe11a}.steam .soc a:hover{background:var(--rust);box-shadow:0 0 0 6px #ae583940;transform:translateY(-2px)}
+/* top-bar links: a soft pill on hover and under the page you're on */
+@media(min-width:901px){.steam nav{gap:6px}.steam nav a{padding:8px 14px;border-radius:99px;background:none;transition:background .3s}.steam nav a:hover,.steam nav a[aria-current]{background:color-mix(in srgb,var(--ink) 9%,transparent)}}
+/* brew guide controls */
+.steam .step{box-shadow:none;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.steam .step button{background:var(--paper);box-shadow:0 4px 10px -6px color-mix(in srgb,var(--esp) 60%,transparent)}
+.steam .step button:hover:not(:disabled){background:var(--paper);transform:translateY(-1px)}
+.steam .presets button{background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:none;color:var(--ink)}.steam .presets button:hover{background:color-mix(in srgb,var(--ink) 11%,transparent);box-shadow:none}
+.steam .tips{background:color-mix(in srgb,var(--ink) 6%,transparent);padding:4px;border-radius:99px;gap:2px;width:fit-content;max-width:100%}
+.steam .tips button{box-shadow:none;min-height:42px}.steam .tips button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 4px 12px -6px color-mix(in srgb,var(--esp) 60%,transparent)}
+.steam .vid .pp{background:#ffffff33;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px #ffffff66}
+@media(prefers-reduced-motion:reduce){.steam .btn:hover,.steam .cart:hover{transform:none}}
+
+/* ---------- Clay buttons (chosen Dec 11, replacing Steam): raised like a key on a solid base, sinks in when tapped ----------
+   Pages opt in with <body class="clay">. Dark buttons on the cream theme, cream buttons on the dark theme. */
+.clay{--k-top:light-dark(#6a4130,#fffdf9);--k-bot:light-dark(#3c2116,#efe6da);--k-base:light-dark(#1d0f08,#8f7c66);--k-fg:light-dark(#F2EBE1,#3C2116);--l-top:light-dark(#fffdf9,#3a261b);--l-bot:light-dark(#efe6da,#2a1a12);--l-base:light-dark(#cdbca7,#000000);--l-fg:light-dark(#3C2116,#F2EBE1)}
+.clay .btn{border-radius:16px;font:700 16px/1 "Bricolage Grotesque","Hanken Grotesk",sans-serif;letter-spacing:-.01em;background:linear-gradient(180deg,var(--k-top),var(--k-bot) 62%);color:var(--k-fg);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -2px 0 #0000003a,0 5px 0 var(--k-base),0 12px 18px -6px #3c211680;transform:translateY(-3px);transition:transform .12s ease,box-shadow .12s ease,color .2s}
+.clay .btn::before,.clay a.btn::after{display:none}
+.clay .btn:hover{color:var(--k-fg);transform:translateY(-4px);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -2px 0 #0000003a,0 6px 0 var(--k-base),0 16px 22px -6px #3c211680}
+.clay .btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -1px 0 #0000003a,0 0 0 var(--k-base),0 3px 6px -3px #3c211680}
+.clay .btn.ghost{background:linear-gradient(180deg,var(--l-top),var(--l-bot));color:var(--l-fg);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #3c211614,0 5px 0 var(--l-base),0 12px 18px -6px #3c211640}
+.clay .btn.ghost:hover{color:var(--l-fg);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #3c211614,0 6px 0 var(--l-base),0 16px 22px -6px #3c211640}
+.clay .btn.ghost:active{box-shadow:inset 0 1px 0 #ffffff59,0 0 0 var(--l-base),0 3px 6px -3px #3c211640}
+.clay .btn.rust,.clay .btn.done{background:linear-gradient(180deg,#d07752,#ae5839 62%);color:#fff;box-shadow:inset 0 1px 0 #ffffff40,inset 0 -2px 0 #0000002e,0 5px 0 #7c3a22,0 12px 18px -6px #ae583980}
+.clay .btn.rust:hover,.clay .btn.done:hover{color:#fff;box-shadow:inset 0 1px 0 #ffffff40,0 6px 0 #7c3a22,0 16px 22px -6px #ae583980}
+.clay .btn.rust:active{box-shadow:inset 0 1px 0 #ffffff40,0 0 0 #7c3a22}
+.clay .club .btn{background:linear-gradient(180deg,#fffdf9,#efe6da);color:var(--esp);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 #3c211614,0 5px 0 #8f7c66,0 12px 18px -6px #0008}
+.clay .club .btn:hover{color:var(--esp);box-shadow:inset 0 1px 0 #fff,0 6px 0 #8f7c66,0 16px 22px -6px #0008}.clay .club .btn:active{box-shadow:0 0 0 #8f7c66}
+.clay .btn.add::after,.clay #reset::after,.clay #run::after{display:inline-block!important;width:auto!important;margin-left:10px!important;opacity:1!important;transform:none!important;font-size:18px}
+.clay .btn.add::after{content:"+"}.clay #reset::after{content:"↺";font-size:16px}.clay #run::after{content:"▸";font-size:14px}
+.clay .btn.done::after{display:none!important}
+/* offer strip, cart, menu button, social icons */
+.clay .offer{border-radius:22px;background:linear-gradient(180deg,#d07752,#ae5839);box-shadow:inset 0 1px 0 #ffffff40,0 6px 0 #7c3a22,0 14px 22px -8px #ae583980;transform:translateY(-3px);transition:transform .12s ease,box-shadow .12s ease}
+.clay .offer:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 #ffffff40,0 7px 0 #7c3a22,0 18px 26px -8px #ae583980}.clay .offer:active{transform:translateY(2px);box-shadow:0 0 0 #7c3a22}
+.clay .offer span{border-radius:12px;background:#ffffff2e}
+.clay .cart{border-radius:16px;background:linear-gradient(180deg,var(--k-top),var(--k-bot) 62%);color:var(--k-fg);box-shadow:inset 0 1px 0 #ffffff2e,0 4px 0 var(--k-base);transform:translateY(-2px);transition:transform .12s ease,box-shadow .12s ease}
+.clay .cart:hover{border-radius:16px;transform:translateY(-3px)}.clay .cart:active{transform:translateY(2px);box-shadow:0 0 0 var(--k-base)}
+.clay .burger{border-radius:14px;background:linear-gradient(180deg,var(--l-top),var(--l-bot));color:var(--l-fg);box-shadow:inset 0 1px 0 #ffffff59,0 4px 0 var(--l-base)}
+.clay .soc a{border-radius:14px;background:linear-gradient(180deg,#fffdf9,#e9dfd2);color:var(--esp);box-shadow:0 4px 0 #8f7c66;transition:transform .12s ease,box-shadow .12s ease}
+.clay .soc a:hover{background:linear-gradient(180deg,#fffdf9,#e9dfd2);color:var(--esp);transform:translateY(-1px);box-shadow:0 5px 0 #8f7c66}.clay .soc a:active{transform:translateY(3px);box-shadow:0 0 0 #8f7c66}
+@media(min-width:901px){.clay nav{gap:6px}.clay nav a{padding:8px 14px;border-radius:12px;background:none;transition:background .2s,box-shadow .2s}.clay nav a:hover,.clay nav a[aria-current]{background:linear-gradient(180deg,var(--l-top),var(--l-bot));box-shadow:0 3px 0 var(--l-base)}}
+/* brew guide controls */
+.clay .step{box-shadow:inset 0 2px 5px #3c211626;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:20px;padding:6px 6px 10px}
+.clay .step button{border-radius:14px;background:linear-gradient(180deg,var(--l-top),var(--l-bot));color:var(--l-fg);box-shadow:inset 0 1px 0 #ffffff59,0 4px 0 var(--l-base);transition:transform .12s ease,box-shadow .12s ease}
+.clay .step button:hover:not(:disabled){background:linear-gradient(180deg,var(--l-top),var(--l-bot));transform:translateY(-1px)}.clay .step button:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--l-base)}
+.clay .step output{font:800 24px "Bricolage Grotesque",sans-serif}
+.clay .presets button{border-radius:12px;color:var(--l-fg);background:linear-gradient(180deg,var(--l-top),var(--l-bot));box-shadow:inset 0 1px 0 #ffffff59,0 3px 0 var(--l-base);font-weight:600;transition:transform .12s ease,box-shadow .12s ease}
+.clay .presets button:hover{color:var(--l-fg);box-shadow:inset 0 1px 0 #ffffff59,0 4px 0 var(--l-base);transform:translateY(-1px)}.clay .presets button:active{transform:translateY(3px);box-shadow:0 0 0 var(--l-base)}
+.clay .tips{background:color-mix(in srgb,var(--ink) 6%,transparent);padding:5px 5px 8px;border-radius:18px;gap:4px;width:fit-content;max-width:100%;box-shadow:inset 0 2px 5px #3c211626}
+.clay .tips button{border-radius:13px;box-shadow:inset 0 1px 0 #ffffff59,0 3px 0 var(--l-base);background:linear-gradient(180deg,var(--l-top),var(--l-bot));color:var(--l-fg);font-family:"Bricolage Grotesque",sans-serif;font-weight:700;min-height:42px;transition:transform .12s ease,box-shadow .12s ease}
+.clay .tips button[aria-pressed=true]{background:linear-gradient(180deg,var(--k-bot),var(--k-top));color:var(--k-fg);box-shadow:inset 0 2px 5px #0006;transform:translateY(3px)}
+.clay .vid .pp{border-radius:14px;background:linear-gradient(180deg,#fffdf9,#efe6da);color:var(--esp);box-shadow:0 4px 0 #8f7c66}
+@media(prefers-reduced-motion:reduce){.clay .btn,.clay .btn:hover,.clay .cart,.clay .offer{transform:none}}
+
+/* ---------- phone pass (Dec 11): calmer scrolling ---------- */
+@supports not (overflow:clip){body{overflow-x:hidden}}
+@media(max-width:600px){
+ .rv{transform:none;transition:opacity .6s var(--ease);transition-delay:var(--d,0s)}
+ .zoom img,.zoom.in img{transform:none;transition:none}
+ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--bg) 96%,transparent)}
+}

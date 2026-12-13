@@ -1,5 +1,5 @@
 /* God's Chai — the tick on /order-confirmed/: the same particle light as the
- * signup box (assets/js/particles.js). The cart itself is assets/js/cart.js.
+ * signup box (assets/js/particles.js). The cart itself is assets/sp/cart.js.
  */
 (function () {
   'use strict';

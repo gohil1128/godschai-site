@@ -1,6 +1,6 @@
 /* God's Chai — our own payment page (/checkout/, shop-checkout.html).
  *
- * The order comes from the cart (window.GCCart, assets/js/cart.js). The card is
+ * The order comes from the cart (window.GCCart, assets/sp/cart.js). The card is
  * taken by Square's Web Payments SDK: its fields are Square's own secure
  * frames, so the card number goes straight to Square, which hands back a
  * one-time token. The checkout service (checkout/api/pay.js) then makes the

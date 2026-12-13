@@ -1,0 +1,29 @@
+---
+layout: default
+title: "Your cart | God's Chai Saskatoon"
+description: "Your God's Chai cart: masala chai premix pouches, free delivery in Saskatoon and tracked shipping across Canada."
+permalink: /cart/
+no_club: true
+sitemap: false
+robots: "noindex, follow"
+---
+{%- comment -%} The full cart page. assets/sp/cart.js fills [data-a] (the pouches) and [data-b] (the
+  summary and Check out) with the same cart as the slide-out one. {%- endcomment -%}
+<div id="gkPage" class="sp">
+<section class="band gkp-top"><div class="wrap">
+ <p class="gkp-steps" aria-label="Checkout has two steps"><b>1 · Cart</b><i></i><span>2 · Pay</span></p>
+ <h1 class="gkp-h" tabindex="-1" data-focus>Your <em>cart.</em></h1>
+ <p class="lede" data-cups></p>
+ {%- if site.data.shop.open %}
+ <div class="gkp-grid">
+  <div class="gkp-l" data-a></div>
+  <aside class="gkp-r" aria-label="Order summary"><div class="gkp-card" data-b></div>
+   <div class="gkp-help"><a href="{{ '/shipping/' | relative_url }}">Shipping</a><a href="{{ '/refunds/' | relative_url }}">Refunds</a><a href="mailto:{{ site.data.shop.email }}">Questions? {{ site.data.shop.email }}</a></div></aside>
+ </div>
+ {%- else %}
+ <p class="lede" style="margin-top:18px">The shop's closed for a moment. <a href="{{ '/premixes/' | relative_url }}">See the blends</a>.</p>
+ {%- endif %}
+ <noscript><p class="lede" style="margin-top:18px">The cart needs JavaScript. You can also order by email: {{ site.data.shop.email }}.</p></noscript>
+</div></section>
+<div class="gkp-bar" aria-label="Checkout"><div><small>Total</small><b data-t></b></div><button class="btn" type="button" data-co>Check out</button></div>
+</div>
