@@ -16,11 +16,11 @@
 </head>
 <body class="clay">
 <a class="gc-skip" href="#main">Skip to content</a>
-{% include sp-header.html %}
+{% if page.checkout %}{% include sp-checkout-header.html %}{% else %}{% include sp-header.html %}{% endif %}
 <main id="main">
 {{ content }}
 </main>
-{% include sp-footer.html %}
+{% unless page.checkout %}{% include sp-footer.html %}{% endunless %}
 {% if site.data.shop.open %}{% include sp-cart.html %}{% endif %}
 <script src="{{ '/assets/sp/site.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>

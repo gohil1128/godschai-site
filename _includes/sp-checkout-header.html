@@ -1,0 +1,6 @@
+{%- comment -%} The checkout page's own header ("slow pour" design): logo, secure checkout, back to the cart. No menu, so nothing pulls people away mid-payment. {%- endcomment -%}
+<header class="co-hd"><div class="wrap">
+ <a class="logo" href="{{ '/' | relative_url }}" aria-label="God's Chai home"><img class="lt" src="{{ '/assets/sp/img/logo-dark.png' | relative_url }}" alt="God's Chai" width="202" height="236"></a>
+ <span class="co-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout</span>
+ <a class="co-back" href="{{ '/cart/' | relative_url }}">Back to cart</a>
+</div></header>

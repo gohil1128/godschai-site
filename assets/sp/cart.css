@@ -214,3 +214,15 @@ html.gk-lock{overflow:hidden}
 .gk-hint{text-align:center;color:var(--rust);font-weight:600}
 .gk-cnote{margin-top:6px}
 .gk-how button{font-family:inherit}
+
+/* Dec 14: swipe an item left to delete it (the Remove link is gone) */
+.gk-it{position:relative}
+.gk-in{position:relative;z-index:1;background:var(--bg);touch-action:pan-y;transition:transform .3s var(--ease)}
+.gk-in.drag{transition:none;cursor:grabbing}
+.gk-del{position:absolute;z-index:0;top:10px;bottom:10px;left:30%;right:0;display:flex;align-items:center;justify-content:flex-end;padding-right:20px;border-radius:16px;background:#b3261e;color:#fff;font:700 15px "Bricolage Grotesque","Hanken Grotesk",sans-serif;opacity:0;transition:opacity .2s}
+.gk-it.sw .gk-del{opacity:1}
+.gk-it.out .gk-del{opacity:0}
+.gk-swhint{margin:10px 0 0;font-size:13px;color:var(--soft)}
+.gk-swhint[hidden]{display:none}
+@media(hover:hover) and (pointer:fine){.gk-swhint{display:none}}
+@media(prefers-reduced-motion:reduce){.gk-in{transition:none}}

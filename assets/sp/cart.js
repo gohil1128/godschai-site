@@ -131,6 +131,7 @@
   var partA =
     '<div class="gk-undo" data-undo hidden><span data-ut></span><button type="button" data-undo-btn>Undo</button></div>' +
     '<ul class="gk-list" data-list aria-label="Items in your cart"></ul>' +
+    '<p class="gk-swhint" data-swhint hidden>Swipe an item left to delete it.</p>' +
     '<div class="gk-empty" data-empty hidden>' +
     ' <svg class="gk-steam" viewBox="0 0 70 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 56c-8-10 8-16 0-30"/><path d="M35 56c-8-11 8-18 0-36"/><path d="M52 56c-8-10 8-16 0-30"/></svg>' +
     ' <h3>Your cart\'s empty.</h3><p>The kettle\'s on, though. Pick a blend and it lands right here.</p></div>' +
@@ -172,7 +173,7 @@
       return '<li class="gk-it" data-k="' + k + '"><div class="gk-in">' + thumb(k) +
         '<div class="gk-tx"><h3><a href="' + data.items[k].url + '">' + nm + '</a></h3><p>125 g pouch · about 25 cups</p><p class="gk-each" data-each></p></div>' +
         '<div class="gk-qty" role="group" aria-label="How many ' + nm + '"><button type="button" data-q="-1" aria-label="One less ' + nm + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output data-o></output><button type="button" data-q="1" aria-label="One more ' + nm + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div>' +
-        '<b class="gk-lt" data-l></b><button type="button" class="gk-rm" data-rm>Remove</button></div></li>';
+        '<b class="gk-lt" data-l></b></div><span class="gk-del" aria-hidden="true">Delete</span></li>';
     };
     var make = function (h) { var t = D.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; };
     var note = q('[data-note]');
@@ -218,6 +219,7 @@
       var u = q('[data-undo]');
       if (u) { u.hidden = !lastRm; if (lastRm) q('[data-ut]').textContent = 'Removed ' + NAME(lastRm.k) + '.'; }
       var em = q('[data-empty]'); if (em) em.hidden = keys.length > 0;
+      var sh = q('[data-swhint]'); if (sh) sh.hidden = !keys.length;
       var m = q('[data-meter]');
       if (m) {
         m.hidden = !keys.length;
@@ -278,7 +280,6 @@
       var t = e.target.closest('button'); if (!t || !root.contains(t)) return;
       var li = t.closest('li[data-k]'), k = li && li.dataset.k;
       if (t.dataset.q && k) setQty(k, state.q[k] + (+t.dataset.q));
-      else if (t.hasAttribute('data-rm') && k) setQty(k, 0);
       else if (t.dataset.add) {
         addKeys([t.dataset.add], 1);
         var nb = root.querySelector('li[data-k="' + t.dataset.add + '"] [data-q="1"]'); if (nb) nb.focus({ preventScroll: true });
@@ -287,6 +288,37 @@
       else if (t.hasAttribute('data-cx')) { ls.del('gc_code'); ls.del('gc_welcome'); save(); var i = q('[data-ci]'); if (i) i.focus(); }
       else if (t.hasAttribute('data-co')) checkout(t, root);
     });
+    // swipe an item left to delete it (Undo brings it back). The minus button at 1 also removes it.
+    var sw = null;
+    root.addEventListener('pointerdown', function (e) {
+      var row = e.target.closest && e.target.closest('.gk-in'); if (!row || !root.contains(row)) return;
+      if (e.button || e.target.closest('button,a,input,output')) return;
+      sw = { row: row, li: row.closest('li[data-k]'), x: e.clientX, y: e.clientY, dx: 0, on: false, id: e.pointerId };
+    });
+    root.addEventListener('pointermove', function (e) {
+      if (!sw || e.pointerId !== sw.id) return;
+      var dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+      if (!sw.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; }
+        if (dx > -10) return;
+        sw.on = true; sw.row.classList.add('drag'); sw.li.classList.add('sw');
+        try { sw.row.setPointerCapture(e.pointerId); } catch (x) {}
+      }
+      sw.dx = Math.min(0, dx);
+      sw.row.style.transform = 'translateX(' + sw.dx + 'px)';
+    });
+    var swEnd = function () {
+      if (!sw) return;
+      var s0 = sw; sw = null;
+      if (!s0.on) return;
+      s0.row.classList.remove('drag');
+      if (s0.dx < -Math.max(72, s0.row.offsetWidth * 0.33)) {
+        s0.row.style.transform = 'translateX(-110%)';
+        setTimeout(function () { setQty(s0.li.dataset.k, 0); }, still ? 0 : 180);
+      } else { s0.row.style.transform = ''; setTimeout(function () { s0.li.classList.remove('sw'); }, 300); }
+    };
+    root.addEventListener('pointerup', swEnd);
+    root.addEventListener('pointercancel', swEnd);
     root.addEventListener('submit', function (e) {
       var f = e.target.closest('[data-cf]'); if (!f) return;
       e.preventDefault();
@@ -397,7 +429,7 @@
     });
     // drag the sheet down to close it on phones
     var y0 = null, dy = 0, sc = pn.querySelector('.gk-sc');
-    pn.addEventListener('touchstart', function (e) { if (innerWidth > 700 || (e.target.closest('.gk-sc') && sc.scrollTop > 0) || e.target.closest('input,button,summary')) return; y0 = e.touches[0].clientY; dy = 0; }, { passive: true });
+    pn.addEventListener('touchstart', function (e) { if (innerWidth > 700 || (e.target.closest('.gk-sc') && sc.scrollTop > 0) || e.target.closest('input,button,summary,.gk-in')) return; y0 = e.touches[0].clientY; dy = 0; }, { passive: true });
     pn.addEventListener('touchmove', function (e) { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); pn.style.transform = 'translateY(' + dy + 'px)'; pn.style.transition = 'none'; }, { passive: true });
     pn.addEventListener('touchend', function () { if (y0 === null) return; y0 = null; pn.style.transition = ''; pn.style.transform = ''; if (dy > 90) closeDrawer(); });
     mount(pn);
@@ -527,7 +559,12 @@
     clear: function () { B.forEach(function (k) { state.q[k] = 0; }); save(); },
     open: openDrawer, close: closeDrawer,
     hosted: hosted,
-    code: activeCode
+    code: activeCode,
+    // for the checkout page (assets/sp/checkout.js)
+    setQty: function (k, v) { if (state.q.hasOwnProperty(k)) setQty(k, v); },
+    add: function (k, n) { if (state.q.hasOwnProperty(k)) addKeys([k], n || 1); },
+    setCode: function (c) { c = String(c || '').trim().toUpperCase(); if (!data.codes || !data.codes[c]) return false; ls.set('gc_code', c); save(); return true; },
+    clearCode: function () { ls.del('gc_code'); ls.del('gc_welcome'); save(); }
   };
   // the thank-you page: the order number and receipt our payment page just took
   var last = D.querySelector('[data-gc-last-order]');
