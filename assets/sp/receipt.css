@@ -1,44 +1,132 @@
-/* Our own receipt ("slow pour" look): /receipt/, drawn by assets/sp/receipt.js */
-.rc{padding-top:calc(var(--hdh,74px) + clamp(28px,4vw,60px))!important}
-.rc .wrap{max-width:640px}
-.rc [hidden]{display:none!important}
-.rc-slip{position:relative;background:var(--paper);border-radius:28px 28px 0 0;padding:clamp(26px,5vw,48px) clamp(22px,5vw,44px) clamp(40px,6vw,56px);box-shadow:0 1px 0 #ffffff80 inset,0 18px 40px -22px #3c211650}
-/* the torn edge along the bottom */
-.rc-slip::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(135deg,var(--paper) 25%,transparent 25%) -10px 0/20px 12px,linear-gradient(225deg,var(--paper) 25%,transparent 25%) -10px 0/20px 12px}
-.rc-k{font:600 14px "Hanken Grotesk",sans-serif;color:var(--rust);letter-spacing:.02em}
-.rc-h{font-size:clamp(40px,8vw,68px);line-height:.96;letter-spacing:-.03em;margin:10px 0 0}
-.rc-h em{color:var(--rust)}
-.rc-meta{margin-top:16px;color:var(--soft);font-size:15px}
-.rc-items{list-style:none;margin:26px 0 0;padding:0;border-top:1.5px dashed var(--line)}
-.rc-items li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:14px 0;border-bottom:1.5px dashed var(--line);font-size:17px}
-.rc-items .q{color:var(--soft);font-variant-numeric:tabular-nums}
-.rc-items .n{font-weight:600}
-.rc-items .p{font-variant-numeric:tabular-nums}
-.rc-tot{margin:14px 0 0;display:grid;gap:8px}
-.rc-tot>div{display:flex;justify-content:space-between;gap:16px;font-size:16px;color:var(--soft)}
-.rc-tot dd{margin:0;font-variant-numeric:tabular-nums;color:var(--ink)}
-.rc-tot .dis dd{color:var(--rust)}
-.rc-tot .all{margin-top:8px;padding-top:14px;border-top:1.5px solid var(--ink);align-items:baseline;color:var(--ink)}
-.rc-tot .all dt{font:400 28px/1 "Instrument Serif",Georgia,serif}
-.rc-tot .all dd{font:800 28px/1 "Bricolage Grotesque","Hanken Grotesk",sans-serif;letter-spacing:-.02em}
-.rc-dn{margin-top:18px;font-size:15px;color:var(--soft)}
-.rc-dn b{color:var(--ink);font-weight:600}
-.rc-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px}
-.rc-paid{font-size:15px;color:var(--soft)}
-.rc-stamp{flex:none;padding:6px 16px;border:2.5px solid var(--rust);border-radius:10px;color:var(--rust);font:800 20px/1 "Bricolage Grotesque","Hanken Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-8deg);opacity:.8}
-.rc-note{margin-top:18px;color:var(--soft);font-size:17px}
-.rc-note a,.rc-help a,.rc-next a{color:var(--rust)}
-.rc-next{margin-top:34px;padding:22px;border-radius:22px;background:var(--paper)}
-.rc-next h2{font-size:24px;margin-bottom:6px}
-.rc-next p{color:var(--soft);font-size:16px}
-.rc-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.rc-help{margin-top:22px;font-size:14.5px;color:var(--soft)}
-@media(max-width:520px){.rc-act .btn{flex:1 1 100%;justify-content:center}}
-@media print{
- body{background:#fff!important}
- #hd,header,footer,.gk-dw,.gk-veil,.rc-act,.rc-help,.gc-veil,.gk-pill,.gk-toast{display:none!important}
- .rc{padding-top:0!important}
- .rc-slip{box-shadow:none;border:1px solid #ccc;border-radius:0}
- .rc-slip::after{display:none}
- .rc-next{background:none;border:1px solid #ccc}
-}
+/* Receipt page ("slow pour" design, receipt.html): /receipt/, drawn by assets/sp/receipt.js */
+.rc-top{position:relative;isolation:isolate;overflow:hidden;background:var(--esp);color:var(--cream);text-align:center;padding:clamp(34px,6vw,64px) max(5vw,18px) clamp(70px,9vw,104px)}
+.rc-top>img{position:absolute;inset:0;z-index:-2;object-position:50% 58%;filter:saturate(.85)}
+.rc-top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#1d0f08cc,#3c2116b3 45%,#3c2116f2)}
+.rc-logo{width:84px;margin:0 auto 18px;display:block}
+.rc-logo img{object-fit:contain}
+.rc-top h1{font-size:clamp(48px,9vw,84px);line-height:.95;letter-spacing:-.02em}
+.rc-top h1 em{color:#F2A27E}
+.rc-top p{margin-top:12px;font-size:17px;color:#e3d6c8}
+.rc{max-width:560px;margin:calc(-1 * clamp(44px,6vw,64px)) auto 0;padding:0 16px clamp(60px,8vw,100px);display:grid;gap:18px;position:relative}
+
+/* the ticket: paper with a torn chai-stall edge top and bottom */
+/* Dec 14 (Harsh: change the half circles at the top): rounded top like a card, bottom torn in a zigzag like a till roll */
+.tk{position:relative;background:var(--paper);padding:30px clamp(20px,5vw,34px) 34px;border-radius:24px 24px 0 0;filter:drop-shadow(0 18px 26px #3c211633);
+ -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/16px 10px repeat-x;
+ mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/16px 10px repeat-x}
+/* Dec 14 (Harsh picked P3): total on the left, a thin ringed tick on the right */
+.tk-hd{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.tk-hd .lf{display:grid;gap:10px;min-width:0}
+.ok{display:grid;justify-items:center;gap:6px;flex:none;color:var(--rust);font:700 14px/1 "Bricolage Grotesque",sans-serif}
+.ok i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:2.5px solid var(--rust)}
+.ok svg{width:24px;height:24px}
+.tk-big{font:800 clamp(48px,13vw,68px)/.9 "Bricolage Grotesque",sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.tk-meta{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 10px;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
+.tk-meta b{color:var(--ink);font:700 15px/1.45 "Bricolage Grotesque",sans-serif}
+.tk-meta span+span::before{content:"·";margin-right:10px}
+.tk hr{border:0;height:2px;margin:20px 0;background:radial-gradient(circle,var(--line) 1.2px,transparent 1.6px) 0 50%/10px 2px repeat-x}
+.tk-row{display:flex;align-items:center;gap:12px}
+.pay .tk-ico{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:color-mix(in srgb,var(--rust) 14%,transparent);color:var(--rust)}
+.tk-ico svg{width:21px;height:21px}
+.tk-row p{flex:1;line-height:1.35}
+.tk-row p small{display:block;font-size:14px;color:var(--soft)}
+.free{font:700 13px/1 "Hanken Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+/* delivery (Dec 14, Harsh: new truck): a drawn chai auto-rickshaw on its own road, in place of the outline truck */
+.dv{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:14px;padding:12px 16px 12px 10px;border-radius:18px;background:var(--bg)}
+.dv p{line-height:1.35;font-weight:600}
+.dv p small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.rk{width:96px;height:auto;overflow:visible}
+.rk .body{fill:var(--esp)}.rk .roof{fill:var(--rust)}.rk .win{fill:#e8ded0}.rk .wheel{fill:var(--esp)}.rk .hub{fill:#F2EBE1}
+.rk .lamp,.rk .glass{fill:#F2A27E}.rk .seat{fill:#d07752}.rk .road{stroke:var(--soft);opacity:.45}
+.rk .steam{fill:none;stroke:var(--rust);stroke-width:1.8;stroke-linecap:round;opacity:.55}
+:root[data-theme=dark] .rk .body,:root[data-theme=dark] .rk .wheel{fill:#5a3526}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rk .body,:root:not([data-theme=light]) .rk .wheel{fill:#5a3526}}
+@media(prefers-reduced-motion:no-preference){.rk .ride{animation:bob 1.6s ease-in-out infinite}.rk .steam{animation:puff 2.4s ease-in-out infinite}.rk .steam+.steam{animation-delay:.8s}}
+@keyframes bob{50%{transform:translateY(-1px)}}
+@keyframes puff{0%{opacity:0;transform:translateY(3px)}40%{opacity:.6}100%{opacity:0;transform:translateY(-5px)}}
+/* Dec 14 (Harsh picked D3, chai version): a steaming cutting-chai glass, a dotted trail of chai drops, and a pin with a cup in it */
+.cr{width:96px;height:auto;overflow:visible}
+.cr .trail{fill:none;stroke:var(--rust);stroke-width:2.3;stroke-linecap:round;stroke-dasharray:0 5}
+.cr .glass{fill:#d07752}.cr .foam{fill:#F2EBE1}.cr .pin,.cr .cup{fill:var(--rust)}.cr .pinin{fill:var(--paper)}
+.cr .steam{fill:none;stroke:var(--rust);stroke-width:1.7;stroke-linecap:round;opacity:.55}
+@media(prefers-reduced-motion:no-preference){.cr .trail{animation:drip 1.4s linear infinite}.cr .steam{animation:puff 2.4s ease-in-out infinite}.cr .steam+.steam{animation-delay:.8s}}
+@keyframes drip{to{stroke-dashoffset:-5}}
+/* Dec 14 (Harsh: the scene needs a clear meaning): the Saskatoon drive as the delivery card's picture, with a caption that says what it shows. No overlays, no tracking claims */
+.dl4{margin:0;border-radius:18px;overflow:hidden;background:var(--bg)}
+.dl4 video{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+.dl4 figcaption{display:grid;gap:4px;padding:12px 16px 14px}
+.dl4-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dl4-hd b{font:700 16px/1.3 "Bricolage Grotesque",sans-serif}
+.dl4-tx{font-size:14.5px;line-height:1.45;color:var(--soft)}
+@media(max-width:400px){.dv{grid-template-columns:76px 1fr auto;gap:10px}.rk,.cr{width:76px}}
+/* item */
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:4px 14px;align-items:start}
+/* Dec 14 (Harsh: photo should fill its little square): square crop of the pouch photo */
+.it img{grid-row:span 3;width:64px;height:64px;object-fit:cover;border-radius:14px}
+.it h3{font:700 17px/1.25 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
+.it h3 span{font:500 15px "Hanken Grotesk",sans-serif;color:var(--soft)}
+.it .amt{font:700 17px/1.25 "Hanken Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.it .reg{grid-column:2/-1;font-size:14px;color:var(--soft)}
+.it .reg s{text-decoration-thickness:1.5px;text-decoration-color:var(--rust)}
+.it .disc{grid-column:2/-1;justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:5px 10px 5px 8px;border-radius:9px;background:color-mix(in srgb,var(--rust) 12%,transparent);color:var(--rust);font:600 13.5px/1.2 "Hanken Grotesk",sans-serif}
+.it .disc svg{width:15px;height:15px;flex:none}
+/* totals */
+.sum{display:grid;gap:8px;font-variant-numeric:tabular-nums}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum span{color:var(--soft)}
+.sum .big{margin-top:6px;padding-top:12px;border-top:1.5px solid var(--ink);font:800 21px/1.1 "Bricolage Grotesque",sans-serif}
+.sum .big span{color:var(--ink)}
+.saved{margin-top:14px;text-align:center;font:400 22px/1.2 "Instrument Serif",Georgia,serif}
+.saved em{font-size:24px}
+/* card used */
+.visa{display:grid;place-items:center;width:52px;height:34px;flex:none;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1px #3c211626;color:#1a1f71;font:italic 900 15px/1 Arial,sans-serif;letter-spacing:-.02em}
+.pay p{font-variant-numeric:tabular-nums}
+.tk-ft{margin-top:20px;text-align:center;font-size:13.5px;color:var(--soft);line-height:1.5}
+.tk-ft b{display:block;font:400 22px/1.1 "Instrument Serif",Georgia,serif;color:var(--ink)}
+
+/* cards under the ticket */
+.rc-card{background:var(--paper);border-radius:26px;padding:24px clamp(18px,4vw,28px);text-align:center}
+.rc-card h2{font-size:clamp(30px,6vw,38px)}
+.rc-card>p{margin-top:6px;color:var(--soft);font-size:16px}
+.faces{display:flex;justify-content:center;gap:14px;margin-top:18px}
+.faces .btn{flex-direction:column;gap:8px;min-height:auto;width:118px;padding:14px 10px 12px;font-size:15px}
+.faces svg{width:44px;height:44px}
+.faces .btn[aria-pressed=true]{transform:translateY(3px);box-shadow:inset 0 2px 6px #0006}
+.fb-more{display:grid;gap:10px;margin-top:16px;text-align:left}
+.fb-more[hidden]{display:none}
+.fb-more label{font-size:14px;font-weight:600}
+.fb-more textarea{width:100%;min-height:88px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",sans-serif;resize:vertical}
+.fb-more textarea:focus{outline:0;border-color:var(--ink)}
+.fb-more .btn{justify-self:start}
+.fb-done{margin-top:14px;font:400 22px/1.2 "Instrument Serif",Georgia,serif}
+.fb-done[hidden]{display:none}
+.next{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;text-align:left;padding:14px}
+/* Dec 14 (Harsh: fit the premix photo to the frame): frame now matches the photo's 3:4 shape, so the whole pouch shows */
+.next img{width:120px;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 50%;border-radius:18px}
+.next h2{font-size:30px}
+.next p{margin:4px 0 12px;color:var(--soft);font-size:15px}
+.next .btns{display:flex;gap:10px;flex-wrap:wrap}
+.next .btn{min-height:44px;padding:0 18px;font-size:15px}
+/* help + Square lines (Dec 14, Harsh: last lines looked misaligned): one centred column, links as even pills, Square line in two tidy lines */
+.fine{display:grid;justify-items:center;gap:10px;text-align:center;font-size:14px;color:var(--soft);line-height:1.5;padding-top:6px}
+.fine-h{font:400 22px/1.2 "Instrument Serif",Georgia,serif;color:var(--ink)}
+.fine-l{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 0;font-size:15px}
+/* Dec 14 (Harsh: not poppy): plain text links with thin dots between, underline only on hover */
+.fine-l a{padding:6px 2px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.fine-l a:hover{border-color:var(--rust);color:var(--rust)}
+.fine-l i{font-style:normal;margin:0 10px;color:var(--soft)}
+.sq{display:grid;justify-items:center;gap:2px;margin-top:6px;font-size:13px}
+.sq svg{width:16px;height:16px;margin-bottom:2px}
+.sq a{color:var(--ink);text-underline-offset:3px}
+@media(max-width:420px){.next{grid-template-columns:96px 1fr}.next img{width:96px;height:auto}.faces .btn{width:104px}}
+@media print{.rc-top>img,.rc-top::after,.rc-card,footer,.no-print{display:none!important}
+ .rc-top{background:none;color:#000;padding:0 0 10px}.rc-top p{color:#333}.rc-logo .dk{display:none}.rc-logo .lt{display:block!important}
+ .rc{margin:0 auto}.tk{filter:none;-webkit-mask:none;mask:none;border:1px solid #ccc}}
+
+/* loading and not-found states of the live page */
+.tk-ld{color:var(--soft);text-align:center;padding:30px 0}
+.tk-err h2{font-size:clamp(30px,6vw,38px)}.tk-err p{margin-top:8px;color:var(--soft)}.tk-err a{color:var(--rust)}
+.tk-note{margin-top:14px;font-size:14.5px;color:var(--soft)}
+.fine-l a:focus-visible,.sq a:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.visa.other{width:auto;min-width:52px;padding:0 8px;font:700 11px/1 "Hanken Grotesk",Arial,sans-serif;font-style:normal;letter-spacing:.02em;color:var(--ink);text-align:center;white-space:nowrap}
+.sum .dis b{color:var(--rust)}

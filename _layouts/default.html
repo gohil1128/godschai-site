@@ -16,7 +16,7 @@
 </head>
 <body class="clay">
 <a class="gc-skip" href="#main">Skip to content</a>
-{% if page.checkout %}{% include sp-checkout-header.html %}{% else %}{% include sp-header.html %}{% endif %}
+{% if page.checkout %}{% include sp-checkout-header.html %}{% elsif page.bare_header %}{% else %}{% include sp-header.html %}{% endif %}
 <main id="main">
 {{ content }}
 </main>

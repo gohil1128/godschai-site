@@ -5,36 +5,66 @@ description: "Your God's Chai order receipt."
 permalink: /receipt/
 sitemap: false
 robots: "noindex, nofollow"
+bare_header: true
 head_extra: '<link rel="stylesheet" href="/assets/sp/receipt.css">'
 ---
 {%- comment -%}
-  Our own receipt ("slow pour" look), shown instead of Square's. The thank-you page and the order
-  email link here as /receipt/?p=<Square payment id>; assets/sp/receipt.js fetches it from
-  checkout/api/receipt.js and draws it. Square still sends its own receipt for payments made on
-  its hosted page; this one covers payments taken on our own page.
+  Our own receipt, from the "slow pour" design (receipt.html), shown instead of Square's. The thank-you
+  page and the order email link here as /receipt/?p=<Square payment id>; assets/sp/receipt.js fetches the
+  order from checkout/api/receipt.js and fills in the ticket. Every figure is the real order's: a line
+  shows only when the order has it.
 {%- endcomment -%}
 {%- assign shop = site.data.shop -%}
 {%- assign rc_api = "" -%}
 {%- if shop.checkout_api != "" -%}{%- assign rc_api = shop.checkout_api | replace: "/api/checkout", "/api/receipt" -%}{%- endif -%}
-<div class="sp">
-<section class="band rc" aria-labelledby="page-h1"><div class="wrap">
- <div class="rc-slip" id="rcSlip" data-api="{{ rc_api }}" data-email="{{ shop.email }}" aria-live="polite">
-  <p class="rc-k" id="rcK">Receipt</p>
-  <h1 id="page-h1" class="rc-h">Finding your <em>receipt…</em></h1>
-  <div id="rcBody"></div>
+<div class="sp" id="rcRoot" data-api="{{ rc_api }}" data-email="{{ shop.email }}" data-img="{{ '/assets/sp/img/' | relative_url }}">
+
+<section class="rc-top">
+ <img src="{{ '/assets/sp/img/full-tray-m.jpg' | relative_url }}" alt="" aria-hidden="true">
+ <a class="rc-logo" href="{{ '/' | relative_url }}" aria-label="God's Chai home"><img class="dk" src="{{ '/assets/sp/img/logo-cream.png' | relative_url }}" alt="God's Chai"><img class="lt" src="{{ '/assets/sp/img/logo-dark.png' | relative_url }}" alt="" style="display:none"></a>
+ <h1 id="page-h1">Thank you<em>, chai friend.</em></h1>
+ <p id="rcSub">Your order is in. Here's your receipt.</p>
+</section>
+
+<div class="rc" id="rcMain" aria-live="polite">
+ <article class="tk" aria-label="Receipt" id="rcTicket"><p class="tk-ld">Finding your receipt…</p></article>
+
+ <section class="rc-card" aria-labelledby="fbH" id="rcFb" hidden>
+  <h2 id="fbH">How was your <em>chai?</em></h2>
+  <p>Your note comes straight to the people who blend your chai.</p>
+  <div class="faces" role="group" aria-label="Rate your order">
+   <button class="btn ghost" type="button" data-f="good" aria-pressed="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="24" cy="24" r="20"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/><circle cx="31" cy="20" r="1.6" fill="currentColor"/><path d="M15.5 28.5c4.6 5.3 12.4 5.3 17 0"/></svg>Loved it</button>
+   <button class="btn ghost" type="button" data-f="bad" aria-pressed="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="24" cy="24" r="20"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/><circle cx="31" cy="20" r="1.6" fill="currentColor"/><path d="M16 33c4.4-5 11.6-5 16 0"/></svg>Not quite</button>
+  </div>
+  <form class="fb-more" id="fbMore" hidden>
+   <label for="fbTxt" id="fbQ">Anything you'd like to add?</label>
+   <textarea id="fbTxt" maxlength="1500" placeholder="A line or two is plenty"></textarea>
+   <button class="btn" type="submit" id="fbSend">Send</button>
+  </form>
+  <p class="fb-done" id="fbDone" hidden>Thank you. <em>We read every one.</em></p>
+  <p class="fb-done" id="fbErr" hidden>That didn't send. Please write to <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>.</p>
+ </section>
+
+ <section class="rc-card next" aria-labelledby="nxH" id="rcNext" hidden>
+  <img src="{{ '/assets/sp/img/s-rose-m.jpg' | relative_url }}" alt="">
+  <div>
+   <h2 id="nxH">Brew it <em>right.</em></h2>
+   <p>Four short steps, with a video for each.</p>
+   <div class="btns"><a class="btn" href="{{ '/how-to-make-masala-chai/' | relative_url }}">Brew guide</a></div>
+  </div>
+ </section>
+
+ <div class="fine">
+  <p class="fine-h">Questions about this order?</p>
+  <div class="fine-l"><a href="mailto:{{ shop.email }}">{{ shop.email }}</a><i aria-hidden="true">·</i><a href="{{ '/shipping/' | relative_url }}">Shipping</a><i aria-hidden="true">·</i><a href="{{ '/refunds/' | relative_url }}">Refunds</a></div>
+  <p class="sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payment processed securely by Square</span><a href="https://squareup.com/ca/en/legal/general/privacy-no-account">Square Buyer Privacy Policy</a></p>
  </div>
- <noscript><p class="rc-note">This page needs JavaScript to show your receipt. Email <a href="mailto:{{ shop.email }}">{{ shop.email }}</a> and we'll send it.</p></noscript>
- <div class="rc-next" id="rcNext" hidden>
-  {%- for z in shop.zones %}
-  <div data-zone="{{ z[0] }}" hidden><h2>What happens next</h2><p>{{ z[1].how }} {{ z[1].when }}{% if z[0] == "canada" %} We'll email the tracking number once it's in the post.{% endif %}</p></div>
-  {%- endfor %}
- </div>
- <div class="rc-act" id="rcAct" hidden>
-  <button class="btn" type="button" id="rcPrint">Save or print</button>
-  <a class="btn ghost" href="{{ '/how-to-make-masala-chai/' | relative_url }}">Brew guide</a>
-  <a class="btn ghost" href="{{ '/' | relative_url }}">Back to the shop</a>
- </div>
- <p class="rc-help" id="rcHelp" hidden>Questions about your order? <a href="mailto:{{ shop.email }}">{{ shop.email }}</a> · <a href="{{ '/refunds/' | relative_url }}">Refunds</a> · <a href="{{ '/shipping/' | relative_url }}">Shipping</a></p>
-</div></section>
+</div>
+
+<template id="rcZones">
+ {%- for z in shop.zones %}
+ <i data-zone="{{ z[0] }}" data-how="{{ z[1].how | escape }}" data-when="{{ z[1].when | escape }}"></i>
+ {%- endfor %}
+</template>
 </div>
 <script src="{{ '/assets/sp/receipt.js' | relative_url }}" defer></script>
