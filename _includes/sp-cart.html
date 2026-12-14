@@ -17,7 +17,7 @@
  "payPage":{% if shop.pay_on_site and shop.checkout_api != "" %}{{ '/checkout/' | relative_url | jsonify }}{% else %}""{% endif %},
  "cartPage":{{ '/cart/' | relative_url | jsonify }},
  "blends":[{% for p in site.data.premixes %}{{ p.key | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}],
- "items":{ {%- for p in site.data.premixes -%}{{ p.key | jsonify }}:{"name":{{ p.name | jsonify }},"url":{{ '/premixes/' | relative_url | append: p.slug | append: '/' | jsonify }},"img":{{ o | append: p.img | append: '-250.jpg' | jsonify }},"cut":{% if p.key == 'r' %}{{ sp | append: 'pouch-rose.webp' | jsonify }}{% else %}{{ sp | append: 'pouch-masala.webp' | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor -%} },
+ "items":{ {%- for p in site.data.premixes -%}{{ p.key | jsonify }}:{"name":{{ p.name | jsonify }},"url":{{ '/' | relative_url | append: '#shop' | jsonify }},"img":{% if p.key == 'r' %}{{ sp | append: 'p-rose-m.jpg' | jsonify }}{% else %}{{ sp | append: 'sku-masala-m.jpg' | jsonify }}{% endif %},"cut":{% if p.key == 'r' %}{{ sp | append: 'pouch-rose.webp' | jsonify }}{% else %}{{ sp | append: 'pouch-masala.webp' | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor -%} },
  "fees":{ {%- for z in shop.zones -%}{{ z[0] | jsonify }}:{{ z[1].fee }}{% unless forloop.last %},{% endunless %}{%- endfor -%} },
  "tax":{ {%- for z in shop.zones -%}{{ z[0] | jsonify }}:{{ z[1].tax | default: 0 }}{% unless forloop.last %},{% endunless %}{%- endfor -%} },
  "taxName":{{ shop.zones.saskatoon.tax_name | default: "Tax" | jsonify }},

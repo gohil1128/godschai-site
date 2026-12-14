@@ -36,19 +36,19 @@ head_extra: '<link rel="preload" href="/assets/sp/img/g-hero-sunset.webp" as="im
 <section class="band" id="shop"><div class="wrap">
  <div class="head"><div><h2 class="words">Two blends. <em>Zero shortcuts.</em></h2><p class="lede rv" style="--d:.2s">Free delivery in Saskatoon. Tracked shipping across Canada, free from {{ shop.zones.canada.free_from }} pouches.</p></div></div>
  <div class="prods" id="prods">
-  {%- for p in site.data.premixes %}
-  {%- capture purl %}{{ '/premixes/' | relative_url }}{{ p.slug }}/{% endcapture %}
+  {%- assign shots = "s2-masala|Original Masala premix pouch on a deep maroon studio backdrop|Bold and warm. Cardamom, ginger, cassia, clove and pepper with Assam.;s-rose|Rose & Cardamom premix pouch on a soft pink studio backdrop|Softer. Rose petals lifting the cardamom, for people who say chai is too strong." | split: ";" -%}
+  {%- for p in site.data.premixes %}{% assign sh = shots[forloop.index0] | split: "|" %}
   <article class="prod rv" style="--d:{% if forloop.first %}0s{% else %}.15s{% endif %}">
-   <a class="ph zoom" href="{{ purl }}" style="border-radius:28px" aria-label="{{ p.name }} premix"><picture><source type="image/webp" srcset="{{ o }}{{ p.scene }}-480.webp 480w, {{ o }}{{ p.scene }}-960.webp 960w" sizes="(max-width:600px) 78vw, 40vw"><img class="fg" src="{{ o }}{{ p.scene }}-960.jpg" srcset="{{ o }}{{ p.scene }}-480.jpg 480w, {{ o }}{{ p.scene }}-960.jpg 960w" sizes="(max-width:600px) 78vw, 40vw" alt="{{ p.alt }}" loading="lazy" width="960" height="1200"></picture></a>
-   <div class="row"><h3><a href="{{ purl }}">{{ p.name }}</a></h3><span class="price" data-gc-price="{{ shop.price }}">${{ shop.price }}</span></div>
+   <div class="ph zoom" style="border-radius:28px"><picture><source type="image/webp" srcset="{{ sp }}{{ sh[0] }}-m.webp 720w, {{ sp }}{{ sh[0] }}.webp 864w" sizes="(max-width:600px) 82vw, 40vw"><img class="fg" src="{{ sp }}{{ sh[0] }}.jpg" srcset="{{ sp }}{{ sh[0] }}-m.jpg 720w, {{ sp }}{{ sh[0] }}.jpg 864w" sizes="(max-width:600px) 82vw, 40vw" alt="{{ sh[1] }}" loading="lazy" width="864" height="1152" style="object-position:50% 50%"></picture></div>
+   <div class="row"><h3>{{ p.name }}</h3><span class="price" data-gc-price="{{ shop.price }}">${{ shop.price }}</span></div>
    <span class="meta">125 g pouch · about 25 cups</span>
-   <p>{{ p.tagline }}.</p>
-   {%- if shop.open %}<button class="btn add" type="button" data-gc-add="{{ p.key }}">Add to cart</button>{% else %}<a class="btn" href="{{ purl }}">See the blend</a>{% endif %}
+   <p>{{ sh[2] }}</p>
+   {%- if shop.open %}<button class="btn add" type="button" data-gc-add="{{ p.key }}">Add to cart</button>{% endif %}
   </article>
   {%- endfor %}
  </div>
  {%- if shop.pair_price %}
- <div class="pair rv"><div class="lbl">{% for p in site.data.premixes %}<img src="{{ o }}{{ p.img }}-250.jpg" alt="" loading="lazy" width="250" height="438">{% endfor %}</div><div><h3>Can't pick? Try both.</h3><p class="mono" style="margin-top:4px"><span data-gc-pairnote>${{ shop.pair_price }}<s>${{ shop.price | times: 2 }}</s> · </span>about 50 cups</p></div>{% if shop.open %}<button class="btn rust add" type="button" data-gc-add="{% for p in site.data.premixes %}{{ p.key }}{% unless forloop.last %},{% endunless %}{% endfor %}">Add the pair</button>{% endif %}</div>
+ <div class="pair rv"><div class="lbl"><img src="{{ sp }}label-masala-sku.jpg" alt="" loading="lazy" width="88" height="152"><img src="{{ sp }}label-rose-sku.jpg" alt="" loading="lazy" width="88" height="152"></div><div><h3>Can't pick? Try both.</h3><p class="mono" style="margin-top:4px"><span data-gc-pairnote>${{ shop.pair_price }}<s>${{ shop.price | times: 2 }}</s> · </span>about 50 cups</p></div>{% if shop.open %}<button class="btn rust add" type="button" data-gc-add="{% for p in site.data.premixes %}{{ p.key }}{% unless forloop.last %},{% endunless %}{% endfor %}">Add the pair</button>{% endif %}</div>
  {%- endif %}
  <a class="offer rv" href="#join"><b>New here? Take {{ shop.welcome_percent }}% off your first order.</b><span>Join the Chai Club →</span></a>
 </div></section>
@@ -71,7 +71,6 @@ head_extra: '<link rel="preload" href="/assets/sp/img/g-hero-sunset.webp" as="im
   {%- endif %}{% endfor %}
  </ul>
  <button class="btn ghost more" id="more" type="button" aria-expanded="false">See all upcoming dates</button>
- <p class="more"><a href="{{ '/events/' | relative_url }}">Every pop-up, past and coming</a></p>
 
  <div class="book" data-in>
   <figure class="snap" style="--i:0;--r:-2deg"><div class="ph"><picture><source type="image/webp" srcset="{{ sp }}community-cart.webp"><img src="{{ sp }}community-cart.jpg" alt="Three iced chais raised for a cheers at the cart" loading="lazy" style="object-position:50% 40%"></picture></div><figcaption>Cheers from the line</figcaption></figure>
@@ -85,9 +84,9 @@ head_extra: '<link rel="preload" href="/assets/sp/img/g-hero-sunset.webp" as="im
   <div>
    <h2 class="words">Bring the cart to <em>your</em> thing.</h2>
    <ul>
-    <li class="rv" style="--d:.1s"><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-32 24 24)"><path d="M24 7C31 12.5 33.5 20 33.5 26S30.5 37.5 24 42C17.5 37.5 14.5 32 14.5 26S17 12.5 24 7z"/><path d="M24 9.5c2.6 8 2.6 22 0 30M19.6 12.5c-1.6 8-1.4 19 1.2 25.5M28.4 12.5c1.6 8 1.4 19-1.2 25.5"/><path d="M24 7c-.2-1.6.4-2.8 1.4-3.6M24 42v2.4"/></g></svg></i><span><b>Weddings, offices and festivals.</b> Tell us the date and headcount and we'll plan the chai bar around it. <a href="{{ '/catering/' | relative_url }}">More on catering</a>.</span></li>
+    <li class="rv" style="--d:.1s"><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-32 24 24)"><path d="M24 7C31 12.5 33.5 20 33.5 26S30.5 37.5 24 42C17.5 37.5 14.5 32 14.5 26S17 12.5 24 7z"/><path d="M24 9.5c2.6 8 2.6 22 0 30M19.6 12.5c-1.6 8-1.4 19 1.2 25.5M28.4 12.5c1.6 8 1.4 19-1.2 25.5"/><path d="M24 7c-.2-1.6.4-2.8 1.4-3.6M24 42v2.4"/></g></svg></i><span><b>Weddings, offices and festivals.</b> Tell us the date and headcount and we'll plan the chai bar around it.</span></li>
     <li class="rv" style="--d:.2s"><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-30 24 24)"><path d="M10 14.5H41M10 23H41M10 31.5H41"/><path d="M41 14.5c1.6 0 1.6 8.5 0 8.5M41 23c1.6 0 1.6 8.5 0 8.5"/><path d="M10 14.5a4.25 4.25 0 1 0 4 4.6a2.1 2.1 0 1 0-2.2 2"/><path d="M10 23a4.25 4.25 0 1 0 4 4.6a2.1 2.1 0 1 0-2.2 2"/><path d="M18 17.5h9M30 19.5h6M17 26h7M27 28.5h9"/></g></svg></i><span><b>Hot or iced, your call.</b> The same pot we run at every pop-up.</span></li>
-    <li class="rv" style="--d:.3s"><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(32 24 24)"><circle cx="24" cy="10.5" r="4.6"/><path d="M24 18.5c-4.6-.8-7.6-4.4-7.6-9.4c2.8 1.6 4.8 4.2 5.6 8M24 18.5c4.6-.8 7.6-4.4 7.6-9.4c-2.8 1.6-4.8 4.2-5.6 8"/><path d="M21.6 18.3 22.8 42.5c.2 1.6 2.2 1.6 2.4 0L26.4 18.3"/><path d="M24 23v14"/></g></svg></i><span><b>Premix by the case.</b> For cafés, gift boxes and office kitchens. <a href="{{ '/bulk-orders/' | relative_url }}">More on bulk orders</a>.</span></li>
+    <li class="rv" style="--d:.3s"><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(32 24 24)"><circle cx="24" cy="10.5" r="4.6"/><path d="M24 18.5c-4.6-.8-7.6-4.4-7.6-9.4c2.8 1.6 4.8 4.2 5.6 8M24 18.5c4.6-.8 7.6-4.4 7.6-9.4c-2.8 1.6-4.8 4.2-5.6 8"/><path d="M21.6 18.3 22.8 42.5c.2 1.6 2.2 1.6 2.4 0L26.4 18.3"/><path d="M24 23v14"/></g></svg></i><span><b>Premix by the case.</b> For cafés, gift boxes and office kitchens.</span></li>
    </ul>
    <div class="ctas rv" style="--d:.4s"><button class="btn ghost" type="button" data-kind="Catering" aria-controls="enq" aria-expanded="false">Catering enquiry</button><button class="btn ghost" type="button" data-kind="Bulk order" aria-controls="enq" aria-expanded="false">Bulk order enquiry</button></div>
    <form class="enq" id="enq" novalidate aria-labelledby="ektitle" data-api="{{ enquiry_api }}" data-to="{{ shop.email }}">
@@ -104,7 +103,6 @@ head_extra: '<link rel="preload" href="/assets/sp/img/g-hero-sunset.webp" as="im
 </div></section>
 
 <section class="band club" id="join">
- <svg class="steam" viewBox="0 0 70 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 56c-8-10 8-16 0-30"/><path d="M35 56c-8-11 8-18 0-36"/><path d="M52 56c-8-10 8-16 0-30"/></svg>
  <h2 class="words">Join the Chai Club</h2>
  <p class="rv"><b>{{ shop.welcome_percent }}% off your first premix order</b>, plus new blends and pop-up dates before anyone else. One email when it matters.</p>
  <form id="club" class="rv" style="--d:.15s" data-gc-signup data-gc-club{% if site.data.club.api != "" %} data-gc-club-api="{{ site.data.club.api }}"{% endif %} action="https://{{ site.mailchimp.host }}/subscribe/post?u={{ site.mailchimp.u }}&amp;id={{ site.mailchimp.id }}&amp;f_id={{ site.mailchimp.f_id }}" method="post" target="_blank">

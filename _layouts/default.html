@@ -23,7 +23,6 @@
 {{ content }}
 </main>
 {% include sp-footer.html %}
-{% unless page.no_club %}{% include popup.html %}{% endunless %}
 {% if site.data.shop.open %}{% include sp-cart.html %}{% endif %}
 <script src="{{ '/assets/sp/site.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
