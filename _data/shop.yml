@@ -50,7 +50,7 @@ max_each_api: 99
 # Needs checkout_api and the settings in checkout/README.md; until those are
 # all in, it hands people to Square's checkout page instead. Before switching
 # it on, try a real order at godschai.com/checkout/?try=1 (and refund it).
-pay_on_site: false
+pay_on_site: true
 
 # The welcome offer: join the email list, get money off your first order.
 # Whoever signs up sees the code straight away, and their cart reminds them of
