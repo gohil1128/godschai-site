@@ -1,4 +1,4 @@
-/* Checkout ("slow pour" design, Dec 14): our own payment page. Loaded by shop-checkout.html; assets/sp/checkout.js runs it. */
+/* Checkout ("slow pour" design, Dec 14 v3): our own payment page. Loaded by shop-checkout.html; assets/sp/checkout.js runs it. */
 /* ---------- God's Chai checkout (Dec 14 2026): a design for taking payment on our own site, in the slow pour look ---------- */
 .co [hidden],.co-bar[hidden]{display:none!important}
 .co-hd{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -27,8 +27,8 @@
 .co-or::before,.co-or::after{content:"";flex:1;height:1px;background:var(--line)}
 
 /* the three steps as cards */
-.co-f{display:grid;gap:14px}
-.co-card{margin:0;border:0;padding:20px clamp(16px,2.6vw,26px) 22px;border-radius:26px;background:var(--paper);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.co-f{display:grid;gap:12px}
+.co-card{margin:0;border:0;padding:18px clamp(16px,2.6vw,24px) 20px;border-radius:26px;background:var(--paper);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .co-card legend{float:left;width:100%;grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:0;margin-bottom:2px;font:400 28px/1 "Instrument Serif",Georgia,serif}
 .co-card legend i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--rust);color:#fff;font:700 13px/1 "Bricolage Grotesque",sans-serif}
 .co-card legend small{margin-left:auto;font:500 13px "Hanken Grotesk",sans-serif;color:var(--soft)}
@@ -42,8 +42,21 @@
 .fld input[readonly],.fld select:disabled{opacity:.7}
 .fld input::placeholder{color:color-mix(in srgb,var(--soft) 70%,transparent)}
 .fld .err{display:none;font-size:13.5px;color:#b3261e}
+.fld .err button{margin-left:4px;padding:0;border:0;background:none;color:var(--rust);font:600 13.5px "Hanken Grotesk",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .fld.bad input,.fld.bad select{border-color:#b3261e}
 .fld.bad .err{display:block}
+/* Dec 14 (Harsh: smaller boxes, tighter spacing, all joined): each card's fields sit in one rounded box, split by thin lines,
+   with the label small inside each box instead of above it */
+.grp{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--line);box-shadow:0 1px 0 #ffffff14}
+.grp .fld{position:relative;gap:0;background:var(--bg);transition:box-shadow .2s}
+.grp .fld>span{position:absolute;left:14px;right:10px;top:8px;font-size:12px;font-weight:600;line-height:1.2;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.grp .fld input,.grp .fld select{min-height:54px;padding:22px 14px 7px;border:0;border-radius:0;background-color:transparent;box-shadow:none}
+.grp .fld select{padding-right:32px;background-position:right 10px top 62%;background-size:16px}
+.grp .fld input:focus,.grp .fld select:focus{border:0;box-shadow:none}
+.grp .fld:focus-within{box-shadow:inset 0 0 0 2px var(--ink);z-index:1}
+.grp .fld.bad{box-shadow:inset 0 0 0 2px #b3261e;z-index:1}
+.grp .fld .err{padding:0 14px 9px;font-size:12.5px;line-height:1.35}
+.grp .fld input[readonly]{opacity:.65}
 .co-tick{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--bg);font-size:15px;cursor:pointer}
 .co-tick input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--rust);flex:none}
 .co-tick b{color:var(--rust)}
@@ -55,16 +68,23 @@
 .co-how button[aria-checked=true]{background:linear-gradient(180deg,var(--k-bot),var(--k-top));color:var(--k-fg);box-shadow:inset 0 2px 5px #0006;transform:translateY(3px)}
 .co-note{grid-column:1/-1;margin:0;font-size:14px;color:var(--soft)}
 /* card box: where Square's secure card field goes */
-.co-cardbox{grid-column:1/-1;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);box-shadow:inset 0 2px 4px #3c211612;overflow:hidden}
-.co-cardbox>div{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;color:color-mix(in srgb,var(--soft) 75%,transparent);font-size:16px}
-.co-cardbox>div+div{border-top:1.5px solid var(--line)}
+.co-cardbox{grid-column:1/-1;border-radius:16px;border:1px solid var(--line);background:var(--bg);box-shadow:inset 0 2px 4px #3c211612;overflow:hidden}
+.co-cardbox>div{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 14px;color:color-mix(in srgb,var(--soft) 75%,transparent);font-size:16px}
+.co-cardbox>div+div{border-top:1px solid var(--line)}
 .co-cardbox .row{display:grid;grid-template-columns:1fr 1fr 1fr;padding:0;gap:0}
-.co-cardbox .row span{display:flex;align-items:center;min-height:52px;padding:0 16px}
-.co-cardbox .row span+span{border-left:1.5px solid var(--line)}
+.co-cardbox .row span{display:flex;align-items:center;min-height:54px;padding:0 14px}
+.co-cardbox .row span+span{border-left:1px solid var(--line)}
 .co-cardbox svg{width:26px;height:18px;flex:none;color:var(--soft)}
 .co-cards{margin-left:auto;display:flex;gap:6px}
 .co-cards i{width:30px;height:20px;border-radius:4px;background:color-mix(in srgb,var(--ink) 10%,transparent);font:700 8px/20px "Hanken Grotesk",sans-serif;font-style:normal;text-align:center;color:var(--soft)}
 .co-pre{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--soft)}
+.co-pre button{padding:0;border:0;background:none;color:var(--rust);font:600 13.5px "Hanken Grotesk",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* Dec 14: while Square's card box loads it says so (as the live site's does), and a declined card is marked where it happened */
+.co-cardbox{position:relative;transition:border-color .2s}
+.co-cardbox.warm>*{visibility:hidden}
+.co-cardbox.warm::after{content:attr(data-wait);position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--soft)}
+.co-cardbox.bad{border-color:#b3261e}
+.co-pay:disabled{opacity:.6;cursor:wait}
 /* pay */
 .co-pay{width:100%;min-height:60px;font-size:18px!important}
 .co-fine{display:flex;gap:8px;align-items:flex-start;justify-content:center;text-align:center;margin:2px 0 0;font-size:13.5px;color:var(--soft)}
@@ -145,24 +165,23 @@
  .co-hd .logo{width:50px}
  .co-back{display:none}
  .co-h{font-size:54px}
- .co-card{gap:10px;padding:18px 14px 18px;border-radius:24px}
+ .co-card{gap:10px;padding:16px 14px;border-radius:24px}
+ .co-card legend{margin-bottom:0}
  .co-card legend{font-size:26px}
- .fld.h,.fld.t,.fld.f{grid-column:span 6}
- .fld.t.pair{grid-column:span 3}
+ .fld.h.nm{grid-column:span 3}
+ .fld.t{grid-column:span 2}
  .co-x button{min-height:52px}
  .co-how button{padding:11px 12px}
 }
 @media(prefers-reduced-motion:reduce){.co-bar{transition:none}}
-/* live site: Square's own card box sits in .co-cardbox; express buttons show only where the device offers them */
-.co-cardbox.live{border:0;background:none;box-shadow:none;overflow:visible;min-height:92px}
-.co-cardbox.live>div{display:block;min-height:0;padding:0;color:inherit}
-.co-wait{display:flex!important;align-items:center;justify-content:center;min-height:52px!important;border-radius:16px;border:1.5px dashed var(--line);color:var(--soft);font-size:15px}
+/* live site: Square's own card box sits in .co-cardbox (it draws its own fields); express buttons show only where the device offers them */
+.co-cardbox.live{border:0;background:none;box-shadow:none;overflow:visible;min-height:96px}
+.co-cardbox.live.warm{min-height:110px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
+.co-cardbox.live.bad{box-shadow:0 0 0 2px #b3261e;border-radius:16px}
 .co-x .gp-box{min-height:54px;border-radius:16px;overflow:hidden}
 .co-x>[hidden]{display:none!important}
 .co-x.one{grid-template-columns:1fr}
-.fld .err:empty{display:none}
 .co-msg button{margin-left:6px;border:0;background:none;color:var(--rust);font:600 14px "Hanken Grotesk",sans-serif;text-decoration:underline;cursor:pointer}
-.co-pay:disabled{opacity:.5;cursor:not-allowed;transform:none}
 /* the design's photos fill their boxes (the live site scopes its global image rule) */
 .co img,.co-hd img,.co-bar img{display:block;width:100%;height:100%;object-fit:cover}
 .co-hd .logo img{object-fit:contain;height:auto}

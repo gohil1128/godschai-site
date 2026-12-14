@@ -37,7 +37,7 @@
     CARD_TOKEN_USED: 'That took a little long. Tap Pay again.'
   };
   // the service's field names → the form's
-  var FIELD = { email: 'email', phone: 'phone', first: 'name', last: 'name', line1: 'street', city: 'city', province: 'prov', postal: 'postal' };
+  var FIELD = { email: 'email', phone: 'phone', first: 'first', last: 'last', line1: 'street', city: 'city', province: 'prov', postal: 'postal' };
   var POSTAL = /^([ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]) ?(\d[ABCEGHJ-NPRSTV-Z]\d)$/;
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function $(id) { return D.getElementById(id); }
@@ -112,10 +112,11 @@
         payBtn.textContent = label; $('coBarPay').textContent = (quote && quote.key === key(s)) ? 'Pay ' + money(t.total) : 'Pay';
         payBtn.disabled = !(ready && s.z && quote && quote.key === key(s));
       }
-      $('coCa').textContent = freeAt && n >= freeAt ? 'Free' : money(Math.round((data.fees.canada || 0) * 100));
+      $('coCa').textContent = (freeAt && n >= freeAt ? 'Free' : money(Math.round((data.fees.canada || 0) * 100))) + ' · tracked';
       [].forEach.call(D.querySelectorAll('[data-how]'), function (b) { b.setAttribute('aria-checked', String(ZONE[b.dataset.how] === s.z)); });
-      $('coShipNote').textContent = s.z === 'saskatoon' ? 'Free delivery anywhere in Saskatoon. ' + (data.tax.saskatoon ? (data.taxName + ' applies.') : '')
-        : s.z === 'canada' ? (freeAt && n >= freeAt ? 'Tracked shipping across Canada, free on this order.' : 'Tracked shipping across Canada is ' + money(Math.round(data.fees.canada * 100)) + ', free from ' + freeAt + ' pouches.')
+      var how = $('coHow');
+      $('coShipNote').textContent = s.z === 'saskatoon' ? how.getAttribute('data-yxe-note')
+        : s.z === 'canada' ? how.getAttribute('data-ca-note').replace(/\.$/, '') + (freeAt && n >= freeAt ? ', free on this order.' : ', ' + money(Math.round(data.fees.canada * 100)) + ' (free from ' + freeAt + ' pouches).')
         : 'Choose Saskatoon delivery or shipping in Canada.';
       saskatoon(s.z === 'saskatoon');
     }
@@ -163,7 +164,7 @@
     }
     function check() {
       var s = st(), v = {}, list = [];
-      ['email', 'phone', 'name', 'street', 'apt', 'city', 'prov', 'postal'].forEach(function (f) {
+      ['email', 'phone', 'first', 'last', 'street', 'apt', 'city', 'prov', 'postal'].forEach(function (f) {
         v[f] = (F[f].value || '').trim().replace(/\s+/g, ' ');
         var box = D.querySelector('[data-f="' + f + '"]'); if (box) { box.classList.remove('bad'); var e = box.querySelector('.err'); if (e && e.dataset.was) e.textContent = e.dataset.was; }
       });
@@ -171,10 +172,11 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) list.push('email');
       var ph = v.phone.replace(/[^\d+]/g, '');
       if (ph && !/^(\+?1)?\d{10}$/.test(ph) && !/^\+\d{8,15}$/.test(ph)) list.push('phone');
-      var parts = v.name.split(' ');
-      v.first = parts.length > 1 ? parts.slice(0, -1).join(' ') : v.name; v.last = parts.length > 1 ? parts[parts.length - 1] : v.name;
-      if (v.name.length < 2) list.push('name');
+      if (!v.first) list.push('first');
+      if (!v.last) list.push('last');
       if (v.street.length < 3) list.push('street');
+      $('coCardBox').classList.remove('bad');
+      $('coPcErr').textContent = 'Check the postal code.';
       if (s.z === 'saskatoon') { v.city = 'Saskatoon'; v.prov = 'SK'; }
       if (v.city.length < 2) list.push('city');
       var pm = v.postal.toUpperCase().replace('-', ' ').match(POSTAL);
@@ -191,11 +193,8 @@
     }
     // free delivery is for Saskatoon addresses: offer shipping instead
     function notSaskatoon() {
-      bad('postal', 'That’s not a Saskatoon postal code. Free delivery is for Saskatoon.');
-      $('coMsg').innerHTML = '';
-      var b = D.createElement('button'); b.type = 'button'; b.textContent = 'Ship it in Canada instead';
-      b.addEventListener('click', function () { msg(''); C.setZone('canada'); F.city.focus(); });
-      $('coMsg').append('Not in Saskatoon? ', b);
+      bad('postal');
+      $('coPcErr').innerHTML = 'That postal code is outside Saskatoon, where delivery is free. <button type="button" id="coShipIt">Ship it instead</button>';
     }
 
     // ---- paying -----------------------------------------------------------
@@ -233,9 +232,15 @@
       });
       post(body, 2).then(function (r) {
         if (r.status === 200 && r.body && r.body.ok) return done(r.body, v);
-        screen.hide(); busy = false; paint();
+        if (r.status !== 402) screen.hide(); else clearTimeout(waitT);
+        busy = false; paint();
         var e = r.body && r.body.error;
-        if (r.status === 402) msg(DECLINE[r.body.code] || DECLINED);
+        if (r.status === 402) {
+          // the design's declined screen: nothing charged, back to the filled-in order, the card box marked
+          var why = DECLINE[r.body.code] || DECLINED;
+          if (P) { P.open({ demo: false }); P.finish('no', { why: why + ' Nothing was charged.', live: true }); }
+          $('coCardBox').classList.add('bad'); msg('That card was declined. Nothing was charged. Check the details or use another card.');
+        }
         else if (r.status === 409 && typeof r.body.total === 'number') { quote = r.body; quote.key = key(s); paint(); walletTotal(); msg('Heads up: your total just changed to ' + money(r.body.total) + '. Tap Pay to go ahead.'); }
         else if (r.status === 400 && e === 'not_saskatoon') notSaskatoon();
         else if (r.status === 400 && e === 'bad_code') { C.clearCode(); requoteSoon(); msg('That code doesn’t work any more, so it’s off your total. Check it, then tap Pay.'); }
@@ -309,7 +314,7 @@
           return loadSDK().then(function (Sq) { return Sq.payments(cfg.applicationId, cfg.locationId); });
         })
         .then(function (p) { payments = p; return p.card({ style: STYLE }); })
-        .then(function (c) { $('coCard').textContent = ''; return c.attach('#coCard').then(function () { card = c; }); })
+        .then(function (c) { return c.attach('#coCardBox').then(function () { card = c; $('coCardBox').classList.remove('warm'); }); })
         .then(function () { return requote(); })
         .then(function () { ready = true; paint(); if (quote) wallets(); })
         .catch(handOver);
@@ -338,6 +343,11 @@
       else if (!F.club.checked && C.code() === c) C.clearCode();
     });
     [].forEach.call(D.querySelectorAll('.fld input'), function (i) { i.addEventListener('input', function () { i.closest('.fld').classList.remove('bad'); }); });
+    form.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('#coShipIt')) return;
+      D.querySelector('[data-f="postal"]').classList.remove('bad'); $('coPcErr').textContent = 'Check the postal code.'; msg('');
+      C.setZone('canada'); F.city.focus();
+    });
     F.postal.addEventListener('blur', function () { var m = F.postal.value.trim().toUpperCase().replace('-', ' ').match(POSTAL); if (m) F.postal.value = m[1] + ' ' + m[2]; });
     $('coSumBtn').addEventListener('click', function () {
       var o = $('coSumBtn').getAttribute('aria-expanded') !== 'true';

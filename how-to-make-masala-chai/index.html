@@ -7,7 +7,7 @@ og_image: "uploads/og-brew.jpg"
 og_alt: "Masala chai poured from a steel pot"
 head_extra: '<link rel="stylesheet" href="/assets/sp/brew.css">'
 ---
-{%- comment -%} The brew guide ("slow pour" design, Dec 14 version), as the design has it. Styles:
+{%- comment -%} The brew guide ("slow pour" design), as the design has it. Styles:
   assets/sp/brew.css. The recipe numbers in the script match _data/brew.yml. {%- endcomment -%}
 {%- assign shop = site.data.shop -%}
 {%- assign sp = '/assets/sp/img/' | relative_url -%}
@@ -16,7 +16,6 @@ head_extra: '<link rel="stylesheet" href="/assets/sp/brew.css">'
  <h1 class="big" aria-label="Make it like the cart"><span class="ln"><span>Make it like</span></span><span class="ln"><span>the cart.</span></span></h1>
  <p class="lede">Our cart recipe, in one pot.<span class="more"> Pick your cups and your shade; the amounts, steps and timer follow.</span></p>
  <ol class="glance" id="glance" aria-label="The recipe at a glance"></ol>
- <p class="gmeta"><span id="gMeta"></span><a href="#calc">Change cups or shade</a></p>
 </section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -28,40 +27,26 @@ head_extra: '<link rel="stylesheet" href="/assets/sp/brew.css">'
    <span class="lbl">Pick your shade</span>
    <fieldset class="shades" id="shades"><legend class="lbl" style="position:absolute;left:-9999px">Shade</legend></fieldset>
    <p class="shnote" id="shnote"></p>
-  </div>
-  <div class="need" aria-live="polite">
-   <div><b id="aWater"></b><span>water</span></div>
-   <div><b id="aMilk"></b><span>whole milk</span></div>
-   <div><b id="aMix"></b><span id="aMixG"></span></div>
-   <div><b id="aTime"></b><span>start to cup</span></div>
-   <div class="wide"><span id="aPouch" style="white-space:nowrap"></span><div class="bar"><i id="pouchBar"></i></div></div>
-   <p class="bigpot" id="bigpot"></p>
+   <p class="bigpot" id="bigpot" aria-live="polite"></p>
   </div>
  </div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
- <div class="head"><div><h2 class="words">Four steps, <em>one pot.</em></h2><p class="lede rv">Each clip is the real thing, filmed at our stove.</p></div></div>
+ <div class="head"><div><h2 class="words">Four steps, <em>one pot.</em></h2></div></div>
  <ol class="steps" id="steps"></ol>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
- <div class="tipcard rv">
-  <div><h2>How did it turn out?</h2><p class="lede" style="margin-top:12px">Pick what happened, and here's what to change next time.</p><div class="tips" id="tips"></div></div>
-  <p class="tip" id="tip" aria-live="polite"></p>
- </div>
-</div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
  <div class="head"><div><h2 class="words">What sets it apart</h2><p class="lede rv">How a pouch of God's Chai stacks up against the usual ways to get chai.</p></div></div>
- <div class="vs rv" role="group" aria-label="Compare God's Chai with"><span>Compare with</span><div class="tips" id="vs"><button aria-pressed="true" data-vs="3">Café latte</button><button aria-pressed="false" data-vs="4">Concentrate</button></div></div>
- <table class="cmp rv" id="cmp" data-vs="3">
-  <thead><tr><th></th><th>God's Chai premix</th><th>Café chai latte</th><th>Chai concentrate</th></tr></thead>
+ <table class="cmp rv" id="cmp">
+  <thead><tr><th></th><th><span class="lg">God's Chai premix</span><span class="sh" aria-hidden="true">God's Chai</span></th><th><span class="lg">Café chai latte</span><span class="sh" aria-hidden="true">Café latte</span></th><th><span class="lg">Chai concentrate</span><span class="sh" aria-hidden="true">Concentrate</span></th></tr></thead>
   <tbody>
-   <tr><th>What's in it</th><td data-l="God's Chai">Kerala spices and Assam tea. Nothing else.</td><td data-l="Café latte">Often a sweet syrup or powder</td><td data-l="Concentrate">Usually sugar and flavourings</td></tr>
-   <tr><th>Sweetness</th><td data-l="God's Chai">You choose</td><td data-l="Café latte">Already sweet</td><td data-l="Concentrate">Already sweet</td></tr>
-   <tr><th>Cost a cup</th><td data-l="God's Chai">About 72¢</td><td data-l="Café latte">$5 or more</td><td data-l="Concentrate">Varies</td></tr>
-   <tr><th>Tastes like</th><td data-l="God's Chai">The cart, on a Saturday</td><td data-l="Café latte">Mostly milk and cinnamon</td><td data-l="Concentrate">Sweet first, spice second</td></tr>
+   <tr><th>What's in it</th><td><span class="lg">Kerala spices and Assam tea. Nothing else.</span><span class="sh" aria-hidden="true">Spices and Assam. That's all.</span></td><td><span class="lg">Often a sweet syrup or powder</span><span class="sh" aria-hidden="true">Syrup or powder</span></td><td><span class="lg">Usually sugar and flavourings</span><span class="sh" aria-hidden="true">Sugar and flavourings</span></td></tr>
+   <tr><th>Sweetness</th><td>You choose</td><td>Already sweet</td><td>Already sweet</td></tr>
+   <tr><th>Cost a cup</th><td>About 72¢</td><td><span class="lg">$5 or more</span><span class="sh" aria-hidden="true">$5+</span></td><td>Varies</td></tr>
+   <tr><th>Tastes like</th><td>The cart, on a Saturday</td><td><span class="lg">Mostly milk and cinnamon</span><span class="sh" aria-hidden="true">Milk and cinnamon</span></td><td><span class="lg">Sweet first, spice second</span><span class="sh" aria-hidden="true">Sweet, then spice</span></td></tr>
   </tbody>
  </table>
  <p class="small">72¢ is a ${{ shop.price }} pouch over its 25 cups, before milk.</p>
@@ -73,7 +58,9 @@ head_extra: '<link rel="stylesheet" href="/assets/sp/brew.css">'
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
- <div class="buy rv"><picture><source type="image/webp" srcset="{{ sp }}s2-masala-m.webp"><img src="{{ sp }}s2-masala-m.jpg" alt="A pouch of Original Masala premix" loading="lazy" width="720" height="960"></picture><div><h3>Out of premix?</h3><p class="mono" style="margin-top:4px"><span data-gc-price="{{ shop.price }}">${{ shop.price }}</span> · 125 g · 25 cups a pouch</p></div>{% if shop.open %}<button class="btn rust add" type="button" data-gc-add="o">Add a pouch</button>{% endif %}</div>
+ <div class="buy rv" id="buy"><img id="buyImg" src="/assets/sp/img/s2-masala-m.jpg" alt="A pouch of Original Masala premix" loading="lazy"><div><h3>Out of premix?</h3><p class="mono" style="margin-top:4px"><span data-gc-price="{{ shop.price }}">${{ shop.price }}</span> · 125 g · 25 cups a pouch</p>
+  <div class="blend" role="radiogroup" aria-label="Which blend"><button type="button" role="radio" aria-checked="true" data-b="masala"><i style="--c:#8c2f2a"></i>Original Masala</button><button type="button" role="radio" aria-checked="false" data-b="rose"><i style="--c:#d98fa0"></i>Rose &amp; Cardamom</button></div></div>
+  {% if shop.open %}<button class="btn rust add" type="button" data-gc-add="o" id="buyBtn">Add Original Masala</button>{% endif %}</div>
 </div></section>
 
 <section class="band club" id="join">
@@ -95,9 +82,8 @@ const $=id=>document.getElementById(id);const still=matchMedia("(prefers-reduced
 const BR={water:.5,milk:.5,mix:1,g:5,pouch:125,max:30,big:5,boilBase:2.5,boilPer:.75,simPer:.15,start:"#ECDDC4"};
 /* shades: Bold is the chai colour sampled from the step 3 (Rise) pot; the others are mixed from it toward warm milk, or deepened, so they read as the same brew */
 const SH=[["Light","#DCBE90",1,1,"Milky and gentle. The spice is there, the tea stays soft."],["Smooth","#D2A86C",2,2,"Golden and easy-going. A good first cup for anyone new to chai."],["Bold","#C79143",3,3,"Deep caramel, strong and spiced: how we pour it at the cart.",true],["Extra bold","#8D5A2A",4.5,4,"Dark and bold, for chai people. Much longer and it turns bitter."]];
-const ST=[["b-boil","Boil",w=>`${w.water} water, ${w.milk} milk`,"Bring both to a boil together in a small pot. Equal parts, no measuring cup gymnastics."],["b-blend","Blend",w=>`${w.mix} God's Chai`,"Stir in the mix and sugar to taste. Give the bag a shake first: the spices settle."],["b-rise","Rise",w=>`Let it rise ${w.rises} times`,"Let it climb the pot, pull it back, repeat. This is where the magic happens, don't skip it."],["b-strain","Strain",()=>"Strain and enjoy","Pour through a fine strainer into your cup. Strong, spiced, exactly right."]];
-const TIPS=[["Just right","That's the one. Same cups, same shade next time, and tag us if you pour it somewhere nice."],["Too weak","Give it one more rise, or go a shade darker. If it still tastes thin, heap the mix properly; whole milk carries the spice better than skim."],["Too strong","Pull it off a minute sooner, or pick a shade lighter. Past Extra bold the tea turns bitter, so let the colour tell you when to stop."],["It boiled over","It happens to everyone. Turn the heat down as it climbs and lift the pot off for a second. For 5 cups or more, use a pot twice the size of what's in it."]];
-const F=[["How much mix per cup?","One heaped tablespoon, about 5 g, per cup. A 125 g pouch makes 25 cups."],["Is it sweetened?","No, both blends are unsweetened, so you sweeten it how you like. Add sugar with the mix in step 2 and it dissolves into the simmer."],["Can I make it iced?","Yes. Brew it stronger than you would hot, chill it properly before it meets ice, and sweeten while it's still warm."],["How do I make Rose & Cardamom?","The same way. Just go a shade lighter."],["Do you deliver?","Free delivery anywhere in Saskatoon. Tracked shipping across Canada, free when you order five pouches or more."]];
+const ST=[["b-boil","Boil",w=>`${w.water} water, ${w.milk} milk`,"Bring them to a boil together in a small pot."],["b-blend","Blend",w=>`${w.mix} God's Chai`,"Stir in the mix, and sugar if you like."],["b-rise","Rise",w=>`Let it rise ${w.rises} times`,"Let it climb, pull it back, repeat. Don't skip this."],["b-strain","Strain",()=>"Strain and enjoy","Pour through a fine strainer into your cup."]];
+const F=[["Is it sweetened?","No, both blends are unsweetened, so you sweeten it how you like. Add sugar with the mix in step 2 and it dissolves into the simmer."],["Can I make it iced?","Yes. Brew it stronger than you would hot, chill it properly before it meets ice, and sweeten while it's still warm."],["How do I make Rose & Cardamom?","The same way. Just go a shade lighter."],["It didn't taste right?","Too weak: let it rise once more or go a shade darker. Too strong: take it off a minute sooner. Boiling over: turn the heat down as it climbs."],["Do you deliver?","Free delivery anywhere in Saskatoon. Tracked shipping across Canada, free when you order five pouches or more."]];
 let cups=2,sh=2;
 const frac=v=>{const w=Math.floor(v),r=+(v-w).toFixed(2);const f=r===.5?"½":r===.25?"¼":r===.75?"¾":r?String(r).slice(1):"";return (w||!f?w:"")+f};
 const cupw=v=>`${frac(v)} cup${v>1?"s":""}`;
@@ -107,18 +93,15 @@ const words=()=>({water:cupw(BR.water*cups),milk:cupw(BR.milk*cups),mix:`${cups}
 const set=(id,txt)=>{const el=$(id);if(el.textContent===txt)return;el.innerHTML=`<span class="flip">${txt}</span>`};
 $("shades").insertAdjacentHTML("beforeend",SH.map((s,i)=>`<label><input type="radio" name="shade" value="${i}"${i===sh?" checked":""}><span class="dot" style="--c:${s[1]}"></span><span class="nm">${s[0]}</span><span class="mn" data-m="${i}"></span>${s[5]?'<span class="house">House</span>':""}</label>`).join(""));
 $("presets").innerHTML=[[1,"Just me"],[2,"Two of us"],[6,"Family"],[12,"A crowd"]].map(p=>`<button data-c="${p[0]}" aria-pressed="false"><b>${p[1]}</b><small>${p[0]} cup${p[0]>1?"s":""}</small></button>`).join("");
-$("glance").innerHTML=ST.map((s,i)=>`<li><a href="#step${i+1}"><i>${i+1}</i><b>${s[1]}</b><span id="g${i}"></span></a></li>`).join("");
+$("glance").innerHTML=ST.map((s,i)=>`<li><a href="#step${i+1}"><span class="gi"><img src="/assets/sp/img/${s[0]}.jpg" alt="" width="56" height="56"><i>${i+1}</i></span><b>${s[1]}</b><span id="g${i}"></span></a></li>`).join("");
 $("steps").innerHTML=ST.map((s,i)=>`<li data-in id="step${i+1}"><div class="vid"><video src="/assets/sp/img/${s[0]}.mp4" poster="/assets/sp/img/${s[0]}.jpg" muted loop playsinline preload="metadata" aria-label="${s[1]}: ${s[3]}"></video><span class="lab">${s[1]}</span><button class="pp" aria-label="Pause clip"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg></button></div><div class="txt"><span class="k">Step ${["one","two","three","four"][i]}${i===0?` · about <span id="boilT"></span>`:""}</span><h3 id="st${i}"></h3><p>${s[3]}</p>${i===2?`<div class="timer"><div class="cupv" aria-hidden="true"><img class="glass" src="/assets/sp/img/cup-glass.png" alt=""><span class="fill" id="liq"></span></div><div><div class="clock" id="clock"></div><div class="rises" id="rises"></div></div><div class="tbtns"><button class="btn rust" id="run">Start timer</button><button class="btn ghost" id="reset">Reset</button></div></div>`:""}</div></li>`).join("");
 const upd=()=>{
  $("cups").textContent=cups;$("minus").disabled=cups<=1;$("plus").disabled=cups>=BR.max;
- const w=words();set("aWater",cupw(BR.water*cups));set("aMilk",cupw(BR.milk*cups));set("aMix",`${cups} tbsp`);$("aMixG").textContent="premix, heaped";
- set("aTime",`${Math.round(BR.boilBase+BR.boilPer*cups+simmer()+1)} min`);
- const share=cups*BR.g/BR.pouch;$("aPouch").textContent=`${cups*BR.g} g · `+(share<=1?`${Math.round(share*100)}% of a pouch`:`${share.toFixed(1)} pouches`);$("pouchBar").style.setProperty("--w",Math.min(100,share*100)+"%");
+ const w=words();
  $("bigpot").textContent=cups>=BR.big?"Use a large heavy-bottomed pot, no more than half full (it rises).":"";
- $("shnote").textContent=SH[sh][4]+" For Rose & Cardamom, go a shade lighter.";
+ $("shnote").textContent=SH[sh][4];
  document.querySelectorAll("[data-m]").forEach(el=>el.textContent=`${mm(SH[+el.dataset.m][2]+Math.max(0,cups-2)*BR.simPer)} min`);
  ST.forEach((s,i)=>{$("st"+i).textContent=s[2](w);$("g"+i).textContent=s[2](w)});
- $("gMeta").innerHTML=`<span><b>${cups} cup${cups>1?"s":""}</b>, ${SH[sh][0].toLowerCase()}</span><span>About <b>${Math.round(BR.boilBase+BR.boilPer*cups+simmer()+1)} min</b>, start to cup</span>`;
  document.querySelectorAll("#presets button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.c===cups)));
  $("boilT").textContent=`${Math.round(BR.boilBase+BR.boilPer*cups)} min`;
  if(!running){left=simmer()*60;paint()}
@@ -147,11 +130,14 @@ const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(v.datas
 document.querySelectorAll(".steps video").forEach(v=>vo.observe(v));
 document.querySelectorAll(".vid .pp").forEach(b=>{const v=b.parentNode.querySelector("video");const ico=p=>b.innerHTML=p?'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>':'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg>';if(still)ico(true);b.onclick=()=>{if(v.paused){v.play().catch(()=>{});delete v.dataset.paused;ico(false);b.setAttribute("aria-label","Pause clip")}else{v.pause();v.dataset.paused=1;ico(true);b.setAttribute("aria-label","Play clip")}}});
 /* tips */
-$("tips").innerHTML=TIPS.map((t,i)=>`<button aria-pressed="${!i}" data-i="${i}">${t[0]}</button>`).join("");$("tip").textContent=TIPS[0][1];
-$("tips").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tips button").forEach(x=>x.setAttribute("aria-pressed",x===b));const t=$("tip");t.textContent=TIPS[+b.dataset.i][1];t.classList.remove("flip");void t.offsetWidth;t.classList.add("flip")};
+/* out of premix: pick the blend, the photo and button follow */
+const BL={masala:["/assets/sp/img/s2-masala-m.jpg","Original Masala"],rose:["/assets/sp/img/s-rose-m.jpg","Rose & Cardamom"]};
+document.querySelector(".blend").onclick=e=>{const b=e.target.closest("button");if(!b||b.getAttribute("aria-checked")==="true")return;const k=b.dataset.b;
+ document.querySelectorAll(".blend button").forEach(x=>x.setAttribute("aria-checked",String(x===b)));
+ const im=$("buyImg"),bt=$("buyBtn");if(bt){bt.dataset.gcAdd=k==="rose"?"r":"o";bt.textContent=`Add ${BL[k][1]}`}
+ const put=()=>{im.src=BL[k][0];im.alt=`A pouch of ${BL[k][1]} premix`;im.classList.remove("swap")};
+ if(still)put();else{im.classList.add("swap");setTimeout(put,220)}};
 /* comparison: on phones, pick which one to compare with */
-$("vs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#vs button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("cmp").dataset.vs=b.dataset.vs;
- if(!still)document.querySelectorAll(`#cmp td:nth-child(${b.dataset.vs})`).forEach(td=>{td.classList.remove("flip");void td.offsetWidth;td.classList.add("flip")})};
 $("faqList").innerHTML=F.map((f,i)=>`<details${i?"":" open"}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
 requestAnimationFrame(()=>requestAnimationFrame(()=>$("top").classList.add("go")));
 }
@@ -205,7 +191,6 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>$("top").classList.add("go")
   "@type": "FAQPage",
   "@id": "{{ page.url | absolute_url }}#faq",
   "mainEntity": [
-    { "@type": "Question", "name": "How much mix per cup?", "acceptedAnswer": { "@type": "Answer", "text": {{ qa1 | jsonify }} } },
     { "@type": "Question", "name": "Is it sweetened?", "acceptedAnswer": { "@type": "Answer", "text": {{ qa3 | jsonify }} } },
     { "@type": "Question", "name": "Can I make it iced?", "acceptedAnswer": { "@type": "Answer", "text": {{ qa4 | jsonify }} } }
   ]
