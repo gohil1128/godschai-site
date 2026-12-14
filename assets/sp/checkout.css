@@ -29,9 +29,9 @@
 /* the three steps as cards */
 .co-f{display:grid;gap:12px}
 .co-card{margin:0;border:0;padding:18px clamp(16px,2.6vw,24px) 20px;border-radius:26px;background:var(--paper);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.co-card legend{float:left;width:100%;grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:0;margin-bottom:2px;font:400 28px/1 "Instrument Serif",Georgia,serif}
-.co-card legend i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--rust);color:#fff;font:700 13px/1 "Bricolage Grotesque",sans-serif}
-.co-card legend small{margin-left:auto;font:500 13px "Hanken Grotesk",sans-serif;color:var(--soft)}
+.co-card .co-lg{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:0;margin-bottom:2px;font:400 28px/1 "Instrument Serif",Georgia,serif}
+.co-card .co-lg i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--rust);color:#fff;font:700 13px/1 "Bricolage Grotesque",sans-serif}
+.co-card .co-lg small{margin-left:auto;font:500 13px "Hanken Grotesk",sans-serif;color:var(--soft)}
 .fld{grid-column:span 6;display:grid;gap:6px;min-width:0}
 .fld.h{grid-column:span 3}.fld.t{grid-column:span 2}.fld.f{grid-column:span 4}
 .fld>span{font-size:14px;font-weight:600}
@@ -166,8 +166,8 @@
  .co-back{display:none}
  .co-h{font-size:54px}
  .co-card{gap:10px;padding:16px 14px;border-radius:24px}
- .co-card legend{margin-bottom:0}
- .co-card legend{font-size:26px}
+ .co-card .co-lg{margin-bottom:0}
+ .co-card .co-lg{font-size:26px}
  .fld.h.nm{grid-column:span 3}
  .fld.t{grid-column:span 2}
  .co-x button{min-height:52px}
