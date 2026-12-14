@@ -2,222 +2,192 @@
 layout: default
 title: "Masala Chai in Saskatoon | God's Chai"
 description: "Real Indian masala chai in Saskatoon: whole Kerala spices and single-origin Assam tea, served at pop-ups and events. Premixes shipped across Canada."
-transparent_nav: true
 og_image: "uploads/og-image.jpg"
+head_extra: '<link rel="preload" href="/assets/sp/img/g-hero-sunset.webp" as="image" type="image/webp" media="(min-width:901px)"><link rel="preload" href="/assets/sp/img/g-hero-sunset-m.webp" as="image" type="image/webp" media="(max-width:900px)"><link rel="stylesheet" href="/assets/sp/home.css">'
 ---
+{%- comment -%}
+  The homepage ("slow pour" design, Dec 2026). Styles: assets/sp/home.css.
+  Prices: _data/shop.yml and _data/premixes.yml. Pop-up dates: _data/events.yml
+  (past ones are left out when the site is published, and hidden by the script
+  below in the meantime). The enquiry form sends through the checkout service
+  (checkout/api/enquiry.js) and falls back to an email; the Chai Club form joins
+  through checkout/api/club.js (assets/js/site.js).
+{%- endcomment -%}
+{%- assign shop = site.data.shop -%}
+{%- assign sp = '/assets/sp/img/' | relative_url -%}
+{%- assign o = '/uploads/opt/' | relative_url -%}
+{%- assign enquiry_api = "" -%}{%- if shop.open and shop.checkout_api != "" -%}{%- assign enquiry_api = shop.checkout_api | replace: "/api/checkout", "/api/enquiry" -%}{%- endif -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+<div class="sp">
+<section class="hero hb" id="hero">
+ <div class="hb-bg" id="hxs">
+  {%- assign heroes = "sunset|The God's Chai cart at sunset, with two people behind it in silhouette;stack|Three God's Chai cups held stacked on top of each other;samosa|God's Chai jars on top of a warmer full of samosas at a market;tray|An iced chai on a tray of biscuits, seen from above;chalk|Chalk art on the sidewalk that says try our iced chocolate chai here at God's Chai;saskmade|God's Chai pouches and a chalkboard at the SaskMade shop at Gather;spartan|Someone dressed as a Spartan with a Canada flag beside the God's Chai tent;iced|An iced chai with a cream top and biscuit crumbs in a God's Chai cup" | split: ";" -%}
+  {%- for h in heroes %}{% assign hp = h | split: "|" %}
+  <picture><source media="(max-width:900px)" srcset="{{ sp }}g-hero-{{ hp[0] }}-m.webp" type="image/webp"><source media="(max-width:900px)" srcset="{{ sp }}g-hero-{{ hp[0] }}-m.jpg"><source srcset="{{ sp }}g-hero-{{ hp[0] }}.webp" type="image/webp"><img class="hd f-{{ hp[0] }}{% if forloop.first %} on{% endif %}" src="{{ sp }}g-hero-{{ hp[0] }}.jpg" alt="{{ hp[1] }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}></picture>
+  {%- endfor %}
+ </div>
+ <div class="hx-in">
+  <h1 class="big" aria-label="Not your average chai, made in Saskatoon"><span class="ln"><span>Not your average</span></span><span class="ln"><span><span class="swap" id="swap" aria-hidden="true"><span class="wd show"><span class="l" style="--i:0">c</span><span class="l" style="--i:1">h</span><span class="l" style="--i:2">a</span><span class="l" style="--i:3">i</span><span class="l" style="--i:4">.</span></span></span></span></span></h1>
+  <p class="lede">We're God's Chai, the chai cart at Saskatoon's markets. Our two blends are the same chai we brew at the cart, packed in a pouch for your stove: Kerala spices and single-origin Assam, nothing else.</p>
+  <div class="ctas"><a class="btn" href="#shop">Shop the blends</a><a class="btn ghost" href="#popups">Find the cart</a></div>
+ </div>
+</section>
 
-<!-- AMBER MESH BACKGROUND (scroll-reactive) -->
-<div aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden">
-  <div data-gc-mesh="a" style="position:absolute;left:-12%;top:-18%;width:80vw;height:80vw;border-radius:50%;background:radial-gradient(circle,rgba(215,131,95,0.20) 0%,rgba(215,131,95,0.07) 45%,transparent 70%);will-change:transform"></div>
-  <div data-gc-mesh="b" style="position:absolute;right:-14%;top:24%;width:74vw;height:74vw;border-radius:50%;background:radial-gradient(circle,rgba(215,131,95,0.14) 0%,rgba(215,131,95,0.05) 50%,transparent 72%);will-change:transform"></div>
-  <div data-gc-mesh="c" style="position:absolute;left:6%;bottom:-16%;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(circle,rgba(181,95,62,0.12) 0%,rgba(181,95,62,0.04) 48%,transparent 70%);will-change:transform"></div>
-  <div style="position:absolute;inset:0;background:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22160%22%20height=%22160%22%3E%3Cfilter%20id=%22n%22%3E%3CfeTurbulence%20type=%22fractalNoise%22%20baseFrequency=%220.9%22%20numOctaves=%222%22/%3E%3C/filter%3E%3Crect%20width=%22160%22%20height=%22160%22%20filter=%22url(%23n)%22%20opacity=%220.5%22/%3E%3C/svg%3E');opacity:0.07;mix-blend-mode:overlay"></div>
+<section class="band" id="shop"><div class="wrap">
+ <div class="head"><div><h2 class="words">Two blends. <em>Zero shortcuts.</em></h2><p class="lede rv" style="--d:.2s">Free delivery in Saskatoon. Tracked shipping across Canada, free from {{ shop.zones.canada.free_from }} pouches.</p></div></div>
+ <div class="prods" id="prods">
+  {%- assign shots = "s2-masala|Original Masala premix pouch on a deep maroon studio backdrop|Bold and warm. Cardamom, ginger, cassia, clove and pepper with Assam.;s-rose|Rose & Cardamom premix pouch on a soft pink studio backdrop|Softer. Rose petals lifting the cardamom, for people who say chai is too strong." | split: ";" -%}
+  {%- for p in site.data.premixes %}{% assign sh = shots[forloop.index0] | split: "|" %}
+  <article class="prod rv" style="--d:{% if forloop.first %}0s{% else %}.15s{% endif %}">
+   <div class="ph zoom" style="border-radius:28px"><picture><source type="image/webp" srcset="{{ sp }}{{ sh[0] }}-m.webp 720w, {{ sp }}{{ sh[0] }}.webp 864w" sizes="(max-width:600px) 82vw, 40vw"><img class="fg" src="{{ sp }}{{ sh[0] }}.jpg" srcset="{{ sp }}{{ sh[0] }}-m.jpg 720w, {{ sp }}{{ sh[0] }}.jpg 864w" sizes="(max-width:600px) 82vw, 40vw" alt="{{ sh[1] }}" loading="lazy" width="864" height="1152" style="object-position:50% 50%"></picture></div>
+   <div class="row"><h3>{{ p.name }}</h3><span class="price" data-gc-price="{{ shop.price }}">${{ shop.price }}</span></div>
+   <span class="meta">125 g pouch · about 25 cups</span>
+   <p>{{ sh[2] }}</p>
+   {%- if shop.open %}<button class="btn add" type="button" data-gc-add="{{ p.key }}">Add to cart</button>{% endif %}
+  </article>
+  {%- endfor %}
+ </div>
+ {%- if shop.pair_price %}
+ <div class="pair rv"><div class="lbl"><img src="{{ sp }}label-masala-sku.jpg" alt="" loading="lazy" width="88" height="152"><img src="{{ sp }}label-rose-sku.jpg" alt="" loading="lazy" width="88" height="152"></div><div><h3>Can't pick? Try both.</h3><p class="mono" style="margin-top:4px"><span data-gc-pairnote>${{ shop.pair_price }}<s>${{ shop.price | times: 2 }}</s> · </span>about 50 cups</p></div>{% if shop.open %}<button class="btn rust add" type="button" data-gc-add="{% for p in site.data.premixes %}{{ p.key }}{% unless forloop.last %},{% endunless %}{% endfor %}">Add the pair</button>{% endif %}</div>
+ {%- endif %}
+ <a class="offer rv" href="#join"><b>New here? Take {{ shop.welcome_percent }}% off your first order.</b><span>Join the Chai Club →</span></a>
+</div></section>
+
+<section class="band" id="story"><div class="wrap story">
+ <div class="col" data-in><div class="ph main"><picture><source type="image/webp" srcset="{{ sp }}booth.webp"><img src="{{ sp }}booth.jpg" alt="The God's Chai crew under the orange tent at a riverside market" loading="lazy" style="object-position:38% 60%" data-par=".03"></picture></div><span class="tag">Riverside market, Saskatoon</span></div>
+ <div>
+  <h2 class="words">Every pouch is the same chai we pour at the cart.</h2>
+  <p class="rv" style="--d:.15s">You've probably met us at a Saskatoon market: a pot on the boil, the tent glowing orange, a line that keeps getting longer. The premix is that same recipe, packed so you can make it at home.</p>
+  <p class="rv" style="--d:.25s">No sugar, no syrups, no flavourings. You choose the milk and the sweetness, and it takes five minutes on the stove. <a href="{{ '/how-to-make-masala-chai/' | relative_url }}">See how</a>.</p>
+ </div>
+</div></section>
+
+<section class="band" id="popups" style="padding-top:0"><div class="wrap">
+ <div class="head"><div><h2 class="words">Come find <em>the cart.</em></h2><p class="lede rv" style="--d:.2s">Hot chai, iced chai and samosas at markets and festivals around Saskatoon. Every date lives right here.</p></div></div>
+ <div class="next rv" id="next" data-in><div class="txt"><span class="tag">Next pop-up</span><h3>Winter dates are brewing.</h3><p>The cart's tucked in for a moment. New dates land here first, and in the Chai Club the same day.</p><div class="ctas"><button class="btn ghost" type="button" data-here aria-controls="enq" aria-expanded="false">Book the cart instead</button></div></div><div class="clip"><picture><source type="image/webp" srcset="{{ sp }}crowd.webp"><img src="{{ sp }}crowd.jpg" alt="A line at the God's Chai tent at a riverside market" loading="lazy" style="object-position:40% 50%"></picture></div></div>
+ <ul class="sched" id="sched" data-in>
+  {%- for e in site.data.events %}{% assign eend = e.end | date: "%Y-%m-%d" %}{% if eend >= today %}
+  <li data-start="{{ e.start | date: '%Y-%m-%d' }}" data-end="{{ eend }}"><div class="chip"><span>{{ e.mon }}</span><b>{{ e.day }}</b></div><div><h3>{{ e.name }}</h3><div class="where">{{ e.where }}</div></div><p class="desc">{{ e.desc }}</p><span class="st up">Coming up</span></li>
+  {%- endif %}{% endfor %}
+ </ul>
+ <button class="btn ghost more" id="more" type="button" aria-expanded="false">See all upcoming dates</button>
+
+ <div class="book" data-in>
+  <figure class="snap" style="--i:0;--r:-2deg"><div class="ph"><picture><source type="image/webp" srcset="{{ sp }}community-cart.webp"><img src="{{ sp }}community-cart.jpg" alt="Three iced chais raised for a cheers at the cart" loading="lazy" style="object-position:50% 40%"></picture></div><figcaption>Cheers from the line</figcaption></figure>
+  <figure class="snap" style="--i:1;--r:1.6deg;--y:28px"><div class="ph"><picture><source type="image/webp" srcset="{{ sp }}samosas.webp"><img src="{{ sp }}samosas.jpg" alt="Samosas lined up in the warmer" loading="lazy"></picture></div><figcaption>Samosas, obviously</figcaption></figure>
+  <figure class="snap" style="--i:2;--r:-1deg"><div class="ph"><picture><source type="image/webp" srcset="{{ sp }}spices.webp"><img src="{{ sp }}spices.jpg" alt="Whole spices laid out in small steel bowls" loading="lazy"></picture></div><figcaption>Whole spices, every cup</figcaption></figure>
+  <figure class="snap" style="--i:3;--r:2.2deg;--y:18px"><div class="ph"><picture><source type="image/webp" srcset="{{ sp }}chalk.webp"><img src="{{ sp }}chalk.jpg" alt="Sidewalk chalk sign pointing to God's Chai" loading="lazy" style="object-position:62% 50%"></picture></div><figcaption>Follow the chalk</figcaption></figure>
+ </div>
+
+ <div class="hire" id="book">
+  <div class="fr" data-in><div class="ph"><picture><source type="image/webp" srcset="{{ sp }}catering.webp"><img src="{{ sp }}catering.jpg" alt="The God's Chai bar set up for an event at sunset" loading="lazy" data-par=".04"></picture></div><div class="note"><div><b>Your event, our pot</b><span>Hot or iced, poured on the spot</span></div></div></div>
+  <div>
+   <h2 class="words">Bring the cart to <em>your</em> thing.</h2>
+   <ul>
+    <li class="rv" style="--d:.1s"><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-32 24 24)"><path d="M24 7C31 12.5 33.5 20 33.5 26S30.5 37.5 24 42C17.5 37.5 14.5 32 14.5 26S17 12.5 24 7z"/><path d="M24 9.5c2.6 8 2.6 22 0 30M19.6 12.5c-1.6 8-1.4 19 1.2 25.5M28.4 12.5c1.6 8 1.4 19-1.2 25.5"/><path d="M24 7c-.2-1.6.4-2.8 1.4-3.6M24 42v2.4"/></g></svg></i><span><b>Weddings, offices and festivals.</b> Tell us the date and headcount and we'll plan the chai bar around it.</span></li>
+    <li class="rv" style="--d:.2s"><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-30 24 24)"><path d="M10 14.5H41M10 23H41M10 31.5H41"/><path d="M41 14.5c1.6 0 1.6 8.5 0 8.5M41 23c1.6 0 1.6 8.5 0 8.5"/><path d="M10 14.5a4.25 4.25 0 1 0 4 4.6a2.1 2.1 0 1 0-2.2 2"/><path d="M10 23a4.25 4.25 0 1 0 4 4.6a2.1 2.1 0 1 0-2.2 2"/><path d="M18 17.5h9M30 19.5h6M17 26h7M27 28.5h9"/></g></svg></i><span><b>Hot or iced, your call.</b> The same pot we run at every pop-up.</span></li>
+    <li class="rv" style="--d:.3s"><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(32 24 24)"><circle cx="24" cy="10.5" r="4.6"/><path d="M24 18.5c-4.6-.8-7.6-4.4-7.6-9.4c2.8 1.6 4.8 4.2 5.6 8M24 18.5c4.6-.8 7.6-4.4 7.6-9.4c-2.8 1.6-4.8 4.2-5.6 8"/><path d="M21.6 18.3 22.8 42.5c.2 1.6 2.2 1.6 2.4 0L26.4 18.3"/><path d="M24 23v14"/></g></svg></i><span><b>Premix by the case.</b> For cafés, gift boxes and office kitchens.</span></li>
+   </ul>
+   <div class="ctas rv" style="--d:.4s"><button class="btn ghost" type="button" data-kind="Catering" aria-controls="enq" aria-expanded="false">Catering enquiry</button><button class="btn ghost" type="button" data-kind="Bulk order" aria-controls="enq" aria-expanded="false">Bulk order enquiry</button></div>
+   <form class="enq" id="enq" novalidate aria-labelledby="ektitle" data-api="{{ enquiry_api }}" data-to="{{ shop.email }}">
+    <h3 class="ek" id="ektitle">Catering enquiry</h3><input type="hidden" name="kind" value="Catering">
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="two"><label class="f">Name<input name="fullname" autocomplete="name" required></label><label class="f">Email<input name="email" type="email" autocomplete="email" required></label></div>
+    <div class="two"><label class="f">Date<input name="date" type="date"></label><label class="f"><span id="qlab">Guests</span><input name="qty" type="number" min="1" inputmode="numeric"></label></div>
+    <label class="f">Anything else? <small>(optional)</small><textarea name="msg" placeholder="Venue, timing, hot or iced, how many pouches…"></textarea></label>
+    <div class="fin"><button class="btn" type="submit">Send enquiry</button><p class="alt">Rather email? Write to <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>.</p></div>
+    <p class="ok" id="enqok" aria-live="polite"></p>
+   </form>
+  </div>
+ </div>
+</div></section>
+
+<section class="band club" id="join">
+ <h2 class="words">Join the Chai Club</h2>
+ <p class="rv"><b>{{ shop.welcome_percent }}% off your first premix order</b>, plus new blends and pop-up dates before anyone else. One email when it matters.</p>
+ <form id="club" class="rv" style="--d:.15s" data-gc-signup data-gc-club{% if site.data.club.api != "" %} data-gc-club-api="{{ site.data.club.api }}"{% endif %} action="https://{{ site.mailchimp.host }}/subscribe/post?u={{ site.mailchimp.u }}&amp;id={{ site.mailchimp.id }}&amp;f_id={{ site.mailchimp.f_id }}" method="post" target="_blank">
+  <input type="hidden" name="SOURCE" value="{{ site.data.club.source }}">
+  <input type="email" name="EMAIL" required autocomplete="email" placeholder="you@email.com" aria-label="Email address">
+  <button class="btn" type="submit">Get {{ shop.welcome_percent }}% off</button>
+  <p data-gc-signup-msg role="status" aria-live="polite" style="display:none;flex:1 1 100%"></p>
+ </form>
+</section>
 </div>
 
-<div style="position:relative;z-index:1">
+<script>
+{
+const $=id=>document.getElementById(id);const still=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-  <!-- ================= HERO ================= -->
-  <style>
-    /* The hero's two buttons: bright frosted glass that lets the photo show
-       through (lifted, not darkened), the main one in a glowing coral glass.
-       Same family as the "10% off" badge. */
-    /* The hero copy rises in with CSS, not JavaScript, so the heading is on
-       screen at first paint (it is the page's largest element: waiting for
-       site.js made it the slowest thing on a phone). */
-    .gc-hero-in{animation:gcHeroIn 1.1s cubic-bezier(.2,.7,.2,1) both}
-    @keyframes gcHeroIn{from{opacity:.02;transform:translateY(24px)}to{opacity:1;transform:none}}
-    @media (prefers-reduced-motion:reduce){.gc-hero-in{animation:none}}
-    .gc-hb{display:inline-flex;align-items:center;text-decoration:none;font-weight:600;font-size:15px;line-height:1;padding:13px 21px;border-radius:999px;
-      color:#FFFFFF;text-shadow:0 1px 8px rgba(0,0,0,0.25);
-      background:linear-gradient(180deg,rgba(255,250,242,0.26) 0%,rgba(255,250,242,0.12) 100%);
-      border:1px solid rgba(255,250,242,0.42);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),0 8px 24px rgba(0,0,0,0.16);
-      -webkit-backdrop-filter:blur(14px) saturate(1.5) brightness(1.12);backdrop-filter:blur(14px) saturate(1.5) brightness(1.12);
-      transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
-    .gc-hb-main{background:linear-gradient(180deg,rgba(222,132,96,0.80) 0%,rgba(181,95,62,0.76) 100%),var(--gc-boil) center/cover no-repeat;border-color:rgba(255,212,188,0.55);
-      box-shadow:inset 0 1px 0 rgba(255,230,214,0.55),0 10px 28px rgba(181,95,62,0.35)}
-    .gc-hb:hover{background:linear-gradient(180deg,rgba(255,250,242,0.36) 0%,rgba(255,250,242,0.2) 100%);border-color:rgba(255,250,242,0.65)}
-    .gc-hb-main:hover{background:linear-gradient(180deg,rgba(232,142,106,0.90) 0%,rgba(190,100,66,0.86) 100%),var(--gc-boil) center/cover no-repeat;border-color:rgba(255,222,200,0.75)}
-    .gc-hb:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
-    @media (max-width:560px){.gc-hb{font-size:14.5px;padding:12px 19px}}
-    @media (prefers-reduced-motion:reduce){.gc-hb{transition:none}}
-  </style>
-  <section class="gc-dark" aria-labelledby="hero-h1" style="position:relative;height:100vh;min-height:620px;background:var(--gc-bg)">
-    <div style="position:relative;height:100%;overflow:hidden;background:var(--gc-bg)">
-    {%- comment -%}
-      Hero: the slides in _data/hero.yml, crossfading on a timer, round and
-      round (site.js, 3b): the golden-hour photo of the bar, then photos and
-      silent video loops from the How to make chai shoot. A loop's first frame
-      loads first and stays for anyone with reduced motion or data saver on;
-      the video fades in over it once it's playing. Phones and other tall
-      screens get portrait versions.
-      See SEO.md, "The homepage hero".
-    {%- endcomment %}
-    <style>
-      .gc-hero-media{position:absolute;inset:0}
-      .gc-hero-media img,.gc-hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-      .gc-hero-media video{opacity:0;transition:opacity .9s ease}
-      .gc-hero-media video.is-on{opacity:1}
-      .gc-hero-tall{display:none!important}
-      @media (max-aspect-ratio:1/1){.gc-hero-wide{display:none!important}.gc-hero-tall{display:block!important}}
-      /* The foam is bright: a wash behind the words keeps them readable (from the left on wide screens, all over on tall ones). */
-      .gc-hero-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(var(--gc-bg-rgb),0.78) 0%,rgba(var(--gc-bg-rgb),0.5) 38%,rgba(var(--gc-bg-rgb),0.08) 70%)}
-      @media (max-aspect-ratio:1/1){.gc-hero-scrim{background:rgba(var(--gc-bg-rgb),0.5)}}
-      /* rotating slides: the video first, then the photos, crossfading */
-      .gc-hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
-      .gc-hero-slide.is-on{opacity:1}
-      .gc-hero-slide.is-on.is-still img{animation:gc-hero-drift var(--secs,6s) linear forwards}
-      @keyframes gc-hero-drift{from{transform:scale(1)}to{transform:scale(1.06)}}
-      @media (prefers-reduced-motion:reduce){.gc-hero-slide{transition:none}.gc-hero-slide.is-on.is-still img{animation:none}}
-    </style>
-    <div class="gc-hero-media">
-      {%- assign o = '/uploads/opt/' | relative_url %}
-      {%- assign hero = site.data.hero %}
-      {%- comment -%} The opening picture (hero.yml, lead), then the video loop, then the other photos. {%- endcomment %}
-      {%- comment -%}
-        The slides, in order (_data/hero.yml): `lead` first if there is one,
-        then `slides`, photos and video loops alike. Only the first loads up
-        front; site.js (3b) loads each of the others just before its turn.
-      {%- endcomment %}
-      {%- if hero.lead %}{% include hero-slide.html sl=hero.lead first=true %}{% endif %}
-      {%- for sl in hero.slides %}
-      {%- if forloop.first and hero.lead == nil %}{% include hero-slide.html sl=sl first=true %}{% else %}{% include hero-slide.html sl=sl first=false %}{% endif %}
-      {%- endfor %}
-      <div class="gc-hero-scrim"></div>
-    </div>
+/* pop-up schedule: past dates drop off, the next one gets the big card */
+const d=new Date(),today=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const all=[...$("sched").children],up=all.filter(li=>li.dataset.end>=today);
+all.forEach(li=>{if(li.dataset.end<today)li.remove()});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ymd=s=>s.replace(/-/g,"");
+const nextDay=s=>{const [y,m,dd]=s.split("-").map(Number);const t=new Date(y,m-1,dd+1);return `${t.getFullYear()}${String(t.getMonth()+1).padStart(2,"0")}${String(t.getDate()).padStart(2,"0")}`};
+const nx=up[0];
+if(nx){const name=nx.querySelector("h3").textContent,where=nx.querySelector(".where").textContent,desc=nx.querySelector(".desc").textContent,chip=nx.querySelector(".chip");
+ const spot=where.split(" · ")[0],place=/^Saskatoon/.test(spot)?"Saskatoon, SK":spot+", Saskatoon, SK";
+ const cal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("God's Chai at "+name)}&dates=${ymd(nx.dataset.start)}/${nextDay(nx.dataset.end)}&location=${encodeURIComponent(place)}`;
+ const map=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
+ $("next").querySelector(".txt").innerHTML=`<span class="tag">Next pop-up · ${esc(chip.querySelector("span").textContent)} ${esc(chip.querySelector("b").textContent)}</span><h3>${esc(name)}</h3><p>${esc(where)}. ${esc(desc)}</p><div class="ctas"><a class="btn" href="${cal}" target="_blank" rel="noopener">Add to calendar</a><a class="btn ghost" href="${map}" target="_blank" rel="noopener">Get directions</a></div>`;
+ nx.remove()}
+const rows=[...$("sched").children];let open=false;const SHOW=4;
+const draw=()=>{rows.forEach((li,i)=>{li.style.setProperty("--i",i);li.hidden=!open&&i>=SHOW});const m=$("more");if(m){m.textContent=open?"Show fewer":`See all upcoming dates (${rows.length})`;m.setAttribute("aria-expanded",open)}};
+if(!rows.length){$("sched").remove();$("more").remove()}else{draw();if(rows.length<=SHOW)$("more").remove()}
+if($("more"))$("more").onclick=()=>{open=!open;draw();if(!open)$("sched").scrollIntoView({block:"nearest"})};
 
-    <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(var(--gc-bg-rgb),0.60) 0%,rgba(var(--gc-bg-rgb),0.10) 26%,rgba(var(--gc-bg-rgb),0) 44%,rgba(var(--gc-bg-rgb),0.45) 68%,rgba(var(--gc-bg-rgb),0.94) 100%)"></div>
-    <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 85% at 50% 30%,transparent 46%,rgba(var(--gc-bg-rgb),0.6) 100%)"></div>
+/* enquiry form: catering or bulk. Sent to the shop by the checkout service; if that can't be reached, it opens an email instead */
+{const f=$("enq"),q=$("qlab"),el=n=>f.elements.namedItem(n),kin=el("kind"),kind=()=>kin.value||"Catering",kb=[...document.querySelectorAll("[data-kind]")];
+ const setKind=k=>{kin.value=k;const cat=k==="Catering";q.textContent=cat?"Guests":"Cups or pouches";$("ektitle").textContent=cat?"Catering enquiry":"Bulk order enquiry";el("msg").placeholder=cat?"Venue, timing, hot or iced…":"Which blends, how many pouches or cups, pickup or delivery…"};
+ const home=f.parentNode,hb=document.querySelector("[data-here]");
+ const show=()=>{$("enqok").textContent="";el("fullname").focus({preventScroll:true});f.scrollIntoView({block:"nearest",behavior:still?"auto":"smooth"})};
+ if(hb)hb.addEventListener("click",()=>{const close=f.parentNode!==home&&f.classList.contains("open");
+  if(close){f.classList.remove("open");hb.setAttribute("aria-expanded","false");return}
+  hb.closest(".txt").append(f);kb.forEach(x=>x.setAttribute("aria-expanded","false"));f.classList.add("open");hb.setAttribute("aria-expanded","true");setKind("Catering");show()});
+ kb.forEach(b=>b.addEventListener("click",()=>{if(f.parentNode!==home){home.append(f);f.classList.remove("open");if(hb)hb.setAttribute("aria-expanded","false")}const close=f.classList.contains("open")&&kind()===b.dataset.kind;
+  f.classList.toggle("open",!close);kb.forEach(x=>x.setAttribute("aria-expanded",String(!close&&x===b)));
+  if(!close){setKind(b.dataset.kind);show()}}));
+ f.addEventListener("submit",e=>{e.preventDefault();const ok=$("enqok"),nm=el("fullname"),em=el("email");
+  if(!nm.value.trim()||!em.value||!em.checkValidity()){ok.textContent="Please add your name and email so we can reply.";(nm.value.trim()?em:nm).focus();return}
+  const k=kind(),cat=k==="Catering",v=n=>(el(n).value||"").trim();
+  const when=v("date")?new Date(v("date")+"T12:00:00").toLocaleDateString("en-CA",{weekday:"long",month:"long",day:"numeric",year:"numeric"}):"not set yet";
+  const subj=(cat?"Chai catering":"Bulk order")+(v("date")?", "+when:"")+" ("+v("fullname")+")";
+  const text=[cat?"Hi God's Chai, we'd love the chai cart at our event.":"Hi God's Chai, I'd like to order premix in bulk.","",
+   "Date: "+when,(cat?"Guests: ":"Cups or pouches: ")+(v("qty")||"not sure yet"),"","Name: "+v("fullname"),"Email: "+v("email")]
+   .concat(v("msg")?["",v("msg")]:[]).join("\n");
+  const first=v("fullname").split(" ")[0],btn=f.querySelector('button[type="submit"]');
+  const lead=how=>{if(typeof gtag==="function")gtag("event","generate_lead",{form:cat?"catering":"bulk",method:how})};
+  const done=()=>{ok.textContent=`Thanks, ${first}. Your ${k.toLowerCase()} enquiry is in, and we'll reply by email.`;lead("sent");f.reset();setKind(k)};
+  const byEmail=()=>{const to=f.dataset.to;ok.innerHTML="";ok.append(`Your email app should open with it all filled in. If it doesn't, write to `);const a=document.createElement("a");a.href="mailto:"+to;a.textContent=to;ok.append(a,".");lead("email_app");location.href="mailto:"+to+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(text)};
+  if(window.gcSendEnquiry)window.gcSendEnquiry(f,{kind:cat?"catering":"bulk",subject:subj,text,name:v("fullname"),email:v("email")},btn,done,byEmail);else byEmail()})}
 
-    <div style="position:relative;z-index:2;max-width:1320px;margin:0 auto;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(20px,6vw,90px) clamp(74px,13vh,150px)">
-      <div class="gc-hero-in" style="max-width:800px">
-        {%- comment -%} The page's main heading. "Masala chai in Saskatoon" stays in it for Google and screen readers, but isn't shown. {%- endcomment %}
-        <h1 id="hero-h1" style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(3rem,9vw,7rem);line-height:0.92;letter-spacing:0;margin:0;text-shadow:0 6px 40px rgba(0,0,0,0.5)">Not your<br><span style="color:var(--gc-coral-t);font-style:italic">average</span> chai.<span class="gc-vh"> Masala chai in Saskatoon.</span></h1>
-        <p style="font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.5;color:var(--gc-fg2);max-width:36ch;margin:20px 0 0;text-shadow:0 2px 16px rgba(0,0,0,0.6)">Real spice, real tea.</p>
-        <div style="display:flex;gap:13px;flex-wrap:wrap;margin-top:30px">
-          {%- if site.data.shop.open %}
-          <a href="{{ '/premixes/' | relative_url }}" class="gc-hb gc-hb-main">Shop premixes →</a>
-          <a href="{{ '/catering/' | relative_url }}" class="gc-hb">Book catering</a>
-          {%- else %}
-          <a href="#menu" class="gc-hb gc-hb-main">View the menu →</a>
-          <a href="{{ '/catering/' | relative_url }}" class="gc-hb">Book catering</a>
-          {%- endif %}
-        </div>
-      </div>
-    </div>
-    </div>
-  </section>
+/* hero: the header sits on the photo; the photos take turns */
+{const hero=$("hero"),hd=$("hd"),over=()=>hd&&hd.classList.toggle("over",hero.getBoundingClientRect().bottom>hd.offsetHeight+30);
+ over();addEventListener("resize",over);addEventListener("load",over);addEventListener("scroll",over,{passive:true});
+ const I=[...$("hxs").querySelectorAll("img")];let t;
+ if(!still&&I.length>1){const go=()=>{const c=I.findIndex(m=>m.classList.contains("on")),n=I[(c+1)%I.length];I.forEach(m=>m.classList.remove("on"));n.loading="eager";n.classList.add("on")};
+  const start=()=>{clearInterval(t);t=setInterval(go,5500)};
+  new IntersectionObserver(e=>{e[0].isIntersecting&&!document.hidden?start():clearInterval(t)}).observe(hero);
+  document.addEventListener("visibilitychange",()=>document.hidden?clearInterval(t):start());
+  addEventListener("load",()=>setTimeout(()=>I.forEach(m=>m.loading="eager"),1500))}}
 
-  <!-- ================= CONTENT ================= -->
-  <div data-gc-reveal style="position:relative;z-index:2">
+/* hero: the word that keeps changing */
+const dayW=()=>new Date().toLocaleDateString("en-CA",{weekday:"long"})+".",partW=()=>{const h=new Date().getHours();return h<5?"night.":h<12?"morning.":h<17?"afternoon.":h<21?"evening.":"night."};
+const W=["chai.",dayW,"cup.",partW,"sip.","brew.","blend.","spice.","samosa.","market.","pour."];let wi=0;const sw=$("swap");
+const mk=w=>{const d=document.createElement("span");d.className="wd";d.innerHTML=[...w].map((c,i)=>`<span class="l" style="--i:${i}">${esc(c)}</span>`).join("");return d};
+const put=w=>{const old=sw.querySelector(".wd:not(.leave)"),d=mk(w);sw.append(d);
+ const nw=d.getBoundingClientRect().width;if(old){sw.style.width=old.getBoundingClientRect().width+"px";old.classList.add("leave");setTimeout(()=>old.remove(),1100)}
+ requestAnimationFrame(()=>{sw.style.width=nw+"px";setTimeout(()=>d.classList.add("show"),old?360:0)})};
+if(!still)setInterval(()=>{if(document.hidden)return;wi=(wi+1)%W.length;const w=W[wi];put(typeof w=="function"?w():w)},3400);
 
-  <div data-gc-marquee aria-hidden="true" style="background:var(--gc-bg2);color:var(--gc-gold-t);overflow:hidden;white-space:nowrap;border-top:1px solid rgba(var(--gc-gold-rgb),0.2);border-bottom:1px solid rgba(var(--gc-gold-rgb),0.2)">
-    <div data-gc-marquee-track style="display:flex;width:max-content;animation:gc-marquee 26s linear infinite">
-      <div style="display:flex;align-items:center;gap:42px;padding:11px 21px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.18em;text-transform:uppercase">
-        <span>Real spices from Kerala</span><span style="width:4px;height:4px;border-radius:50%;background:var(--gc-coral-t);opacity:0.7;flex:0 0 auto" aria-hidden="true"></span><span>Single-origin Assam tea</span><span style="width:4px;height:4px;border-radius:50%;background:var(--gc-coral-t);opacity:0.7;flex:0 0 auto" aria-hidden="true"></span><span>Spiced, never syruped</span><span style="width:4px;height:4px;border-radius:50%;background:var(--gc-coral-t);opacity:0.7;flex:0 0 auto" aria-hidden="true"></span><span>Brewed in Saskatoon</span><span style="width:4px;height:4px;border-radius:50%;background:var(--gc-coral-t);opacity:0.7;flex:0 0 auto" aria-hidden="true"></span><span>{% if site.data.shop.open %}Premixes delivered across Canada{% else %}Premixes launching this fall{% endif %}</span><span style="width:4px;height:4px;border-radius:50%;background:var(--gc-coral-t);opacity:0.7;flex:0 0 auto" aria-hidden="true"></span>
-      </div>
-      <div style="display:flex;align-items:center;gap:42px;padding:11px 21px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.18em;text-transform:uppercase">
-        <span>Real spices from Kerala</span><span style="width:4px;height:4px;border-radius:50%;background:var(--gc-coral-t);opacity:0.7;flex:0 0 auto" aria-hidden="true"></span><span>Single-origin Assam tea</span><span style="width:4px;height:4px;border-radius:50%;background:var(--gc-coral-t);opacity:0.7;flex:0 0 auto" aria-hidden="true"></span><span>Spiced, never syruped</span><span style="width:4px;height:4px;border-radius:50%;background:var(--gc-coral-t);opacity:0.7;flex:0 0 auto" aria-hidden="true"></span><span>Brewed in Saskatoon</span><span style="width:4px;height:4px;border-radius:50%;background:var(--gc-coral-t);opacity:0.7;flex:0 0 auto" aria-hidden="true"></span><span>{% if site.data.shop.open %}Premixes delivered across Canada{% else %}Premixes launching this fall{% endif %}</span><span style="width:4px;height:4px;border-radius:50%;background:var(--gc-coral-t);opacity:0.7;flex:0 0 auto" aria-hidden="true"></span>
-      </div>
-    </div>
-  </div>
-
-  <!-- PREMIXES · CATERING · BULK: the three ways to buy, straight after the hero -->
-  {% include offer-strip.html %}
-
-  <!-- PREMIXES -->
-  <section id="premix" aria-labelledby="premix-h2" style="background:linear-gradient(135deg,var(--gc-card),var(--gc-card));scroll-margin-top:84px">
-    <div style="max-width:1240px;margin:0 auto;padding:clamp(46px,6vw,88px) clamp(18px,4vw,40px);display:flex;gap:clamp(28px,4vw,60px);align-items:center;flex-wrap:wrap">
-      <div style="flex:1 1 400px;min-width:300px">
-        <div style="display:inline-block;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#FFFFFF;background:#AE5839;padding:7px 13px;border-radius:999px;font-weight:500">{% if site.data.shop.open %}Now delivering{% else %}Launching this fall{% endif %}</div>
-        <h2 id="premix-h2" style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.1rem,5vw,3.6rem);letter-spacing:0;line-height:0.98;color:var(--gc-fg);margin:18px 0 0">Premixes.<br>The same chai, at home.</h2>
-        {%- if site.data.shop.open %}
-        <p style="font-size:1.08rem;line-height:1.55;color:var(--gc-fg3);max-width:40ch;margin:16px 0 26px">Two blends, hand crafted in Saskatoon and stove-top ready in minutes — each pouch makes 25 cups. {% include price.html v=site.data.shop.price %} a pouch{% if site.data.shop.pair_price %}<span data-gc-pairnote> or both for ${% include money.html v=site.data.shop.pair_price %}</span>{% endif %}, delivered free anywhere in Saskatoon.</p>
-        <a href="{{ '/premixes/' | relative_url }}" style="display:inline-block;text-decoration:none;background:#AE5839;color:#FFFFFF;font-weight:700;font-size:16px;padding:15px 28px;border-radius:999px" class="gc-pill">Shop the premixes</a>
-        {% include promo-note.html page=true %}
-        <p style="margin:14px 0 0;font-size:13px;color:var(--gc-muted)">Shipped across Canada too · <a href="{{ '/shipping/' | relative_url }}" style="color:var(--gc-muted)">delivery details</a> · <a href="{{ '/how-to-make-masala-chai/' | relative_url }}" style="color:var(--gc-muted)">how to brew it</a></p>
-        {%- else %}
-        <p style="font-size:1.08rem;line-height:1.55;color:var(--gc-fg3);max-width:40ch;margin:16px 0 26px">Two blends, hand crafted in Saskatoon and stove-top ready in minutes — each pouch makes 25 cups. Get first dibs the day they drop.</p>
-        {% include signup-form.html id="premix" button="Get launch updates" big=true list="premix-launch" note="No spam. Just one note on launch day." %}
-        <p style="margin:18px 0 0"><a href="{{ '/premixes/' | relative_url }}" style="text-decoration:none;color:var(--gc-gold-t);font-weight:600;font-size:15px;border-bottom:2px solid rgba(var(--gc-gold-rgb),0.5);padding-bottom:2px">More about the premixes →</a></p>
-        {%- endif %}
-      </div>
-      {%- comment -%} Both pouches as full-frame photos, side by side. {%- endcomment -%}
-      <div style="flex:1 1 420px;min-width:280px;display:flex;gap:clamp(14px,2vw,26px);justify-content:center;align-items:flex-start">
-        {% for pouch in site.data.premixes %}
-        <div style="flex:1 1 0;max-width:300px;min-width:0;display:flex;flex-direction:column;gap:14px">
-          {%- if site.data.shop.open %}<a href="{{ '/premixes/' | relative_url }}{{ pouch.slug }}/" style="display:block" tabindex="-1" aria-hidden="true">{% endif %}
-          {% include img.html base=pouch.scene ext="jpg" widths="480,960" sizes="(max-width:700px) 44vw, 300px" w="960" h="1200" alt=pouch.alt wrap="display:block" style="width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:22px" %}
-          {%- if site.data.shop.open %}</a>{% endif %}
-          <div style="text-align:center">
-            <div style="font-family:'Instrument Serif',serif;font-size:1.25rem;color:var(--gc-fg);line-height:1.1">{% if site.data.shop.open %}<a class="gc-hit" href="{{ '/premixes/' | relative_url }}{{ pouch.slug }}/" style="color:inherit;text-decoration:none">{{ pouch.name }}</a>{% else %}{{ pouch.name }}{% endif %}</div>
-            <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gc-gold-t);margin-top:5px">{{ pouch.notes }}</div>
-            {%- if site.data.shop.open %}
-            <button type="button" class="gc-add gc-pill" data-gc-add="{{ pouch.key }}" hidden style="margin-top:12px;padding:10px 18px;font-size:14px">Add · {% include price.html v=site.data.shop.price %}</button>
-            {%- endif %}
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <!-- MENU: every drink and the samosa, in one grid (_data/menu.yml). The nav's
-       Menu link lands here. -->
-  <style>
-    .gc-menu-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;margin-bottom:clamp(18px,3vw,28px)}
-    .gc-menu-h p{max-width:36ch;font-size:1rem;line-height:1.5;color:var(--gc-fg4);margin:0}
-    /* One immersive gradient for the whole menu: no cards, the drinks sit
-       straight on it as rounded photos with their name underneath. */
-    #menu.gc-menu-sec{color:var(--gc-fg);
-      background:radial-gradient(90% 55% at 12% 0%,rgba(181,95,62,0.42) 0%,rgba(181,95,62,0) 62%),
-        radial-gradient(70% 45% at 92% 100%,rgba(215,131,95,0.22) 0%,rgba(215,131,95,0) 60%),
-        linear-gradient(180deg,#24150D 0%,#3A2114 52%,#22140C 100%)}
-    .gc-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,34px) clamp(14px,2vw,24px)}
-    .gc-mc{min-width:0}
-    .gc-mc-pic{position:relative;aspect-ratio:1/1;overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:22px;
-      background:radial-gradient(120% 100% at 50% 34%,#4A2E1D 0%,#2A170E 100%);box-shadow:0 22px 44px -22px rgba(0,0,0,0.7)}
-    .gc-mc-pic.is-hot{background:linear-gradient(150deg,#AE5839 0%,#8E472C 100%)}
-    .gc-mc-logo{display:block;width:56%}
-    .gc-mc-b{padding:12px 2px 0}
-    .gc-mc-k{display:block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gc-coral-t);margin-bottom:5px}
-    .gc-mc-b h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.2rem;line-height:1.15;margin:0;letter-spacing:0;color:var(--gc-fg)}
-    .gc-mc-b p{font-size:0.88rem;line-height:1.4;color:var(--gc-fg4);margin:4px 0 0}
-    @media (max-width:900px){.gc-menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media (max-width:600px){
-      .gc-menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
-      .gc-mc-pic{border-radius:18px}
-      .gc-mc-b{padding-top:9px}
-      .gc-mc-k{font-size:10px;margin-bottom:3px}
-      .gc-mc-b h3{font-size:1.02rem}
-      .gc-mc-b p{font-size:0.8rem;margin-top:2px}
-    }
-  </style>
-  <section id="menu" class="gc-dark gc-menu-sec" aria-labelledby="menu-h2" style="scroll-margin-top:84px">
-    <div style="max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(18px,4vw,40px)">
-      <div class="gc-menu-h">
-        <div>
-          <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gc-gold-t)">The menu</div>
-          <h2 id="menu-h2" style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2rem,4.4vw,3.3rem);letter-spacing:0;line-height:1;margin:10px 0 0">Hot, iced &amp; a samosa</h2>
-        </div>
-        <p>The same real chai, hot or over ice, at every pop-up. Pair any drink with a samosa for a combo.</p>
-      </div>
-      <div data-gc-stagger class="gc-menu">
-        {%- for d in site.data.menu.hot %}{% include menu-card.html d=d tag="Hot" %}{% endfor -%}
-        {%- for d in site.data.menu.iced %}{% include menu-card.html d=d tag="Iced" %}{% endfor -%}
-        {%- for d in site.data.menu.snacks %}{% include menu-card.html d=d tag="Snack" %}{% endfor -%}
-      </div>
-    </div>
-  </section>
-
-  <!-- EVENTS: where to find the cart next -->
-  {% include events-grid.html heading_id="events-h2" %}
-
-  <!-- COMMUNITY: the @godschai Instagram grid (_data/instagram.yml) -->
-  {% include insta-grid.html %}
-
-  </div>
-</div>
+/* scroll-linked: a little parallax on the story and catering photos */
+const pars=[...document.querySelectorAll("[data-par]")];let tick=false;
+const frame=()=>{tick=false;const vh=innerHeight;
+ if(innerWidth>600)pars.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;const c=(r.top+r.height/2-vh/2);el.style.transform=`translateY(${(-c*+el.dataset.par).toFixed(1)}px) scale(1.15)`})};
+if(!still){addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener("resize",()=>{if(innerWidth<=600)pars.forEach(el=>el.style.transform="");frame()});frame()}
+}
+</script>
 
 <script type="application/ld+json">
 {

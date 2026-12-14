@@ -1,0 +1,15 @@
+/* Shipping, refunds and privacy, in the "slow pour" design's type: the brew guide's headings and body text. */
+.doc-top{padding-top:calc(var(--hdh,74px) + clamp(36px,5vw,72px))!important;padding-bottom:0!important}
+.doc-top .k{font:600 14px "Hanken Grotesk",sans-serif;color:var(--rust);margin-bottom:14px}
+.doc-top h1{font-size:clamp(44px,7vw,96px);max-width:16ch}
+.doc-top h1 em{font-size:1em}
+.doc-top p:not(.k){font-size:19px;color:var(--soft);max-width:36em;margin-top:22px}
+.doc-body{padding-top:clamp(28px,4vw,48px)!important}
+.doc>*{max-width:46em}
+.doc h2{font-size:clamp(28px,3vw,36px);margin:40px 0 10px}
+.doc h2:first-child{margin-top:0}
+.doc h3{font-size:22px;margin:26px 0 8px}
+.doc p,.doc li{color:var(--ink);font-size:17px;line-height:1.65}
+.doc p+p{margin-top:12px}
+.doc ul,.doc ol{padding-left:20px;margin:10px 0}
+.doc a{color:var(--rust)}

@@ -1,0 +1,30 @@
+{%- comment -%}
+  The cart ("slow pour" design). assets/sp/cart.js builds the slide-out cart
+  from this data, and the full cart page (/cart/) from the same code. Prices,
+  the pair price, shipping, PST and the codes all come from _data/shop.yml and
+  _data/premixes.yml, and the checkout service (checkout/) charges Square's own
+  prices, so this is display only: nothing here decides what anyone pays.
+{%- endcomment -%}
+{%- assign shop = site.data.shop -%}
+{%- if shop.checkout_api != "" -%}{%- assign shop_max = shop.max_each_api -%}{%- else -%}{%- assign shop_max = shop.max_each -%}{%- endif -%}
+{%- capture o %}{{ '/uploads/opt/' | relative_url }}{% endcapture -%}
+{%- capture sp %}{{ '/assets/sp/img/' | relative_url }}{% endcapture -%}
+<script type="application/json" data-gc-cart-data>{
+ "price":{{ shop.price }},
+ "pair":{% if shop.pair_price %}{{ shop.price | times: 2 | minus: shop.pair_price | times: 100 | round }}{% else %}0{% endif %},
+ "max":{{ shop_max }},
+ "api":{{ shop.checkout_api | jsonify }},
+ "payPage":{% if shop.pay_on_site and shop.checkout_api != "" %}{{ '/checkout/' | relative_url | jsonify }}{% else %}""{% endif %},
+ "cartPage":{{ '/cart/' | relative_url | jsonify }},
+ "blends":[{% for p in site.data.premixes %}{{ p.key | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}],
+ "items":{ {%- for p in site.data.premixes -%}{{ p.key | jsonify }}:{"name":{{ p.name | jsonify }},"url":{{ '/' | relative_url | append: '#shop' | jsonify }},"img":{% if p.key == 'r' %}{{ sp | append: 'p-rose-m.jpg' | jsonify }}{% else %}{{ sp | append: 'sku-masala-m.jpg' | jsonify }}{% endif %},"cut":{% if p.key == 'r' %}{{ sp | append: 'pouch-rose.webp' | jsonify }}{% else %}{{ sp | append: 'pouch-masala.webp' | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor -%} },
+ "fees":{ {%- for z in shop.zones -%}{{ z[0] | jsonify }}:{{ z[1].fee }}{% unless forloop.last %},{% endunless %}{%- endfor -%} },
+ "tax":{ {%- for z in shop.zones -%}{{ z[0] | jsonify }}:{{ z[1].tax | default: 0 }}{% unless forloop.last %},{% endunless %}{%- endfor -%} },
+ "taxName":{{ shop.zones.saskatoon.tax_name | default: "Tax" | jsonify }},
+ "free":{ {%- for z in shop.zones -%}{{ z[0] | jsonify }}:{{ z[1].free_from | default: 0 }}{% unless forloop.last %},{% endunless %}{%- endfor -%} },
+ "links":{{ shop.links | jsonify }},
+ "codes":{ {{ shop.welcome_code | jsonify }}:{{ shop.welcome_percent }} },
+ "instagram":{{ site.social.instagram | jsonify }}
+ {%- if shop.promo.percent %},"promo":{"label":{{ shop.promo.label | jsonify }},"percent":{{ shop.promo.percent }},"until":{{ shop.promo.until | jsonify }}}{% endif %}
+}</script>
+<script src="{{ '/assets/sp/cart.js' | relative_url }}" defer></script>

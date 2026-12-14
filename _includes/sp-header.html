@@ -1,0 +1,18 @@
+{%- comment -%}
+  The header ("slow pour" design, assets/sp/site.css). Sticks to the top, slides
+  away while you scroll down and comes back when you scroll up (assets/sp/site.js).
+  On the homepage it sits over the photo until you scroll past it. The links are the design's: the homepage's sections and the brew guide. Below 900px
+  the links fold into the menu button. The cart button opens the cart
+  (assets/sp/cart.js). data-gc-nav: assets/js/site.js measures it so sticky
+  tab bars sit just under it.
+{%- endcomment -%}
+{%- assign here = page.url -%}
+<header id="hd" data-gc-nav><div class="wrap">
+ <a class="logo" href="{{ '/' | relative_url }}" aria-label="God's Chai home"><img class="lt" src="{{ '/assets/sp/img/logo-dark.png' | relative_url }}" alt="God's Chai" width="202" height="236"><img class="dk" src="{{ '/assets/sp/img/logo-cream.png' | relative_url }}" alt="" width="202" height="236"></a>
+ {%- assign home = '/' | relative_url -%}{%- if page.url == '/' -%}{%- assign home = '' -%}{%- endif %}
+ <nav id="nav" aria-label="Main"><a href="{{ home }}#shop">Shop</a><a href="{{ home }}#story">Our story</a><a href="{{ home }}#popups">Pop-ups</a><a href="{{ home }}#book">Book the cart</a><a href="{{ '/how-to-make-masala-chai/' | relative_url }}"{% if here == '/how-to-make-masala-chai/' %} aria-current="page"{% endif %}>Brew guide</a></nav>
+ {%- if site.data.shop.open %}
+ <button class="cart" id="cartBtn" type="button" aria-label="Cart, 0 items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.3 10.6a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b id="count">0</b></button>
+ {%- endif %}
+ <button class="burger" id="burger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></button>
+</div></header>

@@ -2,18 +2,27 @@
 <html lang="{{ site.lang }}">
 <head>
 {% include head.html %}
-{% include base-styles-dark.html %}
+<script>document.documentElement.classList.add('js');</script>
+{%- comment -%} The "slow pour" design (Dec 2026): assets/sp/. site.css, cart.css and loading.css are
+  the design's own; bridge.css holds the few rules the live site needs on top (fixed header,
+  skip link). loading.js shows a cover only when a page is slow to open. {%- endcomment %}
+<link rel="preload" href="{{ '/assets/sp/fonts/bricolage.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/sp/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/sp/cart.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/sp/loading.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/sp/bridge.css' | relative_url }}">
+<script src="{{ '/assets/sp/loading.js' | relative_url }}"></script>
 {{ page.head_extra }}
 </head>
-<body style="font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--gc-fg);background:var(--gc-bg);-webkit-font-smoothing:antialiased">
+<body class="clay">
 <a class="gc-skip" href="#main">Skip to content</a>
-{% include nav-dark.html %}
+{% include sp-header.html %}
 <main id="main">
 {{ content }}
 </main>
-{% include footer-dark.html %}
-{% unless page.no_club %}{% include popup.html %}{% endunless %}
-{% if site.data.shop.open %}{% include cart-drawer.html %}{% endif %}
+{% include sp-footer.html %}
+{% if site.data.shop.open %}{% include sp-cart.html %}{% endif %}
+<script src="{{ '/assets/sp/site.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 </body>
 </html>

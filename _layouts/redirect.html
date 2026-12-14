@@ -1,0 +1,20 @@
+{%- comment -%}
+  A page that's no longer part of the site ("slow pour" design, Dec 2026). It stays
+  at its old address so links already posted and pages Google has indexed land on
+  the right part of the new site. Front matter: to (where it goes).
+{%- endcomment -%}
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | default: "God's Chai" }}</title>
+<link rel="canonical" href="{{ page.to | split: '#' | first | absolute_url }}">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url={{ page.to | relative_url }}">
+<script>location.replace({{ page.to | relative_url | jsonify }});</script>
+</head>
+<body style="font-family:system-ui,sans-serif;background:#F2EBE1;color:#3C2116;padding:40px">
+<p>This page has moved: <a href="{{ page.to | relative_url }}">continue to God's Chai</a>.</p>
+</body>
+</html>

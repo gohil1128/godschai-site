@@ -1,0 +1,22 @@
+/* What the live site needs on top of the "slow pour" design's own styles (site.css, cart.css,
+   loading.css): the header stays fixed at the top, a skip link, and a few small pieces of
+   the cart and forms that the design didn't have. Nothing here changes the design's look. */
+:root{color-scheme:light;--bg:#F2EBE1;--ink:#3C2116;--soft:#6b5145;--line:#3c211626;--paper:#fbf7f1}
+.clay{--k-top:#6a4130;--k-bot:#3c2116;--k-base:#1d0f08;--k-fg:#F2EBE1;--l-top:#fffdf9;--l-bot:#efe6da;--l-base:#cdbca7;--l-fg:#3C2116}
+.logo .dk{display:none!important}.logo .lt{display:block!important}
+#hd.over:not(.open) .logo .lt{display:none!important}#hd.over:not(.open) .logo .dk{display:block!important}
+html,body{margin:0;padding:0}
+body{background:var(--bg)}
+#hd{position:fixed;top:0;left:0;right:0}
+.sp>.band:first-child{padding-top:calc(var(--hdh,74px) + clamp(28px,4vw,56px))}
+html{scroll-padding-top:calc(var(--hdh,74px) + 12px)}
+.gc-skip{position:absolute;left:12px;top:-60px;z-index:60;padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.gc-skip:focus{top:12px}
+.gc-vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.gc-pr-was{color:var(--soft);font-weight:400;font-size:.8em;margin-right:4px}
+.gc-pr-now{color:var(--rust)}
+.gk-tx h3 a{color:inherit;text-decoration:none}.gk-tx h3 a:hover{color:var(--rust)}
+/* the phone Check out pill can't be tabbed to while it's tucked away */
+.gk-pill{visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+.gk-pill.on{visibility:visible;transition:transform .45s var(--spring),visibility 0s}
+.gc-veil{z-index:10001}
