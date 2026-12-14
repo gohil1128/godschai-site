@@ -1,0 +1,44 @@
+/* Our own receipt ("slow pour" look): /receipt/, drawn by assets/sp/receipt.js */
+.rc{padding-top:calc(var(--hdh,74px) + clamp(28px,4vw,60px))!important}
+.rc .wrap{max-width:640px}
+.rc [hidden]{display:none!important}
+.rc-slip{position:relative;background:var(--paper);border-radius:28px 28px 0 0;padding:clamp(26px,5vw,48px) clamp(22px,5vw,44px) clamp(40px,6vw,56px);box-shadow:0 1px 0 #ffffff80 inset,0 18px 40px -22px #3c211650}
+/* the torn edge along the bottom */
+.rc-slip::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(135deg,var(--paper) 25%,transparent 25%) -10px 0/20px 12px,linear-gradient(225deg,var(--paper) 25%,transparent 25%) -10px 0/20px 12px}
+.rc-k{font:600 14px "Hanken Grotesk",sans-serif;color:var(--rust);letter-spacing:.02em}
+.rc-h{font-size:clamp(40px,8vw,68px);line-height:.96;letter-spacing:-.03em;margin:10px 0 0}
+.rc-h em{color:var(--rust)}
+.rc-meta{margin-top:16px;color:var(--soft);font-size:15px}
+.rc-items{list-style:none;margin:26px 0 0;padding:0;border-top:1.5px dashed var(--line)}
+.rc-items li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:14px 0;border-bottom:1.5px dashed var(--line);font-size:17px}
+.rc-items .q{color:var(--soft);font-variant-numeric:tabular-nums}
+.rc-items .n{font-weight:600}
+.rc-items .p{font-variant-numeric:tabular-nums}
+.rc-tot{margin:14px 0 0;display:grid;gap:8px}
+.rc-tot>div{display:flex;justify-content:space-between;gap:16px;font-size:16px;color:var(--soft)}
+.rc-tot dd{margin:0;font-variant-numeric:tabular-nums;color:var(--ink)}
+.rc-tot .dis dd{color:var(--rust)}
+.rc-tot .all{margin-top:8px;padding-top:14px;border-top:1.5px solid var(--ink);align-items:baseline;color:var(--ink)}
+.rc-tot .all dt{font:400 28px/1 "Instrument Serif",Georgia,serif}
+.rc-tot .all dd{font:800 28px/1 "Bricolage Grotesque","Hanken Grotesk",sans-serif;letter-spacing:-.02em}
+.rc-dn{margin-top:18px;font-size:15px;color:var(--soft)}
+.rc-dn b{color:var(--ink);font-weight:600}
+.rc-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px}
+.rc-paid{font-size:15px;color:var(--soft)}
+.rc-stamp{flex:none;padding:6px 16px;border:2.5px solid var(--rust);border-radius:10px;color:var(--rust);font:800 20px/1 "Bricolage Grotesque","Hanken Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-8deg);opacity:.8}
+.rc-note{margin-top:18px;color:var(--soft);font-size:17px}
+.rc-note a,.rc-help a,.rc-next a{color:var(--rust)}
+.rc-next{margin-top:34px;padding:22px;border-radius:22px;background:var(--paper)}
+.rc-next h2{font-size:24px;margin-bottom:6px}
+.rc-next p{color:var(--soft);font-size:16px}
+.rc-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.rc-help{margin-top:22px;font-size:14.5px;color:var(--soft)}
+@media(max-width:520px){.rc-act .btn{flex:1 1 100%;justify-content:center}}
+@media print{
+ body{background:#fff!important}
+ #hd,header,footer,.gk-dw,.gk-veil,.rc-act,.rc-help,.gc-veil,.gk-pill,.gk-toast{display:none!important}
+ .rc{padding-top:0!important}
+ .rc-slip{box-shadow:none;border:1px solid #ccc;border-radius:0}
+ .rc-slip::after{display:none}
+ .rc-next{background:none;border:1px solid #ccc}
+}

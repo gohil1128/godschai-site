@@ -192,7 +192,7 @@ export default async function handler(req, res) {
   const payment = paid && paid.data && paid.data.payment;
   if (paid && paid.ok && payment && (payment.status === 'COMPLETED' || payment.status === 'APPROVED')) {
     return res.status(200).json({
-      ok: true, receipt: payment.receipt_number || order.id.slice(0, 4), receiptUrl: payment.receipt_url || null,
+      ok: true, receipt: payment.receipt_number || order.id.slice(0, 4), receiptUrl: payment.receipt_url || null, paymentId: payment.id || null,
       zone: o.zoneKey, ...totals(order),
     });
   }
