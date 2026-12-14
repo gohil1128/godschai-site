@@ -43,17 +43,17 @@ head_extra: '<link rel="stylesheet" href="/assets/sp/checkout.css">'
   <p class="co-or" id="coOr" hidden>or pay with card</p>
 
   <form class="co-f" id="coForm" novalidate>
-   <fieldset class="co-card">
-    <legend><i>1</i>Contact</legend>
+   <div class="co-card" role="group" aria-labelledby="coL1">
+    <div class="co-lg" id="coL1"><i>1</i>Contact</div>
     <div class="grp">
     <label class="fld" data-f="email"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required><em class="err">Add your email so we can send your receipt.</em></label>
     <label class="fld" data-f="phone"><span>Phone (optional, for delivery questions)</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="306 555 0123"></label>
     </div>
     <label class="co-tick" id="coClub"><input type="checkbox" name="club"><span>Join the <b>Chai Club</b> and take {{ shop.welcome_percent }}% off this order. New blends and pop-up dates, one email when it matters.</span></label>
-   </fieldset>
+   </div>
 
-   <fieldset class="co-card">
-    <legend><i>2</i>Delivery</legend>
+   <div class="co-card" role="group" aria-labelledby="coL2">
+    <div class="co-lg" id="coL2"><i>2</i>Delivery</div>
     <div class="co-how" role="radiogroup" aria-label="Delivery" id="coHow" data-yxe-note="{{ shop.zones.saskatoon.how | escape }} {{ shop.zones.saskatoon.when | escape }}" data-ca-note="{{ shop.zones.canada.short | escape }}. {{ shop.zones.canada.when | escape }}">
      <button type="button" role="radio" data-how="yxe"><b>Saskatoon delivery</b><small>Free · within 3 days</small></button>
      <button type="button" role="radio" data-how="ca"><b>Ship in Canada</b><small id="coCa"></small></button>
@@ -68,12 +68,12 @@ head_extra: '<link rel="stylesheet" href="/assets/sp/checkout.css">'
     <label class="fld t" data-f="city"><span>City</span><input name="city" autocomplete="address-level2" required><em class="err">Add the city.</em></label>
     <label class="fld t" data-f="prov"><span>Province</span><select name="prov" autocomplete="address-level1"><option>AB</option><option>BC</option><option>MB</option><option>NB</option><option>NL</option><option>NS</option><option>NT</option><option>NU</option><option>ON</option><option>PE</option><option>QC</option><option selected>SK</option><option>YT</option></select></label>
     </div>
-   </fieldset>
+   </div>
 
-   <fieldset class="co-card">
-    <legend><i>3</i>Payment<small>Handled by Square</small></legend>
+   <div class="co-card" role="group" aria-labelledby="coL3">
+    <div class="co-lg" id="coL3"><i>3</i>Payment<small>Handled by Square</small></div>
     <div class="co-cardbox live warm" id="coCardBox" data-wait="Warming up the card machine…"></div>
-   </fieldset>
+   </div>
 
    <button class="btn rust co-pay" type="submit" id="coPay">Pay</button>
    <p class="co-msg" id="coMsg" role="alert"></p>
