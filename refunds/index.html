@@ -3,16 +3,17 @@ layout: default
 title: "Refunds | God's Chai Saskatoon"
 description: "God's Chai premix refunds: if something's genuinely wrong, we refund it — opened pouch or not — with nothing to post back. How to ask, and how long it takes."
 breadcrumb: "Refunds"
+head_extra: '<link rel="stylesheet" href="/assets/sp/doc.css">'
 ---
 {%- assign shop = site.data.shop -%}
-<section aria-labelledby="page-h1" style="max-width:1240px;margin:0 auto;padding:clamp(110px,14vh,170px) clamp(18px,4vw,40px) clamp(20px,3vw,30px)">
-  <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gc-gold-t);margin-bottom:14px">No-fuss refunds</div>
-  <h1 id="page-h1" style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.3rem,6vw,4.2rem);line-height:0.98;letter-spacing:0;margin:0;max-width:22ch"><span style="color:var(--gc-coral-t);font-style:italic">Refunds</span></h1>
-  <p style="font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.6;color:var(--gc-fg2);max-width:56ch;margin:22px 0 0">If something's wrong with your premix, we'll refund it — even if you've opened the pouch.</p>
-</section>
+<div class="sp">
+<section class="band doc-top" aria-labelledby="page-h1"><div class="wrap">
+  <p class="k">No-fuss refunds</p>
+  <h1 id="page-h1"><em>Refunds</em></h1>
+  <p>If something's wrong with your premix, we'll refund it — even if you've opened the pouch.</p>
+</div></section>
 
-<section style="max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) clamp(18px,4vw,40px) clamp(50px,7vw,90px)">
-  <div style="max-width:66ch" class="gc-prose">
+<section class="band doc-body"><div class="wrap doc">
     <h2>What we'll refund</h2>
     <p>Any pouch, opened or not, within {{ shop.refund_days }} days of it reaching you, when there's a genuine problem. For example:</p>
     <ul>
@@ -31,3 +32,4 @@ breadcrumb: "Refunds"
     <p>If the problem was ours, the delivery fee comes back too.</p>
   </div>
 </section>
+</div>

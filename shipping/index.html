@@ -3,20 +3,21 @@ layout: default
 title: "Shipping & Delivery | God's Chai Saskatoon"
 description: "How God's Chai premix orders reach you: free delivery anywhere in Saskatoon, and tracked Canada Post shipping across Canada, free on 5+ pouches. No pickups."
 breadcrumb: "Shipping & Delivery"
+head_extra: '<link rel="stylesheet" href="/assets/sp/doc.css">'
 ---
 {%- assign shop = site.data.shop -%}
 {%- assign yxe = shop.zones.saskatoon -%}{%- assign ca = shop.zones.canada -%}
-<section aria-labelledby="page-h1" style="max-width:1240px;margin:0 auto;padding:clamp(110px,14vh,170px) clamp(18px,4vw,40px) clamp(20px,3vw,30px)">
-  <div style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gc-gold-t);margin-bottom:14px">Getting it to you</div>
-  <h1 id="page-h1" style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.3rem,6vw,4.2rem);line-height:0.98;letter-spacing:0;margin:0;max-width:22ch">Shipping &amp; <span style="color:var(--gc-coral-t);font-style:italic">delivery</span></h1>
-  <p style="font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.6;color:var(--gc-fg2);max-width:56ch;margin:22px 0 0">Every premix order comes to you — we don't do pickups. In Saskatoon, delivery is free. Anywhere else in Canada, it's a flat ${% include money.html v=ca.fee %} by Canada Post, with tracking — and free when you order {{ ca.free_from }} pouches or more.</p>
+<div class="sp">
+<section class="band doc-top" aria-labelledby="page-h1"><div class="wrap">
+  <p class="k">Getting it to you</p>
+  <h1 id="page-h1">Shipping &amp; <em>delivery</em></h1>
+  <p>Every premix order comes to you — we don't do pickups. In Saskatoon, delivery is free. Anywhere else in Canada, it's a flat ${% include money.html v=ca.fee %} by Canada Post, with tracking — and free when you order {{ ca.free_from }} pouches or more.</p>
   {%- unless shop.open %}
-  <p style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.08em;color:var(--gc-gold-d);margin:18px 0 0">The shop opens soon — this is how delivery will work.</p>
+  <p>The shop opens soon — this is how delivery will work.</p>
   {%- endunless %}
-</section>
+</div></section>
 
-<section style="max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) clamp(18px,4vw,40px) clamp(50px,7vw,90px)">
-  <div style="max-width:66ch" class="gc-prose">
+<section class="band doc-body"><div class="wrap doc">
     <h2>In Saskatoon: free</h2>
     <p>{{ yxe.how }} {{ yxe.when }} Choose <strong>{{ yxe.label }}</strong> on the order box, and pop your address in at checkout. If we need to reach you about the drop-off, we'll use the email or phone number you gave there.</p>
     {%- if yxe.tax %}
@@ -40,3 +41,4 @@ breadcrumb: "Shipping & Delivery"
     <p>Anything else about an order: just {% include shop-contact.html %}.</p>
   </div>
 </section>
+</div>

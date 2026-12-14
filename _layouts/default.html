@@ -3,13 +3,11 @@
 <head>
 {% include head.html %}
 <script>document.documentElement.classList.add('js');</script>
-{%- comment -%} The "slow pour" design (Dec 2026): assets/sp/. site.css is the design itself;
-  base-styles-dark.html still styles the older page pieces, and bridge.css (last) puts
-  those in the design's look. loading.js shows a cover only when a page is slow to open. {%- endcomment %}
+{%- comment -%} The "slow pour" design (Dec 2026): assets/sp/. site.css, cart.css and loading.css are
+  the design's own; bridge.css holds the few rules the live site needs on top (fixed header,
+  skip link). loading.js shows a cover only when a page is slow to open. {%- endcomment %}
 <link rel="preload" href="{{ '/assets/sp/fonts/bricolage.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/sp/site.css' | relative_url }}">
-{% include base-styles-dark.html %}
-{%- if site.data.shop.open %}{% include shop-styles.html %}{% endif %}
 <link rel="stylesheet" href="{{ '/assets/sp/cart.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/sp/loading.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/sp/bridge.css' | relative_url }}">

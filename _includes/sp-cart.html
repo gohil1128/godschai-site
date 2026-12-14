@@ -27,5 +27,4 @@
  "instagram":{{ site.social.instagram | jsonify }}
  {%- if shop.promo.percent %},"promo":{"label":{{ shop.promo.label | jsonify }},"percent":{{ shop.promo.percent }},"until":{{ shop.promo.until | jsonify }}}{% endif %}
 }</script>
-{% include brew-loader.html %}
 <script src="{{ '/assets/sp/cart.js' | relative_url }}" defer></script>

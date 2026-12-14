@@ -74,10 +74,7 @@
 <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
 <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
 
-<!-- Self-hosted fonts: no third-party origin, no render-blocking stylesheet.
-     The two faces used above the fold are preloaded; the rest arrive with the CSS. -->
-<link rel="preload" href="{{ '/assets/fonts/instrument-serif-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-<style>{% include fonts.css %}</style>
+<!-- Fonts: self-hosted, set up in assets/sp/site.css (the "slow pour" design). -->
 
 <!-- Marks the page as scripted before anything paints, so tab panels that
      will be hidden start hidden (no jump when site.js takes over). -->
