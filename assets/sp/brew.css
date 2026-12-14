@@ -271,8 +271,10 @@ main [id]{scroll-margin-top:calc(var(--hdh,74px) + 14px)}
 /* timer without lines, phones (after the earlier phone sizes) */
 @media(max-width:600px){.hrow .tmr .cupv img{inset:1.5px 14px 10.5px}.hrow .tmr .cupv .fill{inset:calc(1.5px + 9.2px) calc(14px + 3.36px) calc(10.5px + 2.4px)}}
 
-/* no outline round the timer while it runs or when it is done: only the cup tints (the earlier .tmr.on rule would otherwise draw a box) */
-.hrow .tmr,.hrow .tmr.on,.hrow .tmr.fin{box-shadow:none}
+/* Dec 14 (Harsh): no borders on the timer at all, running or not. Only the cup tints; keyboard focus rings the round cup */
+.hrow .tmr,.hrow .tmr.on,.hrow .tmr.fin{box-shadow:none!important;border:0;outline:none;background:none}
+.hrow .tmr .ico,.hrow .treset{box-shadow:none}
+.hrow .tmr:focus-visible .cupv{outline:2px solid var(--rust);outline-offset:2px}
 
 /* the header floats over the top of the page */
 .top{padding-top:calc(var(--hdh,74px) + clamp(36px,5vw,72px))}
