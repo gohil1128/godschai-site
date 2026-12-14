@@ -4,11 +4,15 @@ Two kinds of email reach a customer after they order on godschai.com:
 
 1. **Square's receipt.** Square sends it automatically. You can't redesign it,
    but you can brand it (below).
-2. **Our order confirmation.** Our own email: designed, on-brand, with what
-   happens next and how to brew it. See `order-email-phone.png` for how it looks
-   and `order-email-preview.html` for the real thing. It's sent by
-   `checkout/api/square-webhook.js` once godschai.com is verified with Resend
-   (`checkout/README.md`).
+2. **Our receipt.** Sent by `checkout/api/square-webhook.js` once godschai.com is verified with
+   Resend (`checkout/README.md`), and shown on the page godschai.com/receipt/ (the thank-you page's
+   "See your receipt" link and the email's link both open it). Both come from the "God's Chai, slow
+   pour" design (receipt page and receipt email): `checkout/lib/receipt-email.js`,
+   `assets/sp/receipt.*` and `checkout/api/receipt.js`. Every figure comes from the real Square order.
+   (`order-email-preview.html` here is the earlier confirmation email, kept for reference.)
+
+Square only emails its own receipt for payments made on its hosted checkout page. Payments taken on
+our own page (/checkout/) get ours only.
 
 ## Branding Square's receipt (5 minutes)
 
