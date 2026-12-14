@@ -15,6 +15,12 @@ head_extra: '<link rel="stylesheet" href="/assets/sp/brew.css">'
 <section class="top" id="top">
  <h1 class="big" aria-label="Make it like the cart"><span class="ln"><span>Make it like</span></span><span class="ln"><span>the cart.</span></span></h1>
  <p class="lede">Our cart recipe, in one pot. Pick your cups and your shade; the amounts, steps and timer follow.</p>
+ <ol class="glance" id="glance" aria-label="The recipe at a glance">
+  <li><a href="#st-0"><img src="{{ sp }}b-boil.jpg" alt="" width="640" height="360"><span><b>Boil</b><em data-g="0">1 cup water, 1 cup milk</em></span></a></li>
+  <li><a href="#st-1"><img src="{{ sp }}b-blend.jpg" alt="" width="640" height="360"><span><b>Blend</b><em data-g="1">2 heaped tbsp God's Chai</em></span></a></li>
+  <li><a href="#st-2"><img src="{{ sp }}b-rise.jpg" alt="" width="640" height="360"><span><b>Rise</b><em data-g="2">Let it rise 3 times</em></span></a></li>
+  <li><a href="#st-3"><img src="{{ sp }}b-strain.jpg" alt="" width="640" height="360"><span><b>Strain</b><em data-g="3">Strain and enjoy</em></span></a></li>
+ </ol>
 </section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -52,13 +58,13 @@ head_extra: '<link rel="stylesheet" href="/assets/sp/brew.css">'
 
 <section class="band" style="padding-top:0"><div class="wrap">
  <div class="head"><div><h2 class="words">What sets it apart</h2><p class="lede rv">How a pouch of God's Chai stacks up against the usual ways to get chai.</p></div></div>
- <table class="cmp stack rv">
-  <thead><tr><th></th><th>God's Chai premix</th><th>Café chai latte</th><th>Chai concentrate</th></tr></thead>
+ <table class="cmp rv">
+  <thead><tr><th></th><th><span class="lg">God's Chai premix</span><span class="sh" aria-hidden="true">God's Chai</span></th><th><span class="lg">Café chai latte</span><span class="sh" aria-hidden="true">Café latte</span></th><th><span class="lg">Chai concentrate</span><span class="sh" aria-hidden="true">Concentrate</span></th></tr></thead>
   <tbody>
-   <tr><th>What's in it</th><td data-l="God's Chai">Kerala spices and Assam tea. Nothing else.</td><td data-l="Café latte">Often a sweet syrup or powder</td><td data-l="Concentrate">Usually sugar and flavourings</td></tr>
-   <tr><th>Sweetness</th><td data-l="God's Chai">You choose</td><td data-l="Café latte">Already sweet</td><td data-l="Concentrate">Already sweet</td></tr>
-   <tr><th>Cost a cup</th><td data-l="God's Chai">About 72¢</td><td data-l="Café latte">$5 or more</td><td data-l="Concentrate">Varies</td></tr>
-   <tr><th>Tastes like</th><td data-l="God's Chai">The cart, on a Saturday</td><td data-l="Café latte">Mostly milk and cinnamon</td><td data-l="Concentrate">Sweet first, spice second</td></tr>
+   <tr><th>What's in it</th><td data-l="God's Chai"><span class="lg">Kerala spices and Assam tea. Nothing else.</span><span class="sh" aria-hidden="true">Spices and Assam. That's all.</span></td><td data-l="Café latte"><span class="lg">Often a sweet syrup or powder</span><span class="sh" aria-hidden="true">Syrup or powder</span></td><td data-l="Concentrate"><span class="lg">Usually sugar and flavourings</span><span class="sh" aria-hidden="true">Sugar and flavourings</span></td></tr>
+   <tr><th>Sweetness</th><td data-l="God's Chai"><span class="lg">You choose</span><span class="sh" aria-hidden="true">You choose</span></td><td data-l="Café latte"><span class="lg">Already sweet</span><span class="sh" aria-hidden="true">Already sweet</span></td><td data-l="Concentrate"><span class="lg">Already sweet</span><span class="sh" aria-hidden="true">Already sweet</span></td></tr>
+   <tr><th>Cost a cup</th><td data-l="God's Chai"><span class="lg">About 72¢</span><span class="sh" aria-hidden="true">About 72¢</span></td><td data-l="Café latte"><span class="lg">$5 or more</span><span class="sh" aria-hidden="true">$5+</span></td><td data-l="Concentrate"><span class="lg">Varies</span><span class="sh" aria-hidden="true">Varies</span></td></tr>
+   <tr><th>Tastes like</th><td data-l="God's Chai"><span class="lg">The cart, on a Saturday</span><span class="sh" aria-hidden="true">The cart, on a Saturday</span></td><td data-l="Café latte"><span class="lg">Mostly milk and cinnamon</span><span class="sh" aria-hidden="true">Milk and cinnamon</span></td><td data-l="Concentrate"><span class="lg">Sweet first, spice second</span><span class="sh" aria-hidden="true">Sweet, then spice</span></td></tr>
   </tbody>
  </table>
  <p class="small">72¢ is a ${{ shop.price }} pouch over its 25 cups, before milk.</p>
@@ -70,7 +76,7 @@ head_extra: '<link rel="stylesheet" href="/assets/sp/brew.css">'
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
- <div class="buy rv"><picture><source type="image/webp" srcset="{{ sp }}masala-real.webp"><img src="{{ sp }}masala-real.jpg" alt="A pouch of Original Masala premix" loading="lazy" width="800" height="1400"></picture><div><h3>Out of premix?</h3><p class="mono" style="margin-top:4px"><span data-gc-price="{{ shop.price }}">${{ shop.price }}</span> · 125 g · 25 cups a pouch</p></div>{% if shop.open %}<button class="btn rust add" type="button" data-gc-add="o">Add a pouch</button>{% endif %}</div>
+ <div class="buy rv"><picture><source type="image/webp" srcset="{{ sp }}s2-masala-m.webp"><img src="{{ sp }}s2-masala-m.jpg" alt="A pouch of Original Masala premix on a deep maroon backdrop" loading="lazy" width="720" height="960"></picture><div><h3>Out of premix?</h3><p class="mono" style="margin-top:4px"><span data-gc-price="{{ shop.price }}">${{ shop.price }}</span> · 125 g · 25 cups a pouch</p></div>{% if shop.open %}<button class="btn rust add" type="button" data-gc-add="o">Add a pouch</button>{% endif %}</div>
 </div></section>
 
 <section class="band club" id="join">
@@ -104,7 +110,7 @@ const words=()=>({water:cupw(BR.water*cups),milk:cupw(BR.milk*cups),mix:`${cups}
 const set=(id,txt)=>{const el=$(id);if(el.textContent===txt)return;el.innerHTML=`<span class="flip">${txt}</span>`};
 $("shades").insertAdjacentHTML("beforeend",SH.map((s,i)=>`<label><input type="radio" name="shade" value="${i}"${i===sh?" checked":""}><span class="dot" style="--c:${s[1]}"></span><span class="nm">${s[0]}</span><span class="mn" data-m="${i}"></span>${s[5]?'<span class="house">House</span>':""}</label>`).join(""));
 $("presets").innerHTML=[[1,"Just me"],[2,"Two of us"],[6,"Family"],[12,"A crowd"]].map(p=>`<button data-c="${p[0]}">${p[1]} · ${p[0]}</button>`).join("");
-$("steps").innerHTML=ST.map((s,i)=>`<li data-in><div class="vid"><video src="/assets/sp/img/${s[0]}.mp4" poster="/assets/sp/img/${s[0]}.jpg" muted loop playsinline preload="metadata" aria-label="${s[1]}: ${s[3]}"></video><span class="lab">${s[1]}</span><button class="pp" aria-label="Pause clip"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg></button></div><div class="txt"><span class="k">Step ${["one","two","three","four"][i]}${i===0?` · about <span id="boilT"></span>`:""}</span><h3 id="st${i}"></h3><p>${s[3]}</p>${i===2?`<div class="timer"><div class="cupv" aria-hidden="true"><img class="glass" src="/assets/sp/img/cup-glass.png" alt=""><span class="fill" id="liq"></span></div><div><div class="clock" id="clock"></div><div class="rises" id="rises"></div></div><div class="tbtns"><button class="btn rust" id="run">Start timer</button><button class="btn ghost" id="reset">Reset</button></div></div>`:""}</div></li>`).join("");
+$("steps").innerHTML=ST.map((s,i)=>`<li data-in id="st-${i}"><div class="vid"><video src="/assets/sp/img/${s[0]}.mp4" poster="/assets/sp/img/${s[0]}.jpg" muted loop playsinline preload="metadata" aria-label="${s[1]}: ${s[3]}"></video><span class="lab">${s[1]}</span><button class="pp" aria-label="Pause clip"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg></button></div><div class="txt"><span class="k">Step ${["one","two","three","four"][i]}${i===0?` · about <span id="boilT"></span>`:""}</span><h3 id="st${i}"></h3><p>${s[3]}</p>${i===2?`<div class="timer"><div class="cupv" aria-hidden="true"><img class="glass" src="/assets/sp/img/cup-glass.png" alt=""><span class="fill" id="liq"></span></div><div><div class="clock" id="clock"></div><div class="rises" id="rises"></div></div><div class="tbtns"><button class="btn rust" id="run">Start timer</button><button class="btn ghost" id="reset">Reset</button></div></div>`:""}</div></li>`).join("");
 const upd=()=>{
  $("cups").textContent=cups;$("minus").disabled=cups<=1;$("plus").disabled=cups>=BR.max;
  const w=words();set("aWater",cupw(BR.water*cups));set("aMilk",cupw(BR.milk*cups));set("aMix",`${cups} tbsp`);$("aMixG").textContent=`heaped, about ${cups*BR.g} g premix`;
@@ -113,7 +119,7 @@ const upd=()=>{
  $("bigpot").textContent=cups>=BR.big?"Use a large heavy-bottomed pot, no more than half full (it rises).":"";
  $("shnote").textContent=SH[sh][4]+" For Rose & Cardamom, go a shade lighter.";
  document.querySelectorAll("[data-m]").forEach(el=>el.textContent=`${mm(SH[+el.dataset.m][2]+Math.max(0,cups-2)*BR.simPer)} min`);
- ST.forEach((s,i)=>$("st"+i).textContent=s[2](w));
+ ST.forEach((s,i)=>{$("st"+i).textContent=s[2](w);const g=document.querySelector(`[data-g="${i}"]`);if(g)g.textContent=s[2](w)});
  $("boilT").textContent=`${Math.round(BR.boilBase+BR.boilPer*cups)} min`;
  if(!running){left=simmer()*60;paint()}
  $("rises").innerHTML=Array.from({length:SH[sh][3]},(_,i)=>`<i class="${done()>i?"on":""}"></i>`).join("");

@@ -45,7 +45,10 @@ html.gc-arrive.gc-t-spice::after{background:radial-gradient(70% 60% at 50% 55%,#
 .gc-veil.v-spice .gc-bg{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,#f8dcb4,var(--gc-cream));opacity:0;transition:opacity .3s}
 .gc-veil.v-spice .gc-pic{width:110px}
 .gc-veil.v-spice .gc-wisp{position:absolute;left:50%;bottom:-40px;width:60vmin;height:110vh;margin-left:-30vmin;opacity:0}
-.gc-veil.v-spice .gc-wisp path{fill:none;stroke:#fff;stroke-width:16;stroke-linecap:round;opacity:.75;filter:blur(7px)}
+.gc-veil.v-spice .gc-wisp path{fill:none;stroke:#fff8ee;stroke-width:22;stroke-linecap:round;opacity:.32;filter:blur(18px)}
+/* Dec 14: the steam melts into the background: softer, warmer, fading out at the top and bottom, behind the cup and the words */
+.gc-veil.v-spice .gc-wisp{mix-blend-mode:soft-light;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent);z-index:0}
+.gc-veil.v-spice .gc-msg{z-index:1}
 .gc-veil.v-spice.on .gc-bg{opacity:1}.gc-veil.v-spice.on .gc-wisp{opacity:1;animation:gcRise 2.4s ease-out both}
 @keyframes gcRise{from{transform:translateY(30%)}to{transform:translateY(-10%)}}
 
