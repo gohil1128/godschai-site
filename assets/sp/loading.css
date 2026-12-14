@@ -53,6 +53,10 @@ html.gc-arrive.gc-t-spice::after{background:radial-gradient(70% 60% at 50% 55%,#
 .gc-veil.v-spice .gc-msg{z-index:1}
 .gc-veil.v-spice.on .gc-bg{opacity:1}.gc-veil.v-spice.on .gc-wisp{opacity:1;animation:gcRise 2.4s ease-out both}
 @keyframes gcRise{from{transform:translateY(30%)}to{transform:translateY(-10%)}}
+/* Dec 14: the two steam bands also breathe (fade in and out a little) while they wobble (the wobble itself is in loading.js) */
+.gc-veil.v-spice .gc-wisp path{animation:gcBreath 4.4s ease-in-out infinite}
+.gc-veil.v-spice .gc-wisp path:nth-child(2){animation-duration:5.8s;animation-delay:-1.7s}
+@keyframes gcBreath{0%,100%{opacity:.5}50%{opacity:.85}}
 
 /* ---------- payment wait screen ---------- */
 .gc-pay{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:start center;padding:max(64px,calc(env(safe-area-inset-top) + 58px)) 16px max(16px,env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;color-scheme:light;
