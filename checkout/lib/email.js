@@ -42,6 +42,8 @@ export function orderSummary(order, payment) {
   return {
     receipt: payment.receipt_number || (order.id || '').slice(0, 4),
     receiptUrl: payment.receipt_url || '',
+    // Our own branded receipt page (api/receipt.js), keyed by the payment.
+    ourReceiptUrl: payment.id ? SITE + '/receipt/?p=' + encodeURIComponent(payment.id) : '',
     placedAt: payment.created_at || order.created_at,
     zone,
     firstName: a.first_name || (rec.display_name || '').split(' ')[0] || '',
@@ -119,7 +121,7 @@ export function customerEmail(o) {
       <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:14px"><tr><td style="background:#B55F3E;border-radius:999px"><a href="${SITE}/how-to-make-masala-chai/" style="display:inline-block;padding:13px 24px;font:700 15px ${sans};color:#3C2116;text-decoration:none">The full brew guide →</a></td></tr></table>
     </td></tr>
     <tr><td style="padding:26px 32px 30px">
-      <div style="font:400 14px/1.6 ${sans};color:#5A4535">Questions, cravings or a brewing emergency? Just hit reply — a real human (usually mid-chai) will answer.${o.receiptUrl ? ` Your card receipt is <a href="${esc(o.receiptUrl)}" style="color:#C2410C">right here</a>.` : ''}</div>
+      <div style="font:400 14px/1.6 ${sans};color:#5A4535">Questions, cravings or a brewing emergency? Just hit reply — a real human (usually mid-chai) will answer.${(o.ourReceiptUrl || o.receiptUrl) ? ` Your receipt is <a href="${esc(o.ourReceiptUrl || o.receiptUrl)}" style="color:#C2410C">right here</a>.` : ''}</div>
     </td></tr>
     <tr><td align="center" style="background:#1D120B;padding:22px 24px">
       <div style="font:400 20px ${serif};color:#F2EBE1">Not your average chai.</div>
@@ -142,7 +144,7 @@ export function customerEmail(o) {
     'Brew it: 1 heaped tbsp (5 g) per cup in ½ cup boiling water, add ½ cup milk, boil, simmer 2–3 min, strain, sweeten to taste.',
     `Full guide: ${SITE}/how-to-make-masala-chai/`, '',
     'Questions, cravings or a brewing emergency? Just hit reply — a real human (usually mid-chai) will answer.',
-    o.receiptUrl ? `Card receipt: ${o.receiptUrl}` : null,
+    (o.ourReceiptUrl || o.receiptUrl) ? `Your receipt: ${o.ourReceiptUrl || o.receiptUrl}` : null,
     '— God\'s Chai, Saskatoon',
   ].filter((l) => l !== null).join('\n');
 

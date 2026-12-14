@@ -255,7 +255,7 @@
     }
     function done(r, v) {
       screen.done(r.receipt ? '#' + r.receipt : '');
-      try { sessionStorage.setItem('gc_last_order', JSON.stringify({ receipt: r.receipt, receiptUrl: r.receiptUrl, total: r.total, zone: r.zone })); } catch (e) {}
+      try { sessionStorage.setItem('gc_last_order', JSON.stringify({ receipt: r.receipt, receiptUrl: r.receiptUrl, paymentId: r.paymentId, total: r.total, zone: r.zone })); } catch (e) {}
       // they ticked "Join the Chai Club": sign them up too (the welcome email goes out from there)
       var clubApi = root.getAttribute('data-club-api');
       if (F.club && F.club.checked && clubApi && W.fetch) {

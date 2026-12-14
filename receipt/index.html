@@ -1,0 +1,40 @@
+---
+layout: default
+title: "Your receipt | God's Chai Saskatoon"
+description: "Your God's Chai order receipt."
+permalink: /receipt/
+sitemap: false
+robots: "noindex, nofollow"
+head_extra: '<link rel="stylesheet" href="/assets/sp/receipt.css">'
+---
+{%- comment -%}
+  Our own receipt ("slow pour" look), shown instead of Square's. The thank-you page and the order
+  email link here as /receipt/?p=<Square payment id>; assets/sp/receipt.js fetches it from
+  checkout/api/receipt.js and draws it. Square still sends its own receipt for payments made on
+  its hosted page; this one covers payments taken on our own page.
+{%- endcomment -%}
+{%- assign shop = site.data.shop -%}
+{%- assign rc_api = "" -%}
+{%- if shop.checkout_api != "" -%}{%- assign rc_api = shop.checkout_api | replace: "/api/checkout", "/api/receipt" -%}{%- endif -%}
+<div class="sp">
+<section class="band rc" aria-labelledby="page-h1"><div class="wrap">
+ <div class="rc-slip" id="rcSlip" data-api="{{ rc_api }}" data-email="{{ shop.email }}" aria-live="polite">
+  <p class="rc-k" id="rcK">Receipt</p>
+  <h1 id="page-h1" class="rc-h">Finding your <em>receipt…</em></h1>
+  <div id="rcBody"></div>
+ </div>
+ <noscript><p class="rc-note">This page needs JavaScript to show your receipt. Email <a href="mailto:{{ shop.email }}">{{ shop.email }}</a> and we'll send it.</p></noscript>
+ <div class="rc-next" id="rcNext" hidden>
+  {%- for z in shop.zones %}
+  <div data-zone="{{ z[0] }}" hidden><h2>What happens next</h2><p>{{ z[1].how }} {{ z[1].when }}{% if z[0] == "canada" %} We'll email the tracking number once it's in the post.{% endif %}</p></div>
+  {%- endfor %}
+ </div>
+ <div class="rc-act" id="rcAct" hidden>
+  <button class="btn" type="button" id="rcPrint">Save or print</button>
+  <a class="btn ghost" href="{{ '/how-to-make-masala-chai/' | relative_url }}">Brew guide</a>
+  <a class="btn ghost" href="{{ '/' | relative_url }}">Back to the shop</a>
+ </div>
+ <p class="rc-help" id="rcHelp" hidden>Questions about your order? <a href="mailto:{{ shop.email }}">{{ shop.email }}</a> · <a href="{{ '/refunds/' | relative_url }}">Refunds</a> · <a href="{{ '/shipping/' | relative_url }}">Shipping</a></p>
+</div></section>
+</div>
+<script src="{{ '/assets/sp/receipt.js' | relative_url }}" defer></script>

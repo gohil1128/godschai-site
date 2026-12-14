@@ -574,7 +574,9 @@
       if (lo && lo.receipt) {
         last.querySelector('[data-gc-last-num]').textContent = '#' + lo.receipt;
         var ra = last.querySelector('[data-gc-last-receipt]');
-        if (lo.receiptUrl && /^https:\/\/squareup\.com\//.test(lo.receiptUrl)) { ra.href = lo.receiptUrl; ra.hidden = false; }
+        // our own branded receipt when we have the payment id; Square's page otherwise
+        if (lo.paymentId && /^[A-Za-z0-9_-]{20,64}$/.test(lo.paymentId)) { ra.href = '/receipt/?p=' + encodeURIComponent(lo.paymentId); ra.removeAttribute('target'); ra.hidden = false; }
+        else if (lo.receiptUrl && /^https:\/\/squareup\.com\//.test(lo.receiptUrl)) { ra.href = lo.receiptUrl; ra.hidden = false; }
         last.hidden = false;
       }
     } catch (e) {}
