@@ -205,7 +205,7 @@ html.gk-lock{overflow:hidden}
 .gk-note{margin-top:10px;font-size:14px}
 .gk-note summary{cursor:pointer;color:var(--soft);padding:8px 0;list-style:none;display:inline-flex;align-items:center;gap:6px}
 .gk-note summary::-webkit-details-marker{display:none}
-.gk-note summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:7px;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;color:var(--ink)}
+.gk-note summary::before{content:"+";display:inline-grid;place-items:center;flex:none;width:20px;height:20px;padding-bottom:1px;box-sizing:border-box;border-radius:7px;box-shadow:inset 0 0 0 1.5px var(--line);font:600 15px/1 "Hanken Grotesk",sans-serif;color:var(--ink)}
 .gk-note[open] summary::before{content:"−"}
 .gk-note input{width:100%;min-height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:0 14px;font:16px "Hanken Grotesk",sans-serif}
 .gk-note input:focus{border-color:var(--rust);outline:0}
