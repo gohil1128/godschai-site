@@ -162,24 +162,25 @@ if($("more"))$("more").onclick=()=>{open=!open;draw();if(!open)$("sched").scroll
   const byEmail=()=>{const to=f.dataset.to;ok.innerHTML="";ok.append(`Your email app should open with it all filled in. If it doesn't, write to `);const a=document.createElement("a");a.href="mailto:"+to;a.textContent=to;ok.append(a,".");lead("email_app");location.href="mailto:"+to+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(text)};
   if(window.gcSendEnquiry)window.gcSendEnquiry(f,{kind:cat?"catering":"bulk",subject:subj,text,name:v("fullname"),email:v("email")},btn,done,byEmail);else byEmail()})}
 
+/* hero: the word at the end of the tagline changes with the photo behind it. Each photo has its own word (the list below,
+   by the photo's name); when the photos take turns, the word changes in the same beat. */
+const WORD={sunset:"chai.",stack:"cup.",samosa:"samosa.",tray:"treat.",chalk:"chalk.",saskmade:"local.",spartan:"market.",iced:"iced."};
+const sw=$("swap");
+const mk=w=>{const d=document.createElement("span");d.className="wd";d.innerHTML=[...w].map((c,i)=>`<span class="l" style="--i:${i}">${esc(c)}</span>`).join("");return d};
+const put=w=>{const old=sw.querySelector(".wd:not(.leave)");if(old&&old.textContent===w)return;const d=mk(w);sw.append(d);
+ const nw=d.getBoundingClientRect().width;if(old){sw.style.width=old.getBoundingClientRect().width+"px";old.classList.add("leave");setTimeout(()=>old.remove(),1100)}
+ requestAnimationFrame(()=>{sw.style.width=nw+"px";setTimeout(()=>d.classList.add("show"),old?360:0)})};
+const wordFor=img=>{const m=(img.className.match(/\bf-(\w+)/)||[])[1];return WORD[m]||"chai."};
+
 /* hero: the header sits on the photo; the photos take turns */
 {const hero=$("hero"),hd=$("hd"),over=()=>hd&&hd.classList.toggle("over",hero.getBoundingClientRect().bottom>hd.offsetHeight+30);
  over();addEventListener("resize",over);addEventListener("load",over);addEventListener("scroll",over,{passive:true});
  const I=[...$("hxs").querySelectorAll("img")];let t;
- if(!still&&I.length>1){const go=()=>{const c=I.findIndex(m=>m.classList.contains("on")),n=I[(c+1)%I.length];I.forEach(m=>m.classList.remove("on"));n.loading="eager";n.classList.add("on")};
+ if(!still&&I.length>1){const go=()=>{const c=I.findIndex(m=>m.classList.contains("on")),n=I[(c+1)%I.length];I.forEach(m=>m.classList.remove("on"));n.loading="eager";n.classList.add("on");put(wordFor(n))};
   const start=()=>{clearInterval(t);t=setInterval(go,5500)};
   new IntersectionObserver(e=>{e[0].isIntersecting&&!document.hidden?start():clearInterval(t)}).observe(hero);
   document.addEventListener("visibilitychange",()=>document.hidden?clearInterval(t):start());
   addEventListener("load",()=>setTimeout(()=>I.forEach(m=>m.loading="eager"),1500))}}
-
-/* hero: the word that keeps changing */
-const dayW=()=>new Date().toLocaleDateString("en-CA",{weekday:"long"})+".",partW=()=>{const h=new Date().getHours();return h<5?"night.":h<12?"morning.":h<17?"afternoon.":h<21?"evening.":"night."};
-const W=["chai.",dayW,"cup.",partW,"sip.","brew.","blend.","spice.","samosa.","market.","pour."];let wi=0;const sw=$("swap");
-const mk=w=>{const d=document.createElement("span");d.className="wd";d.innerHTML=[...w].map((c,i)=>`<span class="l" style="--i:${i}">${esc(c)}</span>`).join("");return d};
-const put=w=>{const old=sw.querySelector(".wd:not(.leave)"),d=mk(w);sw.append(d);
- const nw=d.getBoundingClientRect().width;if(old){sw.style.width=old.getBoundingClientRect().width+"px";old.classList.add("leave");setTimeout(()=>old.remove(),1100)}
- requestAnimationFrame(()=>{sw.style.width=nw+"px";setTimeout(()=>d.classList.add("show"),old?360:0)})};
-if(!still)setInterval(()=>{if(document.hidden)return;wi=(wi+1)%W.length;const w=W[wi];put(typeof w=="function"?w():w)},3400);
 
 /* scroll-linked: a little parallax on the story and catering photos */
 const pars=[...document.querySelectorAll("[data-par]")];let tick=false;
