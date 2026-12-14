@@ -44,11 +44,11 @@ html.gc-arrive.gc-t-spice::after{background:radial-gradient(70% 60% at 50% 55%,#
 /* spice: warm glow, rising steam, the kulhad */
 .gc-veil.v-spice .gc-bg{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,#f8dcb4,var(--gc-cream));opacity:0;transition:opacity .3s}
 .gc-veil.v-spice .gc-pic{width:110px}
-.gc-veil.v-spice .gc-wisp{position:absolute;left:50%;bottom:-40px;width:60vmin;height:110vh;margin-left:-30vmin;opacity:0}
-.gc-veil.v-spice .gc-wisp path{fill:none;stroke:#fff8ee;stroke-width:22;stroke-linecap:round;opacity:.32;filter:blur(18px)}
-/* Dec 14: the steam melts into the background: softer, warmer, fading out at the top and bottom, behind the cup and the words */
-.gc-veil.v-spice .gc-wisp{mix-blend-mode:soft-light;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent);z-index:0}
-.gc-veil.v-spice .gc-msg{z-index:1}
+/* Dec 14 (Harsh): the steam melts into the background. One soft blur over the whole drawing (in screen pixels, so it can't stretch into hard bands),
+   strokes that stay the same width at any screen size, warm white instead of pure white, and a fade at both ends so no edge shows */
+.gc-veil.v-spice .gc-wisp{position:absolute;left:50%;bottom:-12vh;width:min(92vmin,560px);height:124vh;margin-left:max(-46vmin,-280px);opacity:0;overflow:visible;filter:blur(24px);
+ -webkit-mask-image:linear-gradient(180deg,transparent 4%,#000 32%,#000 58%,transparent 92%);mask-image:linear-gradient(180deg,transparent 4%,#000 32%,#000 58%,transparent 92%)}
+.gc-veil.v-spice .gc-wisp path{fill:none;stroke:#fff7ec;stroke-width:46px;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.5}
 .gc-veil.v-spice.on .gc-bg{opacity:1}.gc-veil.v-spice.on .gc-wisp{opacity:1;animation:gcRise 2.4s ease-out both}
 @keyframes gcRise{from{transform:translateY(30%)}to{transform:translateY(-10%)}}
 
@@ -71,9 +71,10 @@ html.gc-arrive.gc-t-spice::after{background:radial-gradient(70% 60% at 50% 55%,#
 .gc-glass{position:relative;width:112px;z-index:2;filter:drop-shadow(0 10px 12px #3c211626)}
 .gc-glass img{display:block;width:100%;height:auto}
 .gc-glass .gc-wisps{position:absolute;left:22%;width:56%;top:-6%;height:42%;pointer-events:none}
-.gc-glass .gc-wisps path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;filter:blur(2.5px);opacity:0;animation:gcSteam 3s ease-in-out infinite}
+.gc-glass .gc-wisps{filter:blur(3.5px)}
+.gc-glass .gc-wisps path{fill:none;stroke:#fff7ec;stroke-width:6;stroke-linecap:round;opacity:0;animation:gcSteam 3s ease-in-out infinite}
 .gc-glass .gc-wisps path:nth-child(2){animation-delay:-1s}.gc-glass .gc-wisps path:nth-child(3){animation-delay:-2s}
-@keyframes gcSteam{0%{opacity:0;transform:translateY(14px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-18px)}}
+@keyframes gcSteam{0%{opacity:0;transform:translateY(14px)}40%{opacity:.6}100%{opacity:0;transform:translateY(-18px)}}
 .gc-glow{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#fff8ec,transparent 65%);z-index:1}
 .gc-wob{animation:gcWob .6s var(--gc-ease)}
 @keyframes gcWob{25%{transform:rotate(-5deg)}55%{transform:rotate(4deg)}80%{transform:rotate(-1.5deg)}}

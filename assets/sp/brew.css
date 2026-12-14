@@ -1,4 +1,4 @@
-/* Brew guide ("slow pour" design). Loaded by how-to-make-masala-chai/index.html after assets/sp/site.css. */
+/* Brew guide ("slow pour" design, Dec 14 version). Loaded by how-to-make-masala-chai/index.html after assets/sp/site.css. */
 .top{padding:clamp(36px,5vw,72px) max(5vw,18px) clamp(40px,5vw,64px);text-align:center}
 .big{font:800 min(8.6vw,124px)/.98 "Bricolage Grotesque","Hanken Grotesk",sans-serif;font-variation-settings:"opsz" 96;letter-spacing:-.045em;margin:0}
 .big .ln{display:block;overflow:hidden;padding-top:.04em}
@@ -7,7 +7,36 @@
 .go .big .ln>span{transform:none}
 .top .lede{margin:22px auto 0;opacity:0;transition:opacity 1s var(--ease) .5s}.go .lede{opacity:1}
 
+/* Dec 14: the whole recipe at a glance, in the top section; it follows the cups and shade */
+.glance{list-style:none;margin:30px auto 0;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:left;opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease) .6s,transform 1.1s var(--ease) .6s}
+.go .glance,.go .gmeta{opacity:1;transform:none}
+.glance a{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;height:100%;padding:16px 18px;border-radius:22px;background:var(--paper);text-decoration:none;transition:transform .2s var(--ease)}
+.glance a:hover{transform:translateY(-2px)}
+.glance i{grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--rust);color:#fff;font:700 14px/1 "Bricolage Grotesque","Hanken Grotesk",sans-serif}
+.glance b{font-weight:700;font-size:16px;line-height:1.2}
+.glance span{color:var(--soft);font-size:14.5px;line-height:1.3}
+.gmeta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;font-size:15px;color:var(--soft);opacity:0;transition:opacity 1s var(--ease) .8s}
+.gmeta b{color:var(--ink)}
+.gmeta a{color:var(--rust);font-weight:600;text-underline-offset:4px}
+/* the header stays solid here so headings don't show through it; jumps land below it */
+#hd{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+main [id]{scroll-margin-top:calc(var(--hdh,74px) + 14px)}
+@media(max-width:600px){
+ .glance{grid-template-columns:1fr;gap:0;margin-top:18px;border-radius:20px;background:var(--paper);overflow:hidden}
+ .glance li+li{border-top:1px solid var(--line)}
+ .glance a{grid-template-columns:26px 54px 1fr;gap:10px;padding:10px 14px;border-radius:0;background:none}
+ .glance i{grid-row:auto;width:26px;height:26px;font-size:12.5px}
+ .glance b{font-size:15px}.glance span{font-size:14.5px}
+ .gmeta{font-size:14px;margin-top:12px;gap:4px 14px}
+}
+
 /* calculator */
+.cuprow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cuprow .step{flex:none}
+.presets button{display:inline-flex;align-items:baseline;justify-content:center;gap:5px}
+.presets small{font-size:12.5px;opacity:.75;font-weight:500}
+.presets button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--rust);color:var(--ink)}
+.clay .presets button[aria-pressed=true]{background:linear-gradient(180deg,var(--k-bot),var(--k-top));color:var(--k-fg);box-shadow:inset 0 2px 5px #0006;transform:translateY(3px)}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);padding:clamp(22px,3.5vw,44px);border-radius:36px;background:var(--paper)}
 .calc h2{font-size:clamp(30px,3.4vw,42px)}
 .lbl{font-weight:600;margin:26px 0 12px;display:block}
@@ -76,12 +105,21 @@
 .clay .tipcard .tips button[aria-pressed=true]{transform:none}
 .tipcard .tip{margin:0;min-height:0;max-width:none;align-self:stretch;display:flex;align-items:center;padding:clamp(20px,3vw,36px);border-radius:24px;background:var(--bg)}
 
-.cmp{width:100%;border-collapse:collapse;font-size:17px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:17px}
 .cmp th,.cmp td{text-align:left;padding:20px 16px;border-bottom:1px solid var(--line);vertical-align:top}
 .cmp thead th{font:400 24px "Instrument Serif",serif;padding-top:0}
 .cmp tbody th{font-weight:600;width:18%}
 .cmp td:nth-child(2),.cmp thead th:nth-child(2){background:var(--paper)}
 .cmp thead th:nth-child(2){border-radius:20px 20px 0 0;color:var(--rust);padding-top:16px}
+.cmp tbody tr:last-child td:nth-child(2){border-radius:0 0 20px 20px}
+.cmp tbody tr:last-child>*{border-bottom:0}
+.cmp td:nth-child(2){color:var(--ink);font-weight:600}
+.cmp td.flip{animation:flip .45s var(--ease)}
+/* phones pick which one to compare with, so the table keeps two readable columns */
+.vs{display:none;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.vs>span{font-size:14px;color:var(--soft)}
+.vs .tips{margin:0}
+.vs .tips button{min-height:40px;padding:0 16px;font-size:14px}
 .small{font-size:14px;color:var(--soft);margin-top:14px}
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,80px)}
 details{border-bottom:1px solid var(--line)}
@@ -92,104 +130,53 @@ details[open] summary::after{transform:rotate(135deg)}
 details p{padding:0 0 20px;color:var(--soft);max-width:38em}
 details[open] p{animation:flip .5s var(--ease)}
 .buy{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(18px,3vw,40px);align-items:center;padding:20px clamp(18px,3vw,36px);border-radius:32px;background:var(--paper)}
-.buy img{width:84px;height:110px;border-radius:14px}
+.buy img{width:88px;height:117px;border-radius:16px;object-fit:cover;object-position:50% 46%;box-shadow:0 10px 20px -12px #3c211699}
 
 @media(max-width:900px){.calc,.faq,.tipcard{grid-template-columns:1fr}.steps li{grid-template-columns:1fr}.steps li:nth-child(even) .vid{order:0}}
 @media(max-width:600px){
- .big{font-size:min(15.5vw,76px);letter-spacing:-.05em}
- .shades{grid-template-columns:repeat(2,minmax(0,1fr))}
- .need{grid-template-columns:1fr 1fr}
- .buy{grid-template-columns:auto 1fr}.buy .btn{grid-column:1/-1}
- table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:14px;border-bottom:1px solid var(--line)}.stack th,.stack td{border:0;padding:3px 0}.stack tbody th{width:auto;font-size:17px;padding-bottom:6px}.stack td{display:flow-root;padding-inline-start:8.5em;background:none!important;font-size:15px}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--soft)}
- .stack td:nth-of-type(1){color:var(--rust);font-weight:600}
+ .big{font-size:min(12.6vw,62px);letter-spacing:-.05em}
+ .top{padding:18px 18px 22px}
+ .top .lede{font-size:16px;margin-top:12px}.top .lede .more{display:none}
+ /* the calculator, tightened so cups, shade and amounts sit on one screen */
+ .calc{padding:16px;border-radius:26px;gap:16px}
+ .cuprow{gap:12px}
+ .calc h2{font-size:27px}
+ .clay .step{padding:4px 4px 8px;border-radius:16px}
+ .step button{width:40px;height:40px;font-size:20px}
+ .clay .step output{font-size:21px}
+ .presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+ .presets button{display:grid;gap:1px;min-height:46px;padding:4px 2px;font-size:13.5px;line-height:1.15}
+ .presets small{font-size:11.5px}
+ .lbl{margin:16px 0 6px}
+ .shades{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+ .shades label{padding:10px 0 6px;gap:3px;border-radius:16px}
+ .shades .dot{width:40px;height:40px}
+ .shades .nm{font-size:13.5px;line-height:1.15}.shades .mn{font-size:12px}
+ .house{top:-2px;right:auto;left:50%;transform:translateX(-50%);font-size:10px;padding:1px 7px}
+ .shnote{font-size:14px;margin-top:6px;min-height:0;line-height:1.45}
+ .need{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .need>div{padding:10px 8px;border-radius:16px}
+ .need b{font-size:23px;letter-spacing:-.01em}
+ .need>div>span{display:block;font-size:12px;line-height:1.25;margin-top:4px}
+ .need .wide{gap:10px;padding:10px 12px;font-size:13.5px}
+ .bigpot{min-height:0;font-size:14px}.bigpot:empty{display:none}
+ .steps{gap:40px}
+ .txt h3{font-size:28px}
+ /* comparison: two columns, God's Chai and the one picked above */
+ .vs{display:flex}
+ .cmp{font-size:14.5px;line-height:1.4;table-layout:fixed}
+ .cmp th,.cmp td{padding:13px 10px}
+ .cmp thead th{font-size:19px;line-height:1.1;padding-bottom:10px;vertical-align:bottom}
+ .cmp thead th:first-child{width:27%}
+ .cmp tbody th{width:auto;font-size:14px;padding-left:0}
+ .cmp[data-vs="3"] tr>:nth-child(4),.cmp[data-vs="4"] tr>:nth-child(3){display:none}
+ .buy{grid-template-columns:auto 1fr;padding:16px;gap:14px 16px;border-radius:26px}.buy .btn{grid-column:1/-1}
+ .buy img{width:78px;height:104px}
 }
 
 @media(max-width:600px){.txt{transform:none!important;transition:opacity .6s var(--ease)}.vid video,.steps li.in .vid video{transform:none;transition:none}}
 /* the header floats over the top of the page */
 .top{padding-top:calc(var(--hdh,74px) + clamp(36px,5vw,72px))}
+@media(max-width:600px){.top{padding-top:calc(var(--hdh,70px) + 18px)}}
 .club [data-gc-signup-msg]{color:var(--cream)!important;margin-top:14px;font-size:15px}
-
-/* ---------- Dec 14: the recipe at a glance in the top section, a tighter phone layout, and a comparison table that fits a phone ---------- */
-.cmp .sh{display:none}
-.glance{list-style:none;margin:30px auto 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1100px;text-align:left;opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease) .6s,transform 1s var(--ease) .6s}
-.go .glance{opacity:1;transform:none}
-.glance a{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:20px;background:var(--paper);text-decoration:none;color:var(--ink);height:100%;transition:transform .4s var(--spring),box-shadow .3s}
-.glance a:hover{transform:translateY(-2px);box-shadow:0 10px 24px -16px #3c211680}
-.glance img{width:64px;height:64px;border-radius:14px;flex:none;object-fit:cover}
-.glance span{display:flex;flex-direction:column;line-height:1.25;min-width:0}
-.glance b{font:600 12px "Hanken Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
-.glance em{font:400 18px/1.2 "Instrument Serif",serif;color:var(--ink);margin-top:2px}
-.glance li{counter-increment:g}
-.glance b::before{content:counter(g) " · "}
-.steps li{scroll-margin-top:calc(var(--hdh,74px) + 16px)}
-@media(max-width:900px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.glance{opacity:1;transform:none;transition:none}}
-
-@media(max-width:600px){
- /* top: a smaller headline, and the four steps right under it */
- .top{padding-top:calc(var(--hdh,70px) + 18px)!important;padding-bottom:22px}
- .big{font-size:min(13vw,56px)}
- .top .lede{font-size:15px;margin-top:12px}
- .glance{grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
- .glance a{gap:8px;padding:6px 10px 6px 6px;border-radius:16px}
- .glance img{width:46px;height:46px;border-radius:11px}
- .glance b{font-size:10.5px}.glance em{font-size:15px}
- .band{padding-top:28px!important;padding-bottom:28px!important}
- .head{margin-bottom:18px}
- /* the calculator: cups and presets on one line each, four shades in a row, smaller amount cards */
- .calc{padding:18px;border-radius:26px;gap:16px}
- .calc h2{font-size:26px;display:inline-block;margin-right:10px;vertical-align:middle}
- .calc .step{vertical-align:middle;padding:3px}.calc .step button{width:38px;height:38px}.calc .step output{font-size:19px}
- .presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:6px}.presets::-webkit-scrollbar{display:none}
- .presets button{flex:none;min-height:36px;font-size:13px}
- .lbl{margin:12px 0 6px}
- .shades{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
- .shades label{padding:8px 2px;gap:3px}
- .shades .dot{width:38px;height:38px}
- .shades .nm{font-size:13px}.shades .mn{font-size:11.5px}
- .house{top:-6px;right:-2px;font-size:10px;padding:1px 6px}
- .shnote{font-size:13.5px;min-height:0;margin-top:6px}
- .need{gap:8px}
- .need>div{padding:12px 14px;border-radius:16px}
- .need b{font-size:26px}
- .need>div>span{font-size:13px}
- .bigpot{font-size:13px;min-height:0}
- /* steps: clip and words side by side, so the four steps fit in about one screen */
- .steps{gap:14px}
- .steps li{grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:start}
- .steps li:nth-child(even) .vid{order:0}
- .vid{aspect-ratio:4/5;border-radius:18px;clip-path:none!important}
- .vid .lab{display:none}
- .vid .pp{width:34px;height:34px;right:8px;bottom:8px;border-radius:11px}
- .txt{opacity:1}
- .txt .k{font-size:12.5px}
- .txt h3{font-size:22px;margin-top:3px}
- .txt p{font-size:14.5px;margin-top:5px;line-height:1.45}
- .timer{gap:10px;margin-top:10px}
- .cupv{width:44px;height:82px}
- .cupv .fill{background-size:44px 82px;background-position:-6.16px -11.48px}
- .clock{font-size:24px}
- .tbtns{gap:6px}.tbtns .btn{min-height:40px;padding:0 12px;font-size:14px;white-space:nowrap}
- /* tips */
- .tipcard{padding:18px;border-radius:26px;gap:14px}
- .tipcard h2{font-size:26px}
- .tipcard .tips{margin-top:14px}
- .tip{font-size:20px}
- /* comparison: one compact grid, our column first and highlighted */
- .cmp{display:block;font-size:13.5px}
- .cmp .lg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
- .cmp .sh{display:inline}
- .cmp thead,.cmp tbody{display:block}
- .cmp tr{display:grid;grid-template-columns:1.15fr 1fr 1fr;column-gap:6px;border-bottom:1px solid var(--line);padding:10px 0}
- .cmp thead tr{padding-top:0;border-bottom:0}
- .cmp thead th:first-child{display:none}
- .cmp th,.cmp td{display:block;border:0;padding:0;width:auto!important;background:none!important}
- .cmp thead th{font:600 12px "Hanken Grotesk",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding:0 8px}
- .cmp thead th:nth-child(2){color:var(--rust);padding:0 8px;border-radius:0}
- .cmp tbody th{grid-column:1/-1;font:400 20px "Instrument Serif",serif;margin-bottom:6px}
- .cmp td{padding:8px;border-radius:12px;color:var(--soft);line-height:1.3}
- .cmp td:nth-of-type(1){background:var(--paper)!important;color:var(--ink);font-weight:600}
- .small{font-size:12.5px}
- summary{padding:14px 0;font-size:16px}
- .faq{gap:14px}
-}
+#gMeta{display:contents}

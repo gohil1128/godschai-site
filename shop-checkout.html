@@ -1,7 +1,105 @@
 ---
-layout: redirect
+layout: default
 title: "Checkout | God's Chai Saskatoon"
-to: "/cart/"
-sitemap: false
+description: "Check out your God's Chai masala chai premix order: free delivery in Saskatoon, tracked Canada Post shipping across Canada."
 permalink: /checkout/
+checkout: true
+sitemap: false
+robots: "noindex, nofollow"
+# Square's card fields (and Google Pay) load from these. Only this page needs
+# them, so the rest of the site keeps its tighter policy (_includes/head.html).
+csp:
+  script: "https://web.squarecdn.com https://pay.google.com"
+  style: "https://web.squarecdn.com"
+  font: "https://square-fonts-production-f.squarecdn.com https://d1g145x70srn7h.cloudfront.net"
+  img: "https://*.squarecdn.com https://www.gstatic.com"
+  connect: "https://web.squarecdn.com https://pci-connect.squareup.com https://o160250.ingest.sentry.io https://pay.google.com"
+  frame: "https://web.squarecdn.com https://pay.google.com"
+head_extra: '<link rel="stylesheet" href="/assets/sp/checkout.css">'
 ---
+{%- comment -%}
+  Our own payment page ("slow pour" design, Dec 14). assets/sp/checkout.js runs it: the
+  order comes from the cart, the card goes into Square's secure fields, and
+  checkout/api/pay.js charges exactly the order's total at Square's prices.
+  Switched on by pay_on_site in _data/shop.yml (for a test, /checkout/?try=1).
+  Until then, or if anything it needs is missing, people go to Square's page.
+{%- endcomment -%}
+{%- assign shop = site.data.shop -%}
+{%- assign pay_api = "" -%}
+{%- if shop.checkout_api != "" -%}{%- assign pay_api = shop.checkout_api | replace: "/api/checkout", "/api/pay" -%}{%- endif -%}
+<div class="co sp" id="gcCheckout" data-pay-api="{{ pay_api }}" data-on-site="{% if shop.pay_on_site %}true{% else %}false{% endif %}" data-thanks="{{ '/order-confirmed/' | relative_url }}" data-club-api="{{ site.data.club.api }}" data-club-source="{{ site.data.club.source }}">
+<div class="co-grid">
+ <div class="co-main">
+  <div class="co-top">
+   <p class="gkp-steps"><a href="{{ '/cart/' | relative_url }}">1 · Cart</a><i></i><b>2 · Pay</b></p>
+   <h1 class="co-h" tabindex="-1" id="coH">Almost <em>brewed.</em></h1>
+   <button class="co-sumbtn" id="coSumBtn" type="button" aria-expanded="false" aria-controls="coSide"><span class="co-th" id="coSumTh"></span><span><span>Your order</span><small id="coSumN"></small></span><b id="coSumT"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+
+  <div class="co-x" id="coX" hidden>
+   <button class="ap" type="button" id="coAp" hidden aria-label="Pay with Apple Pay"><svg viewBox="0 0 17 20" fill="currentColor" aria-hidden="true"><path d="M14.1 10.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.7s-2.5-1-2.4-4zM11.7 3.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Pay</button>
+   <div class="gp-box" id="coGp" hidden></div>
+  </div>
+  <p class="co-or" id="coOr" hidden>or pay with card</p>
+
+  <form class="co-f" id="coForm" novalidate>
+   <fieldset class="co-card">
+    <legend><i>1</i>Contact</legend>
+    <label class="fld" data-f="email"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required><em class="err">Add your email so we can send your receipt.</em></label>
+    <label class="fld" data-f="phone"><span>Phone <small>(optional, for delivery questions)</small></span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="306 555 0123"></label>
+    <label class="co-tick" id="coClub"><input type="checkbox" name="club"><span>Join the <b>Chai Club</b> and take {{ shop.welcome_percent }}% off this order. New blends and pop-up dates, one email when it matters.</span></label>
+   </fieldset>
+
+   <fieldset class="co-card">
+    <legend><i>2</i>Delivery</legend>
+    <div class="co-how" role="radiogroup" aria-label="Delivery" id="coHow">
+     <button type="button" role="radio" data-how="yxe"><b>Saskatoon delivery</b><small>Free</small></button>
+     <button type="button" role="radio" data-how="ca"><b>Ship in Canada</b><small id="coCa"></small></button>
+    </div>
+    <p class="co-note" id="coShipNote"></p>
+    <label class="fld" data-f="name"><span>Full name</span><input name="name" autocomplete="name" required><em class="err">Add the name for the delivery.</em></label>
+    <label class="fld" data-f="street"><span>Street address</span><input name="street" autocomplete="address-line1" required><em class="err">Add the street address.</em></label>
+    <label class="fld f" data-f="apt"><span>Apartment or unit <small>(optional)</small></span><input name="apt" autocomplete="address-line2"></label>
+    <label class="fld t pair" data-f="postal"><span>Postal code</span><input name="postal" autocomplete="postal-code" placeholder="S7K 1A1" maxlength="7" required><em class="err">Check the postal code.</em></label>
+    <label class="fld h" data-f="city"><span>City</span><input name="city" autocomplete="address-level2" required><em class="err">Add the city.</em></label>
+    <label class="fld h" data-f="prov"><span>Province</span><select name="prov" autocomplete="address-level1"><option>AB</option><option>BC</option><option>MB</option><option>NB</option><option>NL</option><option>NS</option><option>NT</option><option>NU</option><option>ON</option><option>PE</option><option>QC</option><option selected>SK</option><option>YT</option></select></label>
+   </fieldset>
+
+   <fieldset class="co-card">
+    <legend><i>3</i>Payment<small>Handled by Square</small></legend>
+    <div class="co-cardbox live" id="coCard"><div class="co-wait">Warming up the card machine…</div></div>
+   </fieldset>
+
+   <button class="btn rust co-pay" type="submit" id="coPay">Pay</button>
+   <p class="co-msg" id="coMsg" role="alert"></p>
+   <p class="co-fine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Payments by Square. God's Chai never sees your card number.</span></p>
+  </form>
+
+  <div class="co-box" id="coEmpty" hidden>
+   <h2>Nothing to pay for yet.</h2>
+   <p>Your cart's empty. Pick a blend first, or start with one pouch of Original Masala.</p>
+   <div class="acts"><button class="btn rust" type="button" id="coTry">Add one pouch</button><a class="btn ghost" href="{{ '/' | relative_url }}#shop">Back to the shop</a></div>
+  </div>
+ </div>
+
+ <aside class="co-side" id="coSide" data-open="false" aria-label="Order summary">
+  <div class="co-sum">
+   <h2>Your order <small id="coN"></small><a href="{{ '/cart/' | relative_url }}">Edit cart</a></h2>
+   <ul class="co-items" id="coItems"></ul>
+   <div class="co-code" id="coCode"></div>
+   <dl class="co-tot">
+    <div><dt>Subtotal</dt><dd id="tSub"></dd></div>
+    <div class="dis" id="tPairRow" hidden><dt>Pair price</dt><dd id="tPair"></dd></div>
+    <div class="dis" id="tDisRow" hidden><dt id="tDisL">Chai Club 10% off</dt><dd id="tDis"></dd></div>
+    <div><dt id="tShipL">Delivery</dt><dd id="tShip"></dd></div>
+    <div id="tTaxRow"><dt>Taxes ({{ shop.zones.saskatoon.tax_name | default: "PST" }})</dt><dd id="tTax"></dd></div>
+    <div class="all"><dt>Total</dt><dd id="tAll"></dd></div>
+   </dl>
+   <p class="co-free" id="coFree"></p>
+  </div>
+  <div class="co-help"><a href="{{ '/shipping/' | relative_url }}">Shipping</a><a href="{{ '/refunds/' | relative_url }}">Refunds</a><a href="mailto:{{ shop.email }}">Questions? {{ shop.email }}</a></div>
+ </aside>
+</div>
+</div>
+<div class="co-bar" id="coBar" aria-hidden="true"><div><small>Total</small><b id="coBarT"></b></div><button class="btn rust" type="button" tabindex="-1" id="coBarPay">Pay</button></div>
+<script src="{{ '/assets/sp/checkout.js' | relative_url }}" defer></script>

@@ -175,22 +175,22 @@ const open=(opt={})=>{if(!pay)build();if(state==="wait")return;
  later(()=>{step(2);setFill(.78)},3200);
  later(()=>finish("ok"),4900)};
 
-const finish=res=>{if(!pay||state!=="wait")return;state=res;timers.forEach(clearTimeout);timers=[];
+const finish=(res,opt)=>{if(!pay||state!=="wait")return;state=res;timers.forEach(clearTimeout);timers=[];
  const card=pay.querySelector(".gc-card"),end=pay.querySelector(".gc-end"),h2=pay.querySelector("h2");
  pay.querySelector(".gc-note").hidden=true;
  if(res==="ok"){step(3);setFill(1);card.classList.add("ok");
   h2.innerHTML="Paid. Your chai is <em>on its way.</em>";pay.querySelector(".gc-status").textContent="Payment confirmed.";
-  const no="GC-"+(1000+Math.floor(Math.random()*9000));
-  end.innerHTML=`<p>Order ${no} · a receipt is on its way to your email.${pay.querySelector(".gc-kt").textContent.includes("preview")?" (Preview only: nothing was charged or sent.)":""}</p><button class="gc-btn" type="button" data-close>Back to the shop</button>`}
+  const no=opt&&opt.order?`Order ${esc(opt.order)} · `:"";
+  end.innerHTML=`<p>${no}A receipt is on its way to your email.${pay.querySelector(".gc-kt").textContent.includes("preview")?" (Preview only: nothing was charged or sent.)":""}</p>`+(opt&&opt.going?`<p>${esc(opt.going)}</p>`:`<button class="gc-btn" type="button" data-close>Back to the shop</button>`)}
  else{step(-1);setFill(.05);card.classList.add("no");h2.innerHTML="Your bank said <em>not this time.</em>";pay.querySelector(".gc-status").textContent="Payment didn't go through.";
-  end.innerHTML=`<p>Nothing was charged. You can try again or use another card.</p><button class="gc-btn" type="button" data-retry>Try again</button><button class="gc-btn ghost" type="button" data-close>Back to the shop</button>`}
+  end.innerHTML=`<p>${opt&&opt.why?esc(opt.why):"Nothing was charged. You can try again or use another card."}</p>`+(opt&&opt.live?`<button class="gc-btn" type="button" data-close>Back to your order</button>`:`<button class="gc-btn" type="button" data-retry>Try again</button><button class="gc-btn ghost" type="button" data-close>Back to the shop</button>`)}
  end.hidden=false;
- end.querySelector("[data-close]").onclick=close;const r=end.querySelector("[data-retry]");if(r)r.onclick=()=>{state="idle";open({outcome:"ok",theme:pt})};
+ {const c=end.querySelector("[data-close]");if(c)c.onclick=close}const r=end.querySelector("[data-retry]");if(r)r.onclick=()=>{state="idle";open({outcome:"ok",theme:pt})};
  setTimeout(()=>h2.focus({preventScroll:true}),50)};
 
 const close=()=>{if(!pay)return;timers.forEach(clearTimeout);timers=[];state="idle";pay.classList.remove("on");H.style.overflow="";if(returnFocus&&returnFocus.focus)returnFocus.focus({preventScroll:true})};
 
-window.GCPay={open,finish,close};
+window.GCPay={open,finish,close,step:i=>{if(pay&&state==="wait")step(i)}};
 window.GCVeil={show:showVeil,hide:hideVeil};
 window.GCLines={all:LINES.concat(PAYLINES),pick};
 window.GCTheme={get:()=>theme,set:t=>{if(THEMES.includes(t)){theme=t;ss.set("gc-theme",t)}},all:THEMES};
