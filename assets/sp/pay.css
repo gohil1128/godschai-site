@@ -1,0 +1,106 @@
+/* Our own payment page (/checkout/), in the "slow pour" design: the cart page's heading and
+   card, the cart's delivery choice, and the design's clay buttons. assets/sp/pay.js runs it. */
+.gc-co{padding-top:calc(var(--hdh,74px) + clamp(28px,4vw,56px))!important;min-height:92vh}
+.gc-co>*{max-width:1180px;margin-left:auto;margin-right:auto}
+.gc-co .gkp-steps span{color:var(--soft)}
+.gc-co-empty{margin-top:28px;padding:clamp(22px,3vw,34px);border-radius:28px;background:var(--paper);color:var(--soft)}
+.gc-co-empty p{margin:0 0 18px;font-size:18px}
+.gc-co-empty[hidden],.gc-co-grid[hidden]{display:none}
+.gc-co-grid{display:grid;gap:clamp(18px,3vw,40px);margin-top:clamp(24px,3.4vw,44px);align-items:start}
+@media(min-width:900px){
+ .gc-co-grid{grid-template-columns:minmax(0,1fr) 400px}
+ .gc-co-sum{grid-column:2;grid-row:1;position:sticky;top:calc(var(--hdh,74px) + 20px)}
+ .gc-co-form{grid-column:1;grid-row:1}
+}
+
+/* your order */
+.gc-co-sum{border-radius:28px;background:var(--paper);box-shadow:0 30px 60px -40px #3c211680;overflow:hidden}
+.gc-co-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border:0;background:none;color:var(--ink);font:400 24px "Instrument Serif",Georgia,serif;cursor:pointer;text-align:left}
+.gc-co-toggle b{font:700 19px "Bricolage Grotesque","Hanken Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.gc-co-toggle i{display:inline-block;margin-left:8px;font-style:normal;font-size:16px;color:var(--rust);transition:transform .3s var(--ease)}
+.gc-co-sum.is-open .gc-co-toggle i{transform:rotate(180deg)}
+.gc-co-sumbody{padding:0 22px 22px}
+@media(max-width:899px){.gc-co-sum:not(.is-open) .gc-co-sumbody{display:none}}
+@media(min-width:900px){.gc-co-toggle{pointer-events:none;font-size:30px;padding-top:24px}.gc-co-toggle i,.gc-co-toggle b{display:none}}
+.gc-co-row{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.gc-co-row[hidden]{display:none}
+.gc-co-row img{width:52px;height:64px;border-radius:12px;object-fit:cover;flex:none;display:block}
+.gc-co-row div{flex:1 1 auto;min-width:0}
+.gc-co-row b{display:block;font:400 22px/1.1 "Instrument Serif",Georgia,serif;color:var(--ink)}
+.gc-co-row small{display:block;font-size:14px;color:var(--soft);margin-top:3px;font-variant-numeric:tabular-nums}
+.gc-co-row span{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gc-co-edit{margin:10px 0 4px;padding:6px 0;border:0;background:none;color:var(--soft);font:500 14px "Hanken Grotesk",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.gc-co-edit:hover{color:var(--rust)}
+.gc-co-edit[hidden]{display:none}
+.gc-sum{margin:12px 0 0;display:grid;gap:8px}
+.gc-sum>div{display:flex;justify-content:space-between;gap:12px;font-size:16px}
+.gc-sum>div[hidden]{display:none}
+.gc-sum>div>span:first-child{color:var(--soft)}
+.gc-sum>div>span:last-child{font-variant-numeric:tabular-nums}
+.gc-sum-save span:last-child{color:var(--rust);font-weight:600}
+.gc-sum .gc-sum-total{align-items:baseline;margin-top:8px;padding-top:12px;border-top:1px solid var(--line)}
+.gc-sum .gc-sum-total span:first-child{font:400 26px "Instrument Serif",Georgia,serif;color:var(--ink)}
+.gc-sum .gc-sum-total span:last-child{font:700 24px "Bricolage Grotesque","Hanken Grotesk",sans-serif}
+.gc-co-code{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.gc-co-codebox{display:flex;gap:8px;margin-top:6px}
+.gc-co-codebox[hidden],.gc-co-code [hidden]{display:none}
+.gc-co-codebox input{flex:1 1 auto;min-width:0;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;font:16px "Hanken Grotesk",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.gc-co-codebox input:focus{border-color:var(--rust);outline:0}
+.gc-co-codebox button{min-height:48px;padding:0 18px;border:0;border-radius:14px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font:700 15px "Bricolage Grotesque","Hanken Grotesk",sans-serif;cursor:pointer}
+.gc-co-codemsg{margin:8px 0 0;font-size:13.5px;color:var(--soft)}
+.gc-co-codemsg:empty{display:none}
+.gc-co-codemsg button{margin-left:6px;padding:0;border:0;background:none;color:var(--soft);font:500 13.5px "Hanken Grotesk",sans-serif;text-decoration:underline;cursor:pointer}
+
+/* the form: three numbered cards */
+.gc-co-form fieldset{margin:0 0 18px;padding:clamp(20px,2.8vw,32px);border:0;border-radius:28px;background:var(--paper);min-width:0}
+.gc-co-form legend{float:left;width:100%;padding:0;margin:0 0 18px;display:flex;align-items:center;gap:12px;font:400 clamp(28px,3vw,36px)/1.05 "Instrument Serif",Georgia,serif;color:var(--ink)}
+.gc-co-form legend+*{clear:both}
+.gc-co-form legend span{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#d07752,#ae5839 62%);color:#fff;font:700 15px "Bricolage Grotesque","Hanken Grotesk",sans-serif;box-shadow:0 3px 0 #7c3a22}
+.gc-co-f{display:block;margin:0 0 16px;min-width:0}
+.gc-co-f>span{display:block;font-weight:500;font-size:13.5px;color:var(--soft)}
+.gc-co-f>span small{font-size:12.5px;color:var(--soft);font-weight:400}
+.gc-co-f input,.gc-co-f select{display:block;width:100%;min-width:0;box-sizing:border-box;margin:0;min-height:44px;padding:8px 0;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:0;background:transparent;color:var(--ink);font:17px "Hanken Grotesk",sans-serif;-webkit-appearance:none;appearance:none;transition:border-color .3s,box-shadow .3s}
+.gc-co-f select{padding-right:20px;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 8px) 55%,calc(100% - 3px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.gc-co-f input::placeholder{color:var(--soft);opacity:.6}
+.gc-co-f input:focus,.gc-co-f select:focus{outline:0;border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+.gc-co-f input[aria-invalid="true"],.gc-co-f select[aria-invalid="true"]{border-bottom-color:#9b2c12;box-shadow:0 1px 0 #9b2c12}
+.gc-co-msg{display:block;margin:6px 0 0;font-size:13.5px;color:#9b2c12;font-weight:500}
+.gc-co-msg:empty{display:none}
+.gc-co-msg button{margin-left:6px;padding:0;border:0;background:none;color:var(--rust);font:600 13.5px "Hanken Grotesk",sans-serif;text-decoration:underline;cursor:pointer}
+.gc-co-2,.gc-co-3{display:grid;gap:0 16px}
+@media(min-width:520px){.gc-co-2{grid-template-columns:1fr 1fr}.gc-co-3{grid-template-columns:1.3fr 1fr 1fr}}
+.gc-co-check{display:flex;gap:10px;align-items:flex-start;margin:4px 0 0;font-size:14.5px;line-height:1.45;color:var(--soft);cursor:pointer}
+.gc-co-check input{accent-color:var(--rust);width:18px;height:18px;margin:2px 0 0;flex:none}
+
+/* where it's going: the cart's delivery choice */
+.gc-co-zones{display:grid;gap:10px;margin:0 0 18px}
+@media(min-width:620px){.gc-co-zones{grid-template-columns:1fr 1fr}}
+.gc-zone{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:start;padding:14px 16px;border-radius:18px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;transition:box-shadow .2s,background .2s}
+.gc-zone input{position:absolute;opacity:0;pointer-events:none}
+.gc-zone span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gc-zone b{font-weight:600;font-size:15.5px;line-height:1.25}
+.gc-zone small{font-size:13px;color:var(--soft);line-height:1.35}
+.gc-zone em{font:700 15px "Bricolage Grotesque","Hanken Grotesk",sans-serif;font-style:normal;text-align:right;white-space:nowrap}
+.gc-zone em span{display:block;font:500 12px "Hanken Grotesk",sans-serif;color:var(--soft)}
+.gc-zone.is-on{background:var(--paper);box-shadow:inset 0 0 0 2px var(--rust)}
+.gc-zone.is-on em{color:var(--rust)}
+.gc-zone:has(input:focus-visible){outline:2px solid var(--rust);outline-offset:3px}
+
+/* paying */
+.gc-co-wallets{display:grid;gap:10px;margin:0 0 6px}
+.gc-co-wallets[hidden],.gc-co-wallets [hidden]{display:none}
+.gc-co-apple{display:block;width:100%;height:50px;border-radius:14px;cursor:pointer;-webkit-appearance:-apple-pay-button;-apple-pay-button-type:plain;-apple-pay-button-style:black}
+#gc-googlepay{min-height:50px}
+.gc-co-or{display:flex;align-items:center;gap:12px;margin:8px 0 14px;font-size:13px;color:var(--soft)}
+.gc-co-or::before,.gc-co-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.gc-co-card{min-height:92px;margin:0 0 8px}
+.gc-co-wait{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:14px;color:var(--soft)}
+.gc-co .gc-go{display:flex;width:100%;gap:10px;min-height:56px;margin-top:6px;font-size:18px}
+.gc-co .gc-go:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.gc-co .gc-go svg{flex:none}
+.gc-co-err{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#9b2c1214;color:#9b2c12;font-size:14.5px;line-height:1.45;font-weight:500}
+.gc-co-err:empty{display:none}
+.gc-co .gc-safe{display:flex;gap:8px;justify-content:center;align-items:flex-start;margin-top:14px;font-size:13px;color:var(--soft);text-align:center}
+.gc-co .gc-safe svg{flex:none;margin-top:2px}
+@media(max-width:600px){.gc-co .gkp-h{font-size:clamp(44px,13vw,64px)}}
+@media(prefers-reduced-motion:reduce){.gc-co-toggle i,.gc-co-f input,.gc-co-f select,.gc-zone{transition:none}}

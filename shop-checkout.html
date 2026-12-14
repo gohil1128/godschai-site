@@ -1,7 +1,140 @@
 ---
-layout: redirect
+layout: default
 title: "Checkout | God's Chai Saskatoon"
-to: "/cart/"
-sitemap: false
+description: "Check out your God's Chai masala chai premix order: free delivery in Saskatoon, tracked Canada Post shipping across Canada."
 permalink: /checkout/
+sitemap: false
+robots: "noindex, nofollow"
+# Square's card fields (and Google Pay) load from these. Only this page needs
+# them, so the rest of the site keeps its tighter policy (_includes/head.html).
+csp:
+  script: "https://web.squarecdn.com https://pay.google.com"
+  style: "https://web.squarecdn.com"
+  font: "https://square-fonts-production-f.squarecdn.com https://d1g145x70srn7h.cloudfront.net"
+  img: "https://*.squarecdn.com https://www.gstatic.com"
+  connect: "https://web.squarecdn.com https://pci-connect.squareup.com https://o160250.ingest.sentry.io https://pay.google.com"
+  frame: "https://web.squarecdn.com https://pay.google.com"
+head_extra: '<link rel="stylesheet" href="/assets/sp/pay.css">'
 ---
+{%- comment -%}
+  Our own payment page ("slow pour" design). assets/sp/pay.js runs it: the
+  order comes from the cart, the card goes into Square's secure fields, and
+  checkout/api/pay.js charges exactly the order's total. Switched on by
+  pay_on_site in _data/shop.yml (or for a test, by visiting /checkout/?try=1).
+  Until then, or if anything it needs is missing, it hands people over to
+  Square's checkout page instead.
+{%- endcomment -%}
+{%- assign shop = site.data.shop -%}
+{%- assign sp = '/assets/sp/img/' | relative_url -%}
+{%- assign pay_api = "" -%}
+{%- if shop.checkout_api != "" -%}{%- assign pay_api = shop.checkout_api | replace: "/api/checkout", "/api/pay" -%}{%- endif -%}
+<div class="sp">
+<section class="band gc-co" data-gc-co data-pay-api="{{ pay_api }}" data-on-site="{% if shop.pay_on_site %}true{% else %}false{% endif %}" data-thanks="{{ '/order-confirmed/' | relative_url }}" aria-labelledby="page-h1">
+  <p class="gkp-steps" aria-label="Checkout has two steps"><span>1 · Cart</span><i></i><b>2 · Pay</b></p>
+  <h1 id="page-h1" class="gkp-h">Almost <em>chai time.</em></h1>
+
+  <noscript><div class="gc-co-empty">Checkout needs JavaScript switched on. Or skip the tech: <a href="mailto:{{ shop.email }}">email us</a> and we'll sort your order.</div></noscript>
+  <div class="gc-co-empty" data-gc-co-empty hidden>
+    <p>Your cart's empty — and so is your mug. Let's fix both.</p>
+    <a href="{{ '/' | relative_url }}#shop" class="btn">Shop the blends</a>
+  </div>
+
+  <div class="gc-co-grid" data-gc-co-main hidden>
+    <div class="gc-co-sum" data-gc-co-sum role="region" aria-label="Your order">
+      <button type="button" class="gc-co-toggle" data-gc-co-toggle aria-expanded="false" aria-controls="gc-co-sumbody">
+        <span>Your order <i aria-hidden="true">▾</i></span><b data-gc-co-total-top>$0.00</b>
+      </button>
+      <div class="gc-co-sumbody" id="gc-co-sumbody">
+        {%- for p in site.data.premixes %}
+        <div class="gc-co-row" data-gc-co-row="{{ p.key }}" hidden>
+          <img src="{{ sp }}{% if p.key == 'r' %}p-rose-m.jpg{% else %}sku-masala-m.jpg{% endif %}" alt="" width="96" height="120" loading="lazy">
+          <div><b>{{ p.name }}</b><small data-gc-co-q="{{ p.key }}">× 1</small></div>
+          <span data-gc-co-line="{{ p.key }}">$0.00</span>
+        </div>
+        {%- endfor %}
+        <button type="button" class="gc-co-edit" data-gc-cart-open hidden>Change the order</button>
+        <div class="gc-sum" aria-live="polite">
+          <div><span data-gc-co-count>Pouches</span><span data-gc-co-sub>$0.00</span></div>
+          <div data-gc-co-discrow hidden class="gc-sum-save"><span data-gc-co-disc-name>Try-both pair price</span><span data-gc-co-disc></span></div>
+          <div data-gc-co-coderow hidden class="gc-sum-save"><span data-gc-co-codename>Code</span><span data-gc-co-codeoff></span></div>
+          <div data-gc-co-taxrow hidden><span>{{ shop.zones.saskatoon.tax_name | default: "Tax" }}</span><span data-gc-co-tax></span></div>
+          <div><span>Delivery</span><span data-gc-co-ship>—</span></div>
+          <div class="gc-sum-total"><span>Total</span><span data-gc-co-total>$0.00</span></div>
+        </div>
+        <div class="gc-co-code" data-gc-co-code>
+          <button type="button" class="gc-co-edit" data-gc-co-code-open>Have a code?</button>
+          <div class="gc-co-codebox" data-gc-co-codebox hidden>
+            <label for="gc-co-codein">Discount code</label>
+            <input id="gc-co-codein" data-gc-co-codein autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="Code">
+            <button type="button" data-gc-co-code-apply>Apply</button>
+          </div>
+          <p class="gc-co-codemsg" data-gc-co-codemsg aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <form class="gc-co-form" data-gc-co-form novalidate>
+      <fieldset>
+        <legend><span>1</span>You</legend>
+        <label class="gc-co-f"><span>Email <small>— for your receipt and updates</small></span>
+          <input type="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="gc-m-email"><small class="gc-co-msg" id="gc-m-email" data-gc-msg="email"></small></label>
+        <label class="gc-co-f"><span>Phone <small>(optional, for the drop-off)</small></span>
+          <input type="tel" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="gc-m-phone"><small class="gc-co-msg" id="gc-m-phone" data-gc-msg="phone"></small></label>
+        <label class="gc-co-check"><input type="checkbox" name="optin"> <span>Send me new blends, pop-ups and the odd deal. Unsubscribe any time.</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>2</span>Where's it going?</legend>
+        <div class="gc-co-zones" role="radiogroup" aria-label="Delivery">
+          {%- for z in shop.zones %}
+          {%- assign zfee = z[1].fee %}
+          <label class="gc-zone">
+            <input type="radio" name="gc-co-zone" value="{{ z[0] }}">
+            <span><b>{{ z[1].label }}</b><small>{{ z[1].short }} · {{ z[1].when }}</small></span>
+            <em>{% if zfee == 0 %}Free{% else %}${% include money.html v=zfee %}{% if z[1].free_from %}<span>free on {{ z[1].free_from }}+</span>{% endif %}{% endif %}</em>
+          </label>
+          {%- endfor %}
+        </div>
+        <small class="gc-co-msg" data-gc-msg="zone"></small>
+        <div class="gc-co-2">
+          <label class="gc-co-f"><span>First name</span><input name="first" autocomplete="given-name" required aria-describedby="gc-m-first"><small class="gc-co-msg" id="gc-m-first" data-gc-msg="first"></small></label>
+          <label class="gc-co-f"><span>Last name</span><input name="last" autocomplete="family-name" required aria-describedby="gc-m-last"><small class="gc-co-msg" id="gc-m-last" data-gc-msg="last"></small></label>
+        </div>
+        <label class="gc-co-f"><span>Street address</span><input name="line1" autocomplete="address-line1" required aria-describedby="gc-m-line1"><small class="gc-co-msg" id="gc-m-line1" data-gc-msg="line1"></small></label>
+        <label class="gc-co-f"><span>Apartment, suite, buzzer <small>(optional)</small></span><input name="line2" autocomplete="address-line2"></label>
+        <div class="gc-co-3">
+          <label class="gc-co-f"><span>City</span><input name="city" autocomplete="address-level2" required aria-describedby="gc-m-city"><small class="gc-co-msg" id="gc-m-city" data-gc-msg="city"></small></label>
+          <label class="gc-co-f"><span>Province</span><select name="province" autocomplete="address-level1" aria-describedby="gc-m-province">
+            {%- assign provinces = "AB:Alberta,BC:British Columbia,MB:Manitoba,NB:New Brunswick,NL:Newfoundland and Labrador,NS:Nova Scotia,NT:Northwest Territories,NU:Nunavut,ON:Ontario,PE:Prince Edward Island,QC:Quebec,SK:Saskatchewan,YT:Yukon" | split: "," %}
+            {%- for pv in provinces %}{% assign pvp = pv | split: ":" %}
+            <option value="{{ pvp[0] }}"{% if pvp[0] == "SK" %} selected{% endif %}>{{ pvp[1] }}</option>
+            {%- endfor %}
+          </select><small class="gc-co-msg" id="gc-m-province" data-gc-msg="province"></small></label>
+          <label class="gc-co-f"><span>Postal code</span><input name="postal" autocomplete="postal-code" autocapitalize="characters" maxlength="7" required aria-describedby="gc-m-postal"><small class="gc-co-msg" id="gc-m-postal" data-gc-msg="postal"></small></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>3</span>Pay</legend>
+        <div class="gc-co-wallets" data-gc-wallets hidden>
+          <div class="gc-co-apple" data-gc-applepay role="button" tabindex="0" aria-label="Pay with Apple Pay" hidden></div>
+          <div id="gc-googlepay" hidden></div>
+          <p class="gc-co-or"><span>or pay by card</span></p>
+        </div>
+        <div id="gc-card" class="gc-co-card" data-gc-card><div class="gc-co-wait">Warming up the card machine…</div></div>
+        <button type="submit" class="btn rust gc-go" data-gc-pay disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+          <span data-gc-pay-label>Getting the kettle on…</span>
+        </button>
+        <p class="gc-co-err" data-gc-co-err role="alert"></p>
+        <p class="gc-safe">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+          Your card details are locked up tighter than our spice recipe. We never see them.
+        </p>
+      </fieldset>
+    </form>
+  </div>
+
+</section>
+</div>
+<script src="{{ '/assets/sp/pay.js' | relative_url }}" defer></script>
