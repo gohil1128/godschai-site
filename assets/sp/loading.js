@@ -14,8 +14,10 @@
 const D=document,H=D.documentElement;
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
-const THEMES=["chai","rangoli","spice"];
-let theme=ss.get("gc-theme");if(!THEMES.includes(theme)){theme=THEMES[Math.floor(Math.random()*3)];ss.set("gc-theme",theme)}
+/* Dec 14 (Harsh): one loading screen for everything: the cream one with the kulhad and the drifting steam ("spice").
+   The other two sets (chai wave, rangoli flower) stay in the file but are no longer picked. */
+const THEMES=["spice"];
+const theme="spice";ss.set("gc-theme",theme);
 
 /* landing after a page change: the cover lifts away on its own (pure CSS), this just tidies up after */
 if(ss.get("gc-nav")){const t=ss.get("gc-nav");ss.set("gc-nav","");H.classList.add("gc-arrive","gc-t-"+(THEMES.includes(t)?t:theme));setTimeout(()=>H.classList.remove("gc-arrive"),1000)}
@@ -68,7 +70,12 @@ const warm=t=>{[t==="rangoli"?"flower":t==="spice"?"kulhad":"kulhad","toran","gl
 
 /* ---------- 1. between pages ---------- */
 let veil=null;
-const WISP=`<svg class="gc-wisp" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M30 300C10 240 50 200 30 140S50 60 30 0"/><path d="M70 300C90 250 50 210 70 150S50 70 70 10"/></svg>`;
+/* the two steam bands wobble like smoke: each one's curve keeps changing shape (SMIL, so it works in every browser; the screen isn't shown at all
+   for reduced motion). Different lengths and start times keep the two from moving together. */
+const SW=(v,dur,begin)=>`<animate attributeName="d" dur="${dur}s" begin="${begin}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="${v.join(";")}"/>`;
+const P1=["M30 300C10 240 50 200 30 140S50 60 30 0","M34 300C58 236 8 196 26 140S12 64 38 0","M26 300C22 246 62 190 34 140S58 58 24 0","M32 300C4 238 46 204 22 140S42 70 36 0","M30 300C10 240 50 200 30 140S50 60 30 0"];
+const P2=["M70 300C90 250 50 210 70 150S50 70 70 10","M64 300C44 254 90 206 74 150S88 74 62 10","M74 300C98 244 44 214 66 150S42 66 76 10","M68 300C84 258 58 196 78 150S56 76 66 10","M70 300C90 250 50 210 70 150S50 70 70 10"];
+const WISP=`<svg class="gc-wisp" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="${P1[0]}">${SW(P1,5.2,0)}</path><path d="${P2[0]}">${SW(P2,6.6,-2.3)}</path></svg>`;
 const showVeil=(t=theme)=>{if(veil)veil.remove();const l=pick();
  const pic=t==="chai"?`<div class="gc-med">${img(l.a)}</div>`:t==="spice"?img("kulhad","gc-pic"):"";
  const msg=`<div class="gc-msg">${pic}<p class="gc-tag">${TAG[l.k]}</p><p class="gc-line">${fmt(l.t)}</p></div>`;
@@ -193,6 +200,6 @@ const close=()=>{if(!pay)return;timers.forEach(clearTimeout);timers=[];state="id
 window.GCPay={open,finish,close,step:i=>{if(pay&&state==="wait")step(i)}};
 window.GCVeil={show:showVeil,hide:hideVeil};
 window.GCLines={all:LINES.concat(PAYLINES),pick};
-window.GCTheme={get:()=>theme,set:t=>{if(THEMES.includes(t)){theme=t;ss.set("gc-theme",t)}},all:THEMES};
+window.GCTheme={get:()=>theme,set:t=>{if(THEMES.includes(t)){}},all:THEMES};
 
 })();
