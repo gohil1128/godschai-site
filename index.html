@@ -27,7 +27,7 @@ head_extra: '<link rel="preload" href="/assets/sp/img/g-hero-sunset.webp" as="im
   {%- endfor %}
  </div>
  <div class="hx-in">
-  <h1 class="big" aria-label="Not your average chai, made in Saskatoon"><span class="ln"><span>Not your average</span></span><span class="ln"><span><span class="swap" id="swap" aria-hidden="true"><span class="wd show"><span class="l" style="--i:0">c</span><span class="l" style="--i:1">h</span><span class="l" style="--i:2">a</span><span class="l" style="--i:3">i</span><span class="l" style="--i:4">.</span></span></span></span></span></h1>
+  <h1 class="big" aria-label="Not your average chai, made in Saskatoon"><span class="ln"><span>Not your average</span></span><span class="ln"><span><span class="swap" id="swap" aria-hidden="true"><span class="wd show"><span class="l" style="--i:0">s</span><span class="l" style="--i:1">u</span><span class="l" style="--i:2">n</span><span class="l" style="--i:3">s</span><span class="l" style="--i:4">e</span><span class="l" style="--i:5">t</span><span class="l" style="--i:6">.</span></span></span></span></span></h1>
   <p class="lede">We're God's Chai, the chai cart at Saskatoon's markets. Our two blends are the same chai we brew at the cart, packed in a pouch for your stove: Kerala spices and single-origin Assam, nothing else.</p>
   <div class="ctas"><a class="btn" href="#shop">Shop the blends</a><a class="btn ghost" href="#popups">Find the cart</a></div>
  </div>
@@ -164,7 +164,7 @@ if($("more"))$("more").onclick=()=>{open=!open;draw();if(!open)$("sched").scroll
 
 /* hero: the word at the end of the tagline changes with the photo behind it. Each photo has its own word (the list below,
    by the photo's name); when the photos take turns, the word changes in the same beat. */
-const WORD={sunset:"chai.",stack:"cup.",samosa:"samosa.",tray:"treat.",chalk:"chalk.",saskmade:"local.",spartan:"market.",iced:"iced."};
+const WORD={sunset:"sunset.",stack:"chai.",samosa:"samosa.",tray:"treat.",chalk:"sidewalk.",saskmade:"local.",spartan:"spartan.",iced:"iced."};
 const sw=$("swap");
 const mk=w=>{const d=document.createElement("span");d.className="wd";d.innerHTML=[...w].map((c,i)=>`<span class="l" style="--i:${i}">${esc(c)}</span>`).join("");return d};
 const put=w=>{const old=sw.querySelector(".wd:not(.leave)");if(old&&old.textContent===w)return;const d=mk(w);sw.append(d);
