@@ -7,8 +7,16 @@ import { money, when, brandName } from './receipt.js';
 const SITE = 'https://godschai.com';
 const IMG = SITE + '/assets/sp/img/';
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const sans = "Arial,Helvetica,sans-serif";
-const serif = "Georgia,'Times New Roman',serif";
+// The site's fonts where a mail app loads web fonts (Apple Mail does; Gmail keeps the fallbacks).
+const sans = "'Hanken Grotesk',Arial,Helvetica,sans-serif";
+const display = "'Bricolage Grotesque','Hanken Grotesk',Arial,Helvetica,sans-serif";
+const serif = "'Instrument Serif',Georgia,'Times New Roman',serif";
+const FONTS = `@font-face{font-family:'Bricolage Grotesque';src:url(${SITE}/assets/sp/fonts/bricolage.woff2) format('woff2');font-weight:600 800;font-style:normal}
+@font-face{font-family:'Hanken Grotesk';src:url(${SITE}/assets/sp/fonts/hanken.woff2) format('woff2');font-weight:400 700;font-style:normal}
+@font-face{font-family:'Instrument Serif';src:url(${SITE}/assets/sp/fonts/instrument-serif.woff2) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Instrument Serif';src:url(${SITE}/assets/sp/fonts/instrument-serif-italic.woff2) format('woff2');font-weight:400;font-style:italic}`;
+// Keep a date or a time together on one line ("1:56 PM" never splits).
+const nb = (x) => String(x == null ? '' : x).replace(/[ \u202f\u00a0]/g, '\u00a0');
 const dots = (pad) => `<tr><td class="pad" style="background:#fbf7f1;padding:${pad}"><div style="border-top:2px dotted #d9cbbb;font-size:0;line-height:0">&nbsp;</div></td></tr>`;
 
 const ZONE = {
@@ -26,8 +34,8 @@ const ZONE = {
 
 function brandBadge(brand) {
   const b = String(brand || '').toUpperCase();
-  if (b === 'VISA') return `<span style="display:inline-block;padding:7px 9px;border:1px solid #e1d6c9;border-radius:6px;background:#fff;color:#1a1f71;font:italic 900 14px/1 Arial,sans-serif">VISA</span>`;
-  return `<span style="display:inline-block;padding:7px 9px;border:1px solid #e1d6c9;border-radius:6px;background:#fff;color:#3C2116;font:bold 12px/1 Arial,sans-serif">${esc(brandName(brand).toUpperCase())}</span>`;
+  if (b === 'VISA') return `<span style="display:inline-block;padding:7px 9px;border:1px solid #e1d6c9;border-radius:6px;background:#fff;color:#1a1f71;font:italic 900 14px/1 ${sans}">VISA</span>`;
+  return `<span style="display:inline-block;padding:7px 9px;border:1px solid #e1d6c9;border-radius:6px;background:#fff;color:#3C2116;font:bold 12px/1 ${sans}">${esc(brandName(brand).toUpperCase())}</span>`;
 }
 
 // → { subject, html, text }. `r` is receiptData(); `id` is the Square payment id (for the links back to our page).
@@ -44,7 +52,7 @@ export function receiptEmail(r, id) {
   const pre = `Your God's Chai order #${r.receipt} is in. Total ${money(r.total)}.${savedText ? ' ' + savedText : ''}`;
 
   const items = r.items.map((i, n) => {
-    const chips = i.discounts.map((d) => `<span style="display:inline-block;margin-top:6px;padding:4px 9px;border-radius:8px;background:#f3e1d8;color:#AE5839;font:bold 13px/1.3 Arial,sans-serif">${d.code ? 'Chai Club &middot; ' : ''}${esc(d.name).replace(/ · /g, ' &middot; ')} (&minus;${money(d.amount)})</span>`).join(' ');
+    const chips = i.discounts.map((d) => `<span style="display:inline-block;margin-top:6px;padding:4px 9px;border-radius:8px;background:#f3e1d8;color:#AE5839;font:bold 13px/1.3 ${sans}">${d.code ? 'Chai Club &middot; ' : ''}${esc(d.name).replace(/ · /g, ' &middot; ')} <span style="white-space:nowrap">(&minus;${money(d.amount)})</span></span>`).join(' ');
     return `
  ${n ? dots('0 36px') : ''}
  <tr><td class="pad" style="background:#fbf7f1;padding:18px 36px">
@@ -64,12 +72,13 @@ export function receiptEmail(r, id) {
   const sumRow = (l, v) => `<tr><td>${l}</td><td align="right" style="color:#3C2116"><b>${v}</b></td></tr>`;
   const p = r.paidWith;
   const cardLine = p
-    ? `${p.last4 ? `${esc(brandName(p.brand))} ending ${esc(p.last4)}` : esc(brandName(p.brand))}<br><span style="color:#6b5145;font-size:14px">${[p.how, `${t.date}, ${t.time}`, p.auth ? `Auth code ${esc(p.auth)}` : ''].filter(Boolean).join(' &middot; ')}</span>`
+    ? `${p.last4 ? `${esc(brandName(p.brand))} ending ${esc(p.last4)}` : esc(brandName(p.brand))}<br><span style="color:#6b5145;font-size:14px">${[p.how, `<span style="white-space:nowrap">${esc(nb(t.date))},&nbsp;${esc(nb(t.time))}</span>`, p.auth ? `<span style="white-space:nowrap">Auth&nbsp;code&nbsp;${esc(p.auth)}</span>` : ''].filter(Boolean).join(' &middot; ')}</span>`
     : '';
 
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${esc(subject)}</title>
-<style>@media (max-width:620px){.wrapper{width:100%!important}.pad{padding-left:20px!important;padding-right:20px!important}.tot{font-size:42px!important}}</style></head>
+<style>${FONTS}
+@media (max-width:620px){.wrapper{width:100%!important}.pad{padding-left:20px!important;padding-right:20px!important}.tot{font-size:42px!important}}</style></head>
 <body style="margin:0;padding:0;background:#e9e0d4">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(pre)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#e9e0d4">
@@ -89,10 +98,10 @@ export function receiptEmail(r, id) {
  <tr><td class="pad" style="background:#fbf7f1;padding:30px 36px 8px">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
    <td valign="middle">
-    <div class="tot" style="font:bold 56px/1 ${sans};color:#3C2116;letter-spacing:-2px;padding-bottom:10px">${money(r.total)}</div>
-    <div style="font:15px/1.5 ${sans};color:#6b5145"><b style="color:#3C2116">Order #${esc(r.receipt)}</b> &middot; ${esc(t.date)} &middot; ${esc(t.time)}</div>
+    <div class="tot" style="font:800 56px/1 ${display};color:#3C2116;letter-spacing:-2px;padding-bottom:10px">${money(r.total)}</div>
+    <div style="font:15px/1.5 ${sans};color:#6b5145"><b style="color:#3C2116;white-space:nowrap">Order&nbsp;#${esc(r.receipt)}</b> &middot; <span style="white-space:nowrap">${esc(nb(t.date))}</span> &middot; <span style="white-space:nowrap">${esc(nb(t.time))}</span></div>
    </td>
-   <td valign="middle" align="center" width="64" style="font:bold 14px/1 Arial,sans-serif;color:#AE5839">
+   <td valign="middle" align="center" width="64" style="font:700 14px/1 ${display};color:#AE5839">
     <div style="width:44px;height:44px;margin:0 auto 6px;border:2px solid #AE5839;border-radius:24px;font:bold 22px/44px Arial,sans-serif;text-align:center">&#10003;</div>Paid
    </td>
   </tr></table>
@@ -106,7 +115,7 @@ export function receiptEmail(r, id) {
    <tr><td style="padding:12px 16px 14px">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
      <td style="font:bold 16px/1.3 ${sans};color:#3C2116">${z.title}</td>
-     <td align="right" style="font:bold 12px/1 Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#AE5839">${r.shipping ? money(r.shipping) : 'Free'}</td>
+     <td align="right" style="font:bold 12px/1 ${sans};letter-spacing:1px;text-transform:uppercase;color:#AE5839">${r.shipping ? money(r.shipping) : 'Free'}</td>
     </tr></table>
     <div style="font:14px/1.45 ${sans};color:#6b5145;padding-top:4px">${z.text}</div>
    </td></tr>
@@ -124,7 +133,7 @@ ${items}
    ${sumRow('Purchase subtotal', money(r.subtotal))}
    ${sumRow('Delivery', money(r.shipping))}
    ${r.tax ? sumRow(taxLabel, money(r.tax)) : ''}
-   <tr><td style="border-top:2px solid #3C2116;padding-top:8px;font:bold 19px/1.4 Arial,sans-serif;color:#3C2116">Total</td><td align="right" style="border-top:2px solid #3C2116;padding-top:8px;font:bold 19px/1.4 Arial,sans-serif;color:#3C2116">${money(r.total)}</td></tr>
+   <tr><td style="border-top:2px solid #3C2116;padding-top:8px;font:800 19px/1.4 ${display};color:#3C2116">Total</td><td align="right" style="border-top:2px solid #3C2116;padding-top:8px;font:800 19px/1.4 ${display};color:#3C2116">${money(r.total)}</td></tr>
    ${r.refunded ? `<tr><td>Refunded</td><td align="right" style="color:#AE5839"><b>${money(-r.refunded)}</b></td></tr>` : ''}
   </table>
   ${savedLine ? `<div style="text-align:center;font:400 21px/1.3 ${serif};color:#3C2116;padding:14px 0 4px">${savedLine}</div>` : ''}
@@ -133,7 +142,7 @@ ${p ? `
  ${dots('10px 36px 0')}
 
  <!-- card used -->
- <tr><td class="pad" style="background:#fbf7f1;padding:16px 36px 26px">
+ <tr><td class="pad" style="background:#fbf7f1;padding:16px 36px 22px">
   <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
    <td valign="top" style="padding-right:12px">${brandBadge(p.brand)}</td>
    <td style="font:15px/1.5 ${sans};color:#3C2116">${cardLine}</td>
@@ -141,21 +150,30 @@ ${p ? `
  </td></tr>` : `
  <tr><td class="pad" style="background:#fbf7f1;padding:0 36px 20px"></td></tr>`}
 
+ <!-- torn edge, then a small gap -->
+ <tr><td style="background:#e9e0d4;padding:0;font-size:0;line-height:0"><img src="${IMG}receipt-tear.png" width="600" height="10" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>
+ <tr><td style="background:#e9e0d4;height:14px;font-size:0;line-height:0">&nbsp;</td></tr>
+
  <!-- feedback -->
  <tr><td class="pad" align="center" style="background:#F2EBE1;padding:28px 36px">
   <div style="font:400 30px/1.1 ${serif};color:#3C2116">How was your <i style="color:#AE5839">chai?</i></div>
-  <div style="font:15px/1.5 Arial,sans-serif;color:#6b5145;padding:6px 0 16px">Your note comes straight to the people who blend your chai.</div>
+  <div style="font:15px/1.5 ${sans};color:#6b5145;padding:6px 0 16px">Your note comes straight to the people who blend your chai.</div>
   <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-   <td style="padding:0 6px"><a href="${fb}" style="display:inline-block;padding:13px 20px;border-radius:14px;background:#fffdf9;border-bottom:4px solid #cdbca7;color:#3C2116;font:bold 15px/1 Arial,sans-serif;text-decoration:none">&#9786;&nbsp; Loved it</a></td>
-   <td style="padding:0 6px"><a href="${fb}" style="display:inline-block;padding:13px 20px;border-radius:14px;background:#fffdf9;border-bottom:4px solid #cdbca7;color:#3C2116;font:bold 15px/1 Arial,sans-serif;text-decoration:none">&#9785;&nbsp; Not quite</a></td>
+   <td style="padding:0 6px"><a href="${fb}" style="display:inline-block;padding:13px 20px;border-radius:14px;background:#fffdf9;border-bottom:4px solid #cdbca7;color:#3C2116;font:bold 15px/1 ${sans};text-decoration:none">&#9786;&nbsp; Loved it</a></td>
+   <td style="padding:0 6px"><a href="${fb}" style="display:inline-block;padding:13px 20px;border-radius:14px;background:#fffdf9;border-bottom:4px solid #cdbca7;color:#3C2116;font:bold 15px/1 ${sans};text-decoration:none">&#9785;&nbsp; Not quite</a></td>
   </tr></table>
  </td></tr>
 
  <!-- brew guide -->
- <tr><td class="pad" align="center" style="background:#fbf7f1;padding:26px 36px">
-  <div style="font:400 26px/1.1 ${serif};color:#3C2116">Brew it <i style="color:#AE5839">right.</i></div>
-  <div style="font:15px/1.5 Arial,sans-serif;color:#6b5145;padding:6px 0 16px">Four short steps, with a video for each.</div>
-  <a href="${SITE}/how-to-make-masala-chai/" style="display:inline-block;padding:14px 26px;border-radius:14px;background:#3C2116;border-bottom:4px solid #1d0f08;color:#F2EBE1;font:bold 15px/1 Arial,sans-serif;text-decoration:none">Open the brew guide</a>
+ <tr><td class="pad" style="background:#fbf7f1;padding:22px 36px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+   <td width="136" valign="middle" style="padding-right:16px"><img src="${IMG}${r.items[0] && r.items[0].blend === 'rose' ? 's-rose-m.jpg' : 's2-masala-m.jpg'}" width="120" height="160" alt="" style="display:block;width:120px;height:160px;border:0;border-radius:18px"></td>
+   <td valign="middle" align="left">
+    <div style="font:400 26px/1.1 ${serif};color:#3C2116">Brew it <i style="color:#AE5839">right.</i></div>
+    <div style="font:15px/1.5 ${sans};color:#6b5145;padding:6px 0 16px">Four short steps, with a video for each.</div>
+    <a href="${SITE}/how-to-make-masala-chai/" style="display:inline-block;padding:14px 18px;border-radius:14px;background:#3C2116;border-bottom:4px solid #1d0f08;color:#F2EBE1;font:bold 15px/1 ${sans};text-decoration:none;white-space:nowrap">Open the brew guide</a>
+   </td>
+  </tr></table>
  </td></tr>
 
  <!-- footer -->
