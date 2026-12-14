@@ -35,6 +35,10 @@ plugins:
 sass:
   style: compressed
 
+# Jekyll skips dot-folders; Apple Pay's domain check lives in .well-known
+include:
+  - .well-known
+
 exclude:
   - README.md
   - club_email_preview.html   # a preview of the Chai Club welcome email (it shows the members' code): not a page
