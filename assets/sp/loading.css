@@ -49,6 +49,8 @@ html.gc-arrive.gc-t-spice::after{background:radial-gradient(70% 60% at 50% 55%,#
 .gc-veil.v-spice .gc-wisp{position:absolute;left:50%;bottom:-12vh;width:min(92vmin,560px);height:124vh;margin-left:max(-46vmin,-280px);opacity:0;overflow:visible;filter:blur(24px);
  -webkit-mask-image:linear-gradient(180deg,transparent 4%,#000 32%,#000 58%,transparent 92%);mask-image:linear-gradient(180deg,transparent 4%,#000 32%,#000 58%,transparent 92%)}
 .gc-veil.v-spice .gc-wisp path{fill:none;stroke:#fff7ec;stroke-width:46px;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.5}
+/* the cup and the words sit in front of the steam, so the steam reads as background (taken from the live site's version) */
+.gc-veil.v-spice .gc-msg{z-index:1}
 .gc-veil.v-spice.on .gc-bg{opacity:1}.gc-veil.v-spice.on .gc-wisp{opacity:1;animation:gcRise 2.4s ease-out both}
 @keyframes gcRise{from{transform:translateY(30%)}to{transform:translateY(-10%)}}
 

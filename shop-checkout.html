@@ -45,29 +45,34 @@ head_extra: '<link rel="stylesheet" href="/assets/sp/checkout.css">'
   <form class="co-f" id="coForm" novalidate>
    <fieldset class="co-card">
     <legend><i>1</i>Contact</legend>
+    <div class="grp">
     <label class="fld" data-f="email"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required><em class="err">Add your email so we can send your receipt.</em></label>
-    <label class="fld" data-f="phone"><span>Phone <small>(optional, for delivery questions)</small></span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="306 555 0123"></label>
+    <label class="fld" data-f="phone"><span>Phone (optional, for delivery questions)</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="306 555 0123"></label>
+    </div>
     <label class="co-tick" id="coClub"><input type="checkbox" name="club"><span>Join the <b>Chai Club</b> and take {{ shop.welcome_percent }}% off this order. New blends and pop-up dates, one email when it matters.</span></label>
    </fieldset>
 
    <fieldset class="co-card">
     <legend><i>2</i>Delivery</legend>
-    <div class="co-how" role="radiogroup" aria-label="Delivery" id="coHow">
-     <button type="button" role="radio" data-how="yxe"><b>Saskatoon delivery</b><small>Free</small></button>
+    <div class="co-how" role="radiogroup" aria-label="Delivery" id="coHow" data-yxe-note="{{ shop.zones.saskatoon.how | escape }} {{ shop.zones.saskatoon.when | escape }}" data-ca-note="{{ shop.zones.canada.short | escape }}. {{ shop.zones.canada.when | escape }}">
+     <button type="button" role="radio" data-how="yxe"><b>Saskatoon delivery</b><small>Free · within 3 days</small></button>
      <button type="button" role="radio" data-how="ca"><b>Ship in Canada</b><small id="coCa"></small></button>
     </div>
     <p class="co-note" id="coShipNote"></p>
-    <label class="fld" data-f="name"><span>Full name</span><input name="name" autocomplete="name" required><em class="err">Add the name for the delivery.</em></label>
+    <div class="grp">
+    <label class="fld h nm" data-f="first"><span>First name</span><input name="first" autocomplete="given-name" required><em class="err">Add a first name.</em></label>
+    <label class="fld h nm" data-f="last"><span>Last name</span><input name="last" autocomplete="family-name" required><em class="err">Add a last name.</em></label>
     <label class="fld" data-f="street"><span>Street address</span><input name="street" autocomplete="address-line1" required><em class="err">Add the street address.</em></label>
-    <label class="fld f" data-f="apt"><span>Apartment or unit <small>(optional)</small></span><input name="apt" autocomplete="address-line2"></label>
-    <label class="fld t pair" data-f="postal"><span>Postal code</span><input name="postal" autocomplete="postal-code" placeholder="S7K 1A1" maxlength="7" required><em class="err">Check the postal code.</em></label>
-    <label class="fld h" data-f="city"><span>City</span><input name="city" autocomplete="address-level2" required><em class="err">Add the city.</em></label>
-    <label class="fld h" data-f="prov"><span>Province</span><select name="prov" autocomplete="address-level1"><option>AB</option><option>BC</option><option>MB</option><option>NB</option><option>NL</option><option>NS</option><option>NT</option><option>NU</option><option>ON</option><option>PE</option><option>QC</option><option selected>SK</option><option>YT</option></select></label>
+    <label class="fld" data-f="apt"><span>Apartment or unit (optional)</span><input name="apt" autocomplete="address-line2"></label>
+    <label class="fld t" data-f="postal"><span>Postal code</span><input name="postal" autocomplete="postal-code" placeholder="S7K 1A1" maxlength="7" required><em class="err" id="coPcErr">Check the postal code.</em></label>
+    <label class="fld t" data-f="city"><span>City</span><input name="city" autocomplete="address-level2" required><em class="err">Add the city.</em></label>
+    <label class="fld t" data-f="prov"><span>Province</span><select name="prov" autocomplete="address-level1"><option>AB</option><option>BC</option><option>MB</option><option>NB</option><option>NL</option><option>NS</option><option>NT</option><option>NU</option><option>ON</option><option>PE</option><option>QC</option><option selected>SK</option><option>YT</option></select></label>
+    </div>
    </fieldset>
 
    <fieldset class="co-card">
     <legend><i>3</i>Payment<small>Handled by Square</small></legend>
-    <div class="co-cardbox live" id="coCard"><div class="co-wait">Warming up the card machine…</div></div>
+    <div class="co-cardbox live warm" id="coCardBox" data-wait="Warming up the card machine…"></div>
    </fieldset>
 
    <button class="btn rust co-pay" type="submit" id="coPay">Pay</button>
@@ -92,7 +97,7 @@ head_extra: '<link rel="stylesheet" href="/assets/sp/checkout.css">'
     <div class="dis" id="tPairRow" hidden><dt>Pair price</dt><dd id="tPair"></dd></div>
     <div class="dis" id="tDisRow" hidden><dt id="tDisL">Chai Club 10% off</dt><dd id="tDis"></dd></div>
     <div><dt id="tShipL">Delivery</dt><dd id="tShip"></dd></div>
-    <div id="tTaxRow"><dt>Taxes ({{ shop.zones.saskatoon.tax_name | default: "PST" }})</dt><dd id="tTax"></dd></div>
+    <div id="tTaxRow"><dt>{{ shop.zones.saskatoon.tax_name | default: "PST" }} ({{ shop.zones.saskatoon.tax | times: 100 | round }}%)</dt><dd id="tTax"></dd></div>
     <div class="all"><dt>Total</dt><dd id="tAll"></dd></div>
    </dl>
    <p class="co-free" id="coFree"></p>
