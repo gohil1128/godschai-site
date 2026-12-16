@@ -1,5 +1,7 @@
 /* God's Chai cart (Dec 13 2026): slide-out cart, add note, phone Check out pill, and the parts of cart.html.
    Uses the palette and Clay keys from site.css. Motion is transform and opacity only, so phones stay smooth. */
+/* the design resets heading and paragraph margins page-wide; here the drawer, toast and pill sit outside the .sp wrapper, so they get the same reset */
+.gk-dw :is(h1,h2,h3,h4,p,figure),.gk-toast :is(h3,p),.gk-pill p{margin:0}
 html.gk-lock{overflow:hidden}
 .gk-dw{position:fixed;inset:0;z-index:60}
 .gk-dw[hidden]{display:none}
@@ -199,6 +201,23 @@ html.gk-lock{overflow:hidden}
  .gkp-l .gk-mr{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.gk-pn,.gk-toast,.gk-pill,.gkp-bar,.gk-bd,.gk-pc{transition:none}}
+
+/* Dec 14 (Harsh: cart text too spread out): tighter line items and header. Name, size line and stepper sit close together; price lines up with the name */
+.gk-hd{padding:14px 20px 10px}
+.gk-in{gap:2px 12px;padding:12px 0;align-items:start}
+.gk-tx h3{font-size:21px;line-height:1.12}
+.gk-tx p{font-size:13.5px;line-height:1.35;margin-top:1px}
+.gk-lt{padding-top:2px;font-size:16px}
+.gk-qty{margin-top:6px;border-radius:12px}
+.gk-qty button{width:36px;height:36px;border-radius:12px}
+.gk-qty svg{width:16px;height:16px}
+.gk-qty output{min-width:24px;font-size:16px}
+@media(max-width:700px){
+ .gk-hd{padding:20px 18px 8px}
+ .gk-in{grid-template-columns:56px 1fr auto;gap:2px 12px}
+ .gk-in .gk-th{width:56px;height:68px;border-radius:12px}
+}
+@media(max-width:700px){.gkp-l .gk-in{padding:14px 0;row-gap:2px}}
 
 /* live-site additions (Dec 2026): the delivery note, the code note and the checkout hint */
 .gk-code[hidden],.gk-meter[hidden],.gk-more[hidden],.gk-undo[hidden],.gk-empty[hidden]{display:none}
