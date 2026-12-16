@@ -50,11 +50,23 @@ head_extra: '<link rel="preload" href="/assets/sp/img/g-hero-sunset.webp" as="im
  {%- if shop.pair_price %}
  <div class="pair rv"><div class="lbl"><img src="{{ sp }}label-masala-sku.jpg" alt="" loading="lazy" width="88" height="152"><img src="{{ sp }}label-rose-sku.jpg" alt="" loading="lazy" width="88" height="152"></div><div><h3>Can't pick? Try both.</h3><p class="mono" style="margin-top:4px"><span data-gc-pairnote>${{ shop.pair_price }}<s>${{ shop.price | times: 2 }}</s> · </span>about 50 cups</p></div>{% if shop.open %}<button class="btn rust add" type="button" data-gc-add="{% for p in site.data.premixes %}{{ p.key }}{% unless forloop.last %},{% endunless %}{% endfor %}">Add the pair</button>{% endif %}</div>
  {%- endif %}
- <a class="offer rv" href="#join"><b>New here? Take {{ shop.welcome_percent }}% off your first order.</b><span>Join the Chai Club →</span></a>
+ <div class="offer rv" id="offer"><b>New here? Take {{ shop.welcome_percent }}% off your first order.</b>
+  <div class="ojw">
+   <button class="ojoin" type="button" aria-expanded="false" aria-controls="ofm">Join the Chai Club</button>
+   <form class="ofm" id="ofm" novalidate data-gc-signup data-gc-club{% if site.data.club.api != "" %} data-gc-club-api="{{ site.data.club.api }}"{% endif %} action="https://{{ site.mailchimp.host }}/subscribe/post?u={{ site.mailchimp.u }}&amp;id={{ site.mailchimp.id }}&amp;f_id={{ site.mailchimp.f_id }}" method="post" target="_blank">
+    <input type="hidden" name="SOURCE" value="{{ site.data.club.source }}">
+    <input type="email" name="EMAIL" required placeholder="you@email.com" aria-label="Email address for the Chai Club" autocomplete="email" tabindex="-1">
+    <button class="btn" type="submit" tabindex="-1">Get {{ shop.welcome_percent }}% off</button>
+    <p class="vh" data-gc-signup-msg role="status" aria-live="polite" style="display:none"></p>
+   </form>
+   <p class="odone" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>You're in. The {{ shop.welcome_percent }}% comes off at checkout.<small id="odoneNote"></small></span></p>
+  </div>
+  <p class="oerr" id="oerr" role="alert" hidden></p>
+ </div>
 </div></section>
 
 <section class="band" id="story"><div class="wrap story">
- <div class="col" data-in><div class="ph main"><picture><source type="image/webp" srcset="{{ sp }}booth.webp"><img src="{{ sp }}booth.jpg" alt="The God's Chai crew under the orange tent at a riverside market" loading="lazy" style="object-position:38% 60%" data-par=".03"></picture></div><span class="tag">Riverside market, Saskatoon</span></div>
+ <div class="col" data-in><div class="ph main"><picture><source type="image/webp" srcset="{{ sp }}booth.webp"><img src="{{ sp }}booth.jpg" alt="The God's Chai crew under the orange tent at a riverside market" loading="lazy" style="object-position:38% 60%" data-par=".03"></picture></div><span class="tag loc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>Riverside market, Saskatoon</span></div>
  <div>
   <h2 class="words">Every pouch is the same chai we pour at the cart.</h2>
   <p class="rv" style="--d:.15s">You've probably met us at a Saskatoon market: a pot on the boil, the tent glowing orange, a line that keeps getting longer. The premix is that same recipe, packed so you can make it at home.</p>
@@ -67,7 +79,7 @@ head_extra: '<link rel="preload" href="/assets/sp/img/g-hero-sunset.webp" as="im
  <div class="next rv" id="next" data-in><div class="txt"><span class="tag">Next pop-up</span><h3>Winter dates are brewing.</h3><p>The cart's tucked in for a moment. New dates land here first, and in the Chai Club the same day.</p><div class="ctas"><button class="btn ghost" type="button" data-here aria-controls="enq" aria-expanded="false">Book the cart instead</button></div></div><div class="clip"><picture><source type="image/webp" srcset="{{ sp }}crowd.webp"><img src="{{ sp }}crowd.jpg" alt="A line at the God's Chai tent at a riverside market" loading="lazy" style="object-position:40% 50%"></picture></div></div>
  <ul class="sched" id="sched" data-in>
   {%- for e in site.data.events %}{% assign eend = e.end | date: "%Y-%m-%d" %}{% if eend >= today %}
-  <li data-start="{{ e.start | date: '%Y-%m-%d' }}" data-end="{{ eend }}"><div class="chip"><span>{{ e.mon }}</span><b>{{ e.day }}</b></div><div><h3>{{ e.name }}</h3><div class="where">{{ e.where }}</div></div><p class="desc">{{ e.desc }}</p><span class="st up">Coming up</span></li>
+  <li data-start="{{ e.start | date: '%Y-%m-%d' }}" data-end="{{ eend }}"><div class="chip"><span>{{ e.mon }}</span><b>{{ e.day }}</b></div><div><h3>{{ e.name }}</h3>{% assign wp = e.where | split: " · " %}<div class="where" data-where="{{ e.where | escape }}"><span class="loc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>{{ wp[0] }}</span>{% if wp.size > 1 %}<span class="sep">·</span><span class="when">{{ e.where | remove_first: wp[0] | remove_first: " · " }}</span>{% endif %}</div></div><p class="desc">{{ e.desc }}</p><span class="st up">Coming up</span></li>
   {%- endif %}{% endfor %}
  </ul>
  <button class="btn ghost more" id="more" type="button" aria-expanded="false">See all upcoming dates</button>
@@ -80,7 +92,7 @@ head_extra: '<link rel="preload" href="/assets/sp/img/g-hero-sunset.webp" as="im
  </div>
 
  <div class="hire" id="book">
-  <div class="fr" data-in><div class="ph"><picture><source type="image/webp" srcset="{{ sp }}catering.webp"><img src="{{ sp }}catering.jpg" alt="The God's Chai bar set up for an event at sunset" loading="lazy" data-par=".04"></picture></div><div class="note"><div><b>Your event, our pot</b><span>Hot or iced, poured on the spot</span></div></div></div>
+  <div class="fr" data-in><div class="ph"><picture><source type="image/webp" srcset="{{ sp }}catering.webp"><img src="{{ sp }}catering.jpg" alt="The God's Chai bar set up for an event at sunset" loading="lazy" data-par=".04"></picture></div><button class="note" type="button" data-kind="Catering" aria-controls="enq" aria-expanded="false"><b>Your event, our pot</b><span>Hot or iced, poured on the spot</span></button></div>
   <div>
    <h2 class="words">Bring the cart to <em>your</em> thing.</h2>
    <ul>
@@ -126,7 +138,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const ymd=s=>s.replace(/-/g,"");
 const nextDay=s=>{const [y,m,dd]=s.split("-").map(Number);const t=new Date(y,m-1,dd+1);return `${t.getFullYear()}${String(t.getMonth()+1).padStart(2,"0")}${String(t.getDate()).padStart(2,"0")}`};
 const nx=up[0];
-if(nx){const name=nx.querySelector("h3").textContent,where=nx.querySelector(".where").textContent,desc=nx.querySelector(".desc").textContent,chip=nx.querySelector(".chip");
+if(nx){const name=nx.querySelector("h3").textContent,where=nx.querySelector(".where").dataset.where,desc=nx.querySelector(".desc").textContent,chip=nx.querySelector(".chip");
  const spot=where.split(" · ")[0],place=/^Saskatoon/.test(spot)?"Saskatoon, SK":spot+", Saskatoon, SK";
  const cal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("God's Chai at "+name)}&dates=${ymd(nx.dataset.start)}/${nextDay(nx.dataset.end)}&location=${encodeURIComponent(place)}`;
  const map=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
@@ -136,6 +148,20 @@ const rows=[...$("sched").children];let open=false;const SHOW=4;
 const draw=()=>{rows.forEach((li,i)=>{li.style.setProperty("--i",i);li.hidden=!open&&i>=SHOW});const m=$("more");if(m){m.textContent=open?"Show fewer":`See all upcoming dates (${rows.length})`;m.setAttribute("aria-expanded",open)}};
 if(!rows.length){$("sched").remove();$("more").remove()}else{draw();if(rows.length<=SHOW)$("more").remove()}
 if($("more"))$("more").onclick=()=>{open=!open;draw();if(!open)$("sched").scrollIntoView({block:"nearest"})};
+
+/* the 10% card: its Join key opens into the email field; the sign-up itself is the live Chai Club one (assets/js/site.js: data-gc-signup data-gc-club).
+   Joining shows "You're in" and puts the 10% code in the cart */
+(()=>{const of=$("offer");if(!of)return;const jb=of.querySelector(".ojoin"),fm=$("ofm"),inp=fm.querySelector("input[name=EMAIL]"),sb=fm.querySelector("button[type=submit]"),er=$("oerr");
+ const bw=()=>{if(innerWidth>600)of.style.setProperty("--bw",jb.offsetWidth+"px")};bw();addEventListener("resize",bw,{passive:true});
+ jb.addEventListener("click",()=>{bw();of.classList.add("open");jb.setAttribute("aria-expanded","true");inp.tabIndex=0;sb.tabIndex=0;setTimeout(()=>inp.focus({preventScroll:true}),still?0:260)});
+ fm.addEventListener("submit",e=>{er.hidden=true;if(!inp.value.trim()||!inp.checkValidity()){e.preventDefault();e.stopPropagation();inp.setCustomValidity(inp.value.trim()?"":"Add your email to join.");inp.reportValidity();inp.setCustomValidity("");inp.focus()}});
+ fm.addEventListener("gc:signup",e=>{if(e.detail==="done"){const m=fm.querySelector("[data-gc-signup-msg]");$("odoneNote").textContent=m?m.textContent.replace(/^You’re in the Chai Club!\s*/,""):"";of.classList.add("joined");inp.tabIndex=-1;sb.tabIndex=-1}
+  else if(e.detail==="error"){er.textContent="That didn't go through. Check your email and try again.";er.hidden=false;inp.focus()}});
+ fm.addEventListener("keydown",e=>{if(e.key==="Escape"&&!of.classList.contains("joined")){of.classList.remove("open");jb.setAttribute("aria-expanded","false");inp.tabIndex=-1;sb.tabIndex=-1;er.hidden=true;jb.focus()}});
+})();
+/* whoever joins the Chai Club (this card or the sign-up box at the bottom) gets the welcome code in their cart */
+{const code={{ shop.welcome_code | jsonify }};
+ document.querySelectorAll("#ofm,#club").forEach(f=>f.addEventListener("gc:signup",e=>{if(e.detail!=="done")return;try{localStorage.setItem("gc_welcome",code)}catch(x){}try{document.dispatchEvent(new CustomEvent("gc:welcome",{detail:code}))}catch(x){}}))}
 
 /* enquiry form: catering or bulk. Sent to the shop by the checkout service; if that can't be reached, it opens an email instead */
 {const f=$("enq"),q=$("qlab"),el=n=>f.elements.namedItem(n),kin=el("kind"),kind=()=>kin.value||"Catering",kb=[...document.querySelectorAll("[data-kind]")];
