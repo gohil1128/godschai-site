@@ -67,11 +67,13 @@ head_extra: '<link rel="stylesheet" href="/assets/sp/brew.css">'
 <section class="band club" id="join">
  <h2 class="words">Join the Chai Club</h2>
  <p class="rv"><b>{{ shop.welcome_percent }}% off your first premix order</b>, plus new blends and pop-up dates before anyone else. One email when it matters.</p>
- <form id="club" class="rv" data-gc-signup data-gc-club{% if site.data.club.api != "" %} data-gc-club-api="{{ site.data.club.api }}"{% endif %} action="https://{{ site.mailchimp.host }}/subscribe/post?u={{ site.mailchimp.u }}&amp;id={{ site.mailchimp.id }}&amp;f_id={{ site.mailchimp.f_id }}" method="post" target="_blank">
+ <form id="club" class="rv" data-gc-code="{{ shop.welcome_code }}" data-gc-signup data-gc-club{% if site.data.club.api != "" %} data-gc-club-api="{{ site.data.club.api }}"{% endif %} action="https://{{ site.mailchimp.host }}/subscribe/post?u={{ site.mailchimp.u }}&amp;id={{ site.mailchimp.id }}&amp;f_id={{ site.mailchimp.f_id }}" method="post" target="_blank">
   <input type="hidden" name="SOURCE" value="{{ site.data.club.source }}">
+  <div class="c2">
   <input type="email" name="EMAIL" required autocomplete="email" placeholder="you@email.com" aria-label="Email address">
   <button class="btn" type="submit">Get {{ shop.welcome_percent }}% off</button>
-  <p data-gc-signup-msg role="status" aria-live="polite" style="display:none;flex:1 1 100%"></p>
+  </div>
+  <p data-gc-signup-msg role="status" aria-live="polite" style="display:none"></p>
  </form>
 </section>
 </div>
