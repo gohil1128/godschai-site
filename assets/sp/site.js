@@ -80,3 +80,17 @@
     watchVideos(); window.GC.watchVideos = watchVideos;
   }
 })();
+
+/* Chai Club sign-ups (any form with data-gc-code: the 10% card and the sign-up bar): once someone has joined, the welcome code goes into their cart.
+   The sign-up itself is assets/js/site.js (data-gc-signup data-gc-club); it tells the form when it is done. */
+(function () {
+  var D = document;
+  [].slice.call(D.querySelectorAll('form[data-gc-code]')).forEach(function (f) {
+    f.addEventListener('gc:signup', function (e) {
+      if (e.detail !== 'done') return;
+      var code = f.getAttribute('data-gc-code');
+      try { localStorage.setItem('gc_welcome', code); } catch (x) {}
+      try { D.dispatchEvent(new CustomEvent('gc:welcome', { detail: code })); } catch (x) {}
+    });
+  });
+})();
