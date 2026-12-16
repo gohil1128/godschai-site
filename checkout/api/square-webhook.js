@@ -4,6 +4,11 @@
 // ourselves a new-order alert straight away and, once godschai.com is verified
 // with Resend, the customer our branded order confirmation (lib/email.js).
 //
+// It also hears about refunds (refund.created / refund.updated). Once a refund
+// on a website order has gone through, we email ourselves a refund alert and,
+// with EMAIL_FROM set, tell the customer it's on its way (lib/refund-email.js).
+// A refund that fails gets us an alert only.
+//
 // Set in Vercel → Settings → Environment Variables:
 //   SQUARE_ACCESS_TOKEN            reads the order from Square
 //   SQUARE_WEBHOOK_SIGNATURE_KEY   proves a request really came from Square
@@ -21,6 +26,7 @@
 
 import crypto from 'node:crypto';
 import { orderSummary, customerEmail, ownerEmail } from '../lib/email.js';
+import { refundSummary, refundOwnerEmail, refundCustomerEmail } from '../lib/refund-email.js';
 
 const SQ = 'https://connect.squareup.com/v2';
 const SQ_VERSION = '2024-10-17';
@@ -59,6 +65,19 @@ export function isNewOrder(event, now = Date.now()) {
     (p.application_details || {}).square_product === 'ECOMMERCE_API' &&
     !(p.refund_ids || []).length && !(p.refunded_money || {}).amount &&
     !(now - Date.parse(p.created_at) > MAX_AGE_MS);
+}
+
+// A refund worth telling people about: it has settled (gone through, or failed)
+// and is recent. Square sends refund.created (usually PENDING) and then
+// refund.updated as it settles, so each refund is announced once. Whether it
+// was a website order is only known from its payment (see refundEmails).
+export function refundToAnnounce(event, now = Date.now()) {
+  const r = event && event.data && event.data.object && event.data.object.refund;
+  if (!r || (event.type !== 'refund.created' && event.type !== 'refund.updated')) return null;
+  if (!['COMPLETED', 'FAILED', 'REJECTED'].includes(r.status)) return null;
+  if (!r.id || !r.payment_id || !(r.amount_money || {}).amount) return null;
+  if (now - Date.parse(r.updated_at || r.created_at) > MAX_AGE_MS) return null;
+  return r;
 }
 
 export function alertList(env) {
@@ -113,18 +132,50 @@ export async function addToList(o, order, env, now = new Date()) {
   return true;
 }
 
-async function loadOrder(id, token) {
+// GET /v2/orders/{id} or /v2/payments/{id}; null if Square won't hand it over.
+async function load(kind, id, token) {
   try {
-    const r = await fetch(SQ + '/orders/' + encodeURIComponent(id), {
+    const r = await fetch(SQ + '/' + kind + 's/' + encodeURIComponent(id), {
       headers: { Authorization: 'Bearer ' + token, 'Square-Version': SQ_VERSION },
     });
     const data = await r.json();
-    if (r.ok && data.order) return data.order;
-    console.error('order_load_failed', id, r.status);
+    if (r.ok && data[kind]) return data[kind];
+    console.error(kind + '_load_failed', id, r.status);
   } catch (e) {
-    console.error('order_load_failed', id, e.message);
+    console.error(kind + '_load_failed', id, e.message);
   }
   return null;
+}
+const loadOrder = (id, token) => load('order', id, token);
+const loadPayment = (id, token) => load('payment', id, token);
+
+async function refundEmails(refund, env, res) {
+  const payment = await loadPayment(refund.payment_id, env.SQUARE_ACCESS_TOKEN);
+  if (!payment) return res.status(500).json({ error: 'retry' });
+  // Website orders only: the pop-up's card reader refunds aren't ours to email about.
+  if ((payment.application_details || {}).square_product !== 'ECOMMERCE_API') return res.status(200).json({ skipped: true });
+  const order = payment.order_id ? await loadOrder(payment.order_id, env.SQUARE_ACCESS_TOKEN) : null;
+  const x = refundSummary(refund, payment, order);
+  const done = refund.status === 'COMPLETED';
+  const customerDue = done && !!(env.EMAIL_FROM && x.email);
+  const failed = [];
+  const attempt = (mail, key) => send(mail, key).catch((e) => { failed.push(key + ' ' + e.message); });
+  const tag = 'refund-' + refund.status.toLowerCase() + '-';
+
+  const alert = refundOwnerEmail(x, { customerTold: customerDue });
+  for (const to of alertList(env)) {
+    await attempt({ from: env.EMAIL_FROM || TEST_FROM, to: [to], reply_to: x.email || undefined, subject: alert.subject, text: alert.text }, tag + 'owner-' + refund.id + '-' + to);
+  }
+  if (customerDue) {
+    const c = refundCustomerEmail(x);
+    await attempt({ from: env.EMAIL_FROM, to: [x.email], reply_to: SHOP_EMAIL, subject: c.subject, html: c.html, text: c.text }, tag + 'customer-' + refund.id);
+  }
+  // Without the order we may have missed the customer's address: let Square retry.
+  if (failed.length || (done && env.EMAIL_FROM && !order && !x.email)) {
+    console.error('refund_email_retry', refund.id, failed.join('; ') || 'order not loaded');
+    return res.status(500).json({ error: 'retry' });
+  }
+  return res.status(200).json({ sent: true, refund: refund.status });
 }
 
 export default async function handler(req, res) {
@@ -147,6 +198,8 @@ export default async function handler(req, res) {
 
   let event;
   try { event = JSON.parse(body); } catch (e) { return res.status(400).end(); }
+  const refund = refundToAnnounce(event);
+  if (refund) return refundEmails(refund, env, res);
   if (!isNewOrder(event)) return res.status(200).json({ skipped: true });
   const payment = event.data.object.payment;
 
