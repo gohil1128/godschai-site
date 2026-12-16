@@ -11,12 +11,15 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':
 const sans = "'Hanken Grotesk',Arial,Helvetica,sans-serif";
 const display = "'Bricolage Grotesque','Hanken Grotesk',Arial,Helvetica,sans-serif";
 const serif = "'Instrument Serif',Georgia,'Times New Roman',serif";
-const FONTS = `@font-face{font-family:'Bricolage Grotesque';src:url(${SITE}/assets/sp/fonts/bricolage.woff2) format('woff2');font-weight:600 800;font-style:normal}
+const FONTS = `.f-serif{font-family:'Instrument Serif',Georgia,'Times New Roman',serif!important}
+.f-disp{font-family:'Bricolage Grotesque','Hanken Grotesk',Arial,Helvetica,sans-serif!important}
+.f-sans{font-family:'Hanken Grotesk',Arial,Helvetica,sans-serif!important}
+@font-face{font-family:'Bricolage Grotesque';src:url(${SITE}/assets/sp/fonts/bricolage.woff2) format('woff2');font-weight:600 800;font-style:normal}
 @font-face{font-family:'Hanken Grotesk';src:url(${SITE}/assets/sp/fonts/hanken.woff2) format('woff2');font-weight:400 700;font-style:normal}
 @font-face{font-family:'Instrument Serif';src:url(${SITE}/assets/sp/fonts/instrument-serif.woff2) format('woff2');font-weight:400;font-style:normal}
 @font-face{font-family:'Instrument Serif';src:url(${SITE}/assets/sp/fonts/instrument-serif-italic.woff2) format('woff2');font-weight:400;font-style:italic}`;
-// Keep a date or a time together on one line ("1:56 PM" never splits).
-const nb = (x) => String(x == null ? '' : x).replace(/[ \u202f\u00a0]/g, '\u00a0');
+// Keep a date or a time together on one line: spaces become &nbsp; entities (a raw non-breaking space can be lost on the way; the entity can't). Escapes too.
+const nb = (x) => esc(String(x == null ? '' : x)).replace(/[ \u202f\u00a0]/g, '&nbsp;');
 const dots = (pad) => `<tr><td class="pad" style="background:#fbf7f1;padding:${pad}"><div style="border-top:2px dotted #d9cbbb;font-size:0;line-height:0">&nbsp;</div></td></tr>`;
 
 const ZONE = {
@@ -36,6 +39,33 @@ function brandBadge(brand) {
   const b = String(brand || '').toUpperCase();
   if (b === 'VISA') return `<span style="display:inline-block;padding:7px 9px;border:1px solid #e1d6c9;border-radius:6px;background:#fff;color:#1a1f71;font:italic 900 14px/1 ${sans}">VISA</span>`;
   return `<span style="display:inline-block;padding:7px 9px;border:1px solid #e1d6c9;border-radius:6px;background:#fff;color:#3C2116;font:bold 12px/1 ${sans}">${esc(brandName(brand).toUpperCase())}</span>`;
+}
+
+// Mail apps differ in what they keep. Gmail, for one, ignores web fonts and can drop declarations it doesn't like, so the inline styles
+// carry only plain fonts (Georgia and Arial), the site fonts come in through classes in a second <style> block (apps that load web
+// fonts apply them, the rest never notice), and every full-width table also says width:100% in its style, not only in its attribute.
+const WEB = [
+  ["'Bricolage Grotesque','Hanken Grotesk',Arial,Helvetica,sans-serif", 'Arial,Helvetica,sans-serif', 'f-disp'],
+  ["'Instrument Serif',Georgia,'Times New Roman',serif", "Georgia,'Times New Roman',serif", 'f-serif'],
+  ["'Hanken Grotesk',Arial,Helvetica,sans-serif", 'Arial,Helvetica,sans-serif', 'f-sans'],
+];
+export function harden(html) {
+  const body = html.slice(html.indexOf('<body'));
+  const head = html.slice(0, html.indexOf('<body'));
+  const out = body.replace(/<([a-z][a-z0-9]*)((?:\s[^>]*?)?)\sstyle="([^"]*)"([^>]*)>/gi, (m, tag, pre, style, post) => {
+    let cls = '';
+    for (const [web, plain, c] of WEB) if (style.includes(web)) { style = style.split(web).join(plain); cls = c; break; }
+    if (/^table$/i.test(tag) && /\swidth="100%"/.test(pre + post) && !/(^|;)\s*width:/.test(style)) style = 'width:100%;' + style;
+    let attrs = pre + post;
+    if (cls) {
+      if (/\sclass="/.test(attrs)) attrs = attrs.replace(/\sclass="([^"]*)"/, (x, c0) => ` class="${c0} ${cls}"`);
+      else attrs += ` class="${cls}"`;
+    }
+    return `<${tag}${attrs} style="${style}">`;
+  });
+  // full-width tables with no style at all
+  const out2 = out.replace(/<table((?:\s[^>]*?)?)\swidth="100%"((?:\s[^>]*?)?)>/gi, (m, a, b) => (/\sstyle="/.test(a + b) ? m : `<table${a} width="100%"${b} style="width:100%">`));
+  return head + out2;
 }
 
 // → { subject, html, text }. `r` is receiptData(); `id` is the Square payment id (for the links back to our page).
@@ -72,13 +102,13 @@ export function receiptEmail(r, id) {
   const sumRow = (l, v) => `<tr><td>${l}</td><td align="right" style="color:#3C2116"><b>${v}</b></td></tr>`;
   const p = r.paidWith;
   const cardLine = p
-    ? `${p.last4 ? `${esc(brandName(p.brand))} ending ${esc(p.last4)}` : esc(brandName(p.brand))}<br><span style="color:#6b5145;font-size:14px">${[p.how, `<span style="white-space:nowrap">${esc(nb(t.date))},&nbsp;${esc(nb(t.time))}</span>`, p.auth ? `<span style="white-space:nowrap">Auth&nbsp;code&nbsp;${esc(p.auth)}</span>` : ''].filter(Boolean).join(' &middot; ')}</span>`
+    ? `${p.last4 ? `${esc(brandName(p.brand))} ending ${esc(p.last4)}` : esc(brandName(p.brand))}<br><span style="color:#6b5145;font-size:14px">${[p.how, `<span style="white-space:nowrap">${nb(t.date)},&nbsp;${nb(t.time)}</span>`, p.auth ? `<span style="white-space:nowrap">Auth&nbsp;code&nbsp;${esc(p.auth)}</span>` : ''].filter(Boolean).join(' &middot; ')}</span>`
     : '';
 
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${esc(subject)}</title>
-<style>${FONTS}
-@media (max-width:620px){.wrapper{width:100%!important}.pad{padding-left:20px!important;padding-right:20px!important}.tot{font-size:42px!important}}</style></head>
+<style>@media (max-width:620px){.wrapper{width:100%!important}.pad{padding-left:20px!important;padding-right:20px!important}.tot{font-size:42px!important}}</style>
+<style>${FONTS}</style></head>
 <body style="margin:0;padding:0;background:#e9e0d4">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(pre)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#e9e0d4">
@@ -99,7 +129,7 @@ export function receiptEmail(r, id) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
    <td valign="middle">
     <div class="tot" style="font:800 56px/1 ${display};color:#3C2116;letter-spacing:-2px;padding-bottom:10px">${money(r.total)}</div>
-    <div style="font:15px/1.5 ${sans};color:#6b5145"><b style="color:#3C2116;white-space:nowrap">Order&nbsp;#${esc(r.receipt)}</b> &middot; <span style="white-space:nowrap">${esc(nb(t.date))}</span> &middot; <span style="white-space:nowrap">${esc(nb(t.time))}</span></div>
+    <div style="font:15px/1.5 ${sans};color:#6b5145"><b style="color:#3C2116;white-space:nowrap">Order&nbsp;#${esc(r.receipt)}</b> &middot; <span style="white-space:nowrap">${nb(t.date)}</span> &middot; <span style="white-space:nowrap">${nb(t.time)}</span></div>
    </td>
    <td valign="middle" align="center" width="64" style="font:700 14px/1 ${display};color:#AE5839">
     <div style="width:44px;height:44px;margin:0 auto 6px;border:2px solid #AE5839;border-radius:24px;font:bold 22px/44px Arial,sans-serif;text-align:center">&#10003;</div>Paid
@@ -111,7 +141,7 @@ export function receiptEmail(r, id) {
 
  <tr><td class="pad" style="background:#fbf7f1;padding:16px 36px">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F2EBE1;border-radius:16px">
-   ${z.pic ? `<tr><td style="padding:0"><img src="${IMG}deliver-wide.gif" width="528" alt="Illustration of a car driving through Saskatoon by the river" style="display:block;width:100%;max-width:528px;height:auto;border:0;border-radius:16px 16px 0 0"></td></tr>` : ''}
+   ${z.pic ? `<tr><td style="padding:0"><img src="${IMG}deliver-wide.gif" width="528" height="264" alt="Illustration of a car driving through Saskatoon by the river" style="display:block;width:100%;max-width:528px;height:auto;border:0;border-radius:16px 16px 0 0"></td></tr>` : ''}
    <tr><td style="padding:12px 16px 14px">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
      <td style="font:bold 16px/1.3 ${sans};color:#3C2116">${z.title}</td>
@@ -214,5 +244,5 @@ ${p ? `
     `Payment processed securely by Square · https://squareup.com/ca/en/legal/general/privacy-no-account`,
     `— God's Chai, Saskatoon. Not your average chai.`,
   ].filter((l) => l !== null);
-  return { subject, html, text: lines.join('\n') };
+  return { subject, html: harden(html), text: lines.join('\n') };
 }
