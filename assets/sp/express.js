@@ -171,6 +171,8 @@
       screen.hide();
       if (r.status === 409 && typeof r.body.total === 'number') { quotes[key(zone)] = r.body; refresh(); hint('Heads up: your total just changed to ' + money(r.body.total) + '. Tap ' + name + ' again to pay that.'); }
       else if (r.status === 400 && e === 'not_saskatoon') hint('That address is outside Saskatoon, where delivery is free. Tap ' + name + ' again and choose shipping.');
+      else if (r.status === 400 && e === 'code_used') { C.clearCode(); hint((r.body.code || 'That code') + ' has already been used with this email, so it’s off your total. Tap ' + name + ' again to pay without it.'); }
+      else if (r.status === 503 && e === 'code_check') hint('We couldn’t check your Chai Club code just now, and nothing was charged. Try again in a moment.');
       else if (r.status === 400 && e === 'bad_code') { C.clearCode(); hint('That code doesn’t work any more, so it’s off your total. Tap ' + name + ' again.'); }
       else if (r.status === 400 && MISSING[e]) hint('Your ' + name + ' address is missing its ' + MISSING[e] + '. Add it there, or tap Check out to type it in.');
       else if (r.status === 429) hint('Whoa, that’s a lot of tries. Take a breather and try again in a few minutes.');
