@@ -99,11 +99,9 @@
       $('tAll').textContent = money(t.total);
       var freeAt = data.free.canada || 0, left = freeAt - n;
       $('coFree').innerHTML = s.z === 'canada' ? (left > 0 ? 'Add <b>' + left + ' more pouch' + (left === 1 ? '' : 'es') + '</b> and shipping is free.' : '<b>Free shipping</b> on this order.') : s.z === 'saskatoon' ? 'Free delivery anywhere in Saskatoon.' : 'Free delivery in Saskatoon, or free shipping in Canada from ' + freeAt + ' pouches.';
-      var club = F.club && F.club.checked;
-      $('coCode').innerHTML = code
+        $('coCode').innerHTML = code
         ? '<p class="on"><span>' + esc(code) + ' · ' + (data.codes[code] || '') + '% off' + (quote && quote.key === key(s) && quote.codeDiscount ? '' : '') + '</span><button type="button" data-cx>Remove</button></p>'
         : '<form data-cf><input data-ci placeholder="Chai Club code" aria-label="Chai Club code" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done"><button class="btn ghost" type="submit">Apply</button></form><p data-cm aria-live="polite"></p>';
-      $('coClub').hidden = !!code && !club;
       $('coSumTh').innerHTML = '<img src="' + data.items[keys[0]].img + '" alt="">' + (n > 1 ? '<b>' + n + '</b>' : '');
       $('coSumN').textContent = n + ' pouch' + (n === 1 ? '' : 'es') + ' · ' + ($('coSumBtn').getAttribute('aria-expanded') === 'true' ? 'tap to hide' : 'tap to see');
       $('coSumT').textContent = money(t.total); $('coBarT').textContent = money(t.total);
@@ -243,6 +241,8 @@
         }
         else if (r.status === 409 && typeof r.body.total === 'number') { quote = r.body; quote.key = key(s); paint(); walletTotal(); msg('Heads up: your total just changed to ' + money(r.body.total) + '. Tap Pay to go ahead.'); }
         else if (r.status === 400 && e === 'not_saskatoon') notSaskatoon();
+        else if (r.status === 400 && e === 'code_used') { C.clearCode(); requoteSoon(); msg((r.body.code || 'That code') + ' has already been used with this email, so it’s off your total. Check the new total, then tap Pay.'); }
+        else if (r.status === 503 && e === 'code_check') msg('We couldn’t check your Chai Club code just now, and nothing was charged. Try again in a moment, or remove the code to pay without it.');
         else if (r.status === 400 && e === 'bad_code') { C.clearCode(); requoteSoon(); msg('That code doesn’t work any more, so it’s off your total. Check it, then tap Pay.'); }
         else if (r.status === 400 && FIELD[e]) { var el = bad(FIELD[e]); msg('One thing to fix above.'); if (el) el.focus(); }
         else if (r.status === 429) msg('Whoa, that’s a lot of tries. Take a breather and try again in a few minutes.');
@@ -328,19 +328,13 @@
       var b = e.target.closest('button'); if (!b || busy) return;
       var li = b.closest('li[data-k]');
       if (li && b.dataset.q) C.setQty(li.dataset.k, (st().q[li.dataset.k] || 0) + (+b.dataset.q));
-      else if (b.hasAttribute('data-cx')) { C.clearCode(); if (F.club) F.club.checked = false; }
+      else if (b.hasAttribute('data-cx')) C.clearCode();
     });
     $('coSide').addEventListener('submit', function (e) {
       e.preventDefault();
       var i = e.target.querySelector('[data-ci]'), m = e.target.parentNode.querySelector('[data-cm]');
       if (!i.value.trim()) { if (m) m.textContent = 'Type your Chai Club code first.'; i.focus(); return; }
       if (!C.setCode(i.value)) { if (m) m.textContent = 'That isn’t a code we know.'; i.select(); }
-    });
-    // "Join the Chai Club and take 10% off this order": the club's code comes off now
-    if (F.club) F.club.addEventListener('change', function () {
-      var c = Object.keys(data.codes || {})[0];
-      if (F.club.checked && c && !C.code()) C.setCode(c);
-      else if (!F.club.checked && C.code() === c) C.clearCode();
     });
     [].forEach.call(D.querySelectorAll('.fld input'), function (i) { i.addEventListener('input', function () { i.closest('.fld').classList.remove('bad'); }); });
     form.addEventListener('click', function (e) {
