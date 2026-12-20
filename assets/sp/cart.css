@@ -132,7 +132,8 @@ html.gk-lock{overflow:hidden}
 /* the real express buttons: Apple Pay ours (Apple's black key), Google Pay Google's own, drawn into .gk-gpb */
 .gk-x[hidden],.gk-xr>[hidden]{display:none!important}
 .gk-xr.one{grid-template-columns:1fr}
-.gk-gpb{height:48px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1.5px #dadce0}
+.gk-gpb{box-sizing:border-box;height:48px;border:1.5px solid #dadce0;border-radius:14px;background:#fff;overflow:hidden}
+.gk-gpb>*,.gk-gpb button{width:100%!important;height:100%!important}
 .gk-ft .gk-gpb{height:40px;border-radius:12px}
 .gk-xp.ap:focus-visible,.gk-gpb:focus-within{outline:2px solid var(--rust);outline-offset:3px}
 
