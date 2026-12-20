@@ -62,12 +62,13 @@
     $$('[data-gc-pairnote]').forEach(function (el) { el.hidden = promoOn(); });
   }
 
-  // ---- codes: the Chai Club welcome code, typed in or remembered from a sign-up ----
+  // ---- codes: the Chai Club code, only when it's typed in (it works once per customer:
+  //      checkout/api/pay.js checks). A sign-up no longer drops it into the cart. ----
   function typedCode() { return (ls.get('gc_code') || '').toUpperCase(); }
-  function welcomeCode() { return (ls.get('gc_welcome') || '').toUpperCase(); }
+  ls.del('gc_welcome');
   function activeCode() {
     if (promoOn()) return '';
-    var c = typedCode() || welcomeCode();
+    var c = typedCode();
     return data.codes && data.codes[c] ? c : '';
   }
 
@@ -251,7 +252,7 @@
       if (codeBox) codeBox.hidden = promoOn();
       if (cf) { cf.hidden = !!code; con.hidden = !code; if (code) q('[data-cn]').textContent = code + ' · ' + data.codes[code] + '% off'; }
       var cn = q('[data-codenote]');
-      if (cn) { cn.hidden = !code || !n; cn.textContent = code ? 'Your ' + data.codes[code] + '% Chai Club discount comes off this total on the payment page.' : ''; }
+      if (cn) { cn.hidden = !code || !n; cn.textContent = code ? 'Your ' + data.codes[code] + '% Chai Club discount comes off this total on the payment page. One use per customer.' : ''; }
       // the numbers
       var set = function (s, v) { $$(s, root).forEach(function (x) { x.textContent = v; }); };
       set('[data-sl]', n === 1 ? '1 pouch' : n + ' pouches');

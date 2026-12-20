@@ -14,6 +14,9 @@
 //   SQUARE_ACCESS_TOKEN     already there for the checkout
 //   SQUARE_APPLICATION_ID   the app's Application ID (not a secret; it's on the
 //                           app's Credentials page, Production)
+// A Chai Club code (CHAI10) works once per customer: the pay action looks the
+// buyer's email up in Square's customer directory and refuses a code they have
+// already used (error "code_used", nothing charged).
 // Square doesn't email a receipt for payments taken this way, so the page only
 // switches on once our own order emails can go out (api/square-webhook.js:
 // SQUARE_WEBHOOK_SIGNATURE_KEY, RESEND_API_KEY and EMAIL_FROM).
@@ -123,6 +126,46 @@ function totals(order) {
   };
 }
 
+// Chai Club codes are one per customer. Square's customer directory is the
+// memory: the buyer is found (or added) by email, every order that uses a code
+// is tied to them, and a code shows up in their orders once it has been used.
+// The order this same attempt made (a retry after a dropped connection) has
+// the attempt as its reference and doesn't count against them.
+const USED_STATES = ['OPEN', 'COMPLETED'];
+export function ordersUseCode(orders, codeKey, attempt) {
+  return (orders || []).some((o) => o.reference_id !== attempt &&
+    (o.discounts || []).some((d) => d.uid === 'code' || String(d.name || '').toUpperCase().includes(codeKey)));
+}
+async function customersFor(email, token) {
+  const r = await square('/customers/search', token, { query: { filter: { email_address: { exact: email } } }, limit: 10 });
+  if (!r.ok) throw new Error('customers ' + r.status);
+  return (r.data.customers || []).map((c) => c.id);
+}
+async function codeUsed(ids, codeKey, attempt, token) {
+  if (!ids.length) return false;
+  let cursor;
+  for (let page = 0; page < 5; page++) {
+    const r = await square('/orders/search', token, {
+      location_ids: [LOCATION_ID], limit: 100, ...(cursor ? { cursor } : {}),
+      query: { filter: { customer_filter: { customer_ids: ids }, state_filter: { states: USED_STATES } } },
+    });
+    if (!r.ok) throw new Error('orders ' + r.status);
+    if (ordersUseCode(r.data.orders, codeKey, attempt)) return true;
+    cursor = r.data.cursor;
+    if (!cursor) break;
+  }
+  return false;
+}
+async function addCustomer(buyer, attempt, token) {
+  const r = await square('/customers', token, {
+    idempotency_key: 'c-' + attempt,
+    email_address: buyer.email, given_name: buyer.first, family_name: buyer.last || undefined,
+    reference_id: 'godschai.com',
+  });
+  if (!r.ok || !r.data.customer) throw new Error('customer ' + r.status);
+  return r.data.customer.id;
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   const allowed = cors(req, res);
@@ -165,9 +208,22 @@ export default async function handler(req, res) {
   const source = typeof body.token === 'string' && body.token.length <= 512 ? body.token : '';
   if (!attempt || !source || !Number.isInteger(body.expectTotal)) return res.status(400).json({ error: 'bad_request' });
 
+  // 0. A code: only if this buyer hasn't used it before.
+  let customerId;
+  if (o.code) {
+    try {
+      const ids = (await customersFor(buyer.email, token)).slice(0, 10);
+      if (await codeUsed(ids, o.code.key, attempt, token)) return res.status(400).json({ error: 'code_used', code: o.code.key });
+      customerId = ids[0] || await addCustomer(buyer, attempt, token);
+    } catch (e) {
+      console.error('code_check_failed', e.message);
+      return res.status(503).json({ error: 'code_check' });
+    }
+  }
+
   // 1. The order. The same attempt always gets the same order back, so a
   //    retry after a dropped connection can't make a second one.
-  const made = await square('/orders', token, { idempotency_key: 'o-' + attempt, order: orderWithDelivery(o, buyer, body.optIn === true) }).catch(() => null);
+  const made = await square('/orders', token, { idempotency_key: 'o-' + attempt, order: { ...orderWithDelivery(o, buyer, body.optIn === true), reference_id: attempt, ...(customerId ? { customer_id: customerId } : {}) } }).catch(() => null);
   const order = made && made.ok && made.data.order;
   if (!order) {
     console.error('order_failed', made && made.status, made && made.data.errors && made.data.errors[0] && made.data.errors[0].code);
@@ -183,6 +239,7 @@ export default async function handler(req, res) {
     source_id: source,
     amount_money: order.total_money,
     order_id: order.id,
+    ...(customerId ? { customer_id: customerId } : {}),
     location_id: LOCATION_ID,
     autocomplete: true,
     buyer_email_address: buyer.email,
