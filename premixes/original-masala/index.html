@@ -1,7 +1,95 @@
 ---
-layout: redirect
+layout: default
 title: "Original Masala Chai Premix | God's Chai Saskatoon"
-to: "/#shop"
-sitemap: false
-
+description: "Original Masala masala chai premix from God's Chai, Saskatoon. 125 g pouch, about 25 cups, $17.99. Bold. Warm. Rich."
+breadcrumb: "Original Masala"
+og_image: "assets/sp/img/s2-masala.jpg"
+head_extra: '<link rel="preload" as="image" href="/assets/sp/img/s2-masala.jpg" fetchpriority="high"><link rel="stylesheet" href="/assets/sp/product.css">'
 ---
+{%- comment -%} The Original Masala product page ("slow pour" design, Dec 20), as the design has it: opened by tapping
+  the pouch in the home shop. Styles: assets/sp/product.css. Add keys feed the cart (assets/sp/cart.js, data-gc-add);
+  prices come from _data/shop.yml. {%- endcomment -%}
+{%- assign shop = site.data.shop -%}
+{%- assign sp = '/assets/sp/img/' | relative_url -%}
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Original Masala chai premix", "brand": {"@type": "Brand", "name": "God's Chai"}, "image": "https://godschai.com/assets/sp/img/s2-masala.jpg", "description": "Bold and warm. Cardamom, ginger, cinnamon, clove and pepper with Assam. The same chai we pour at the cart, packed for your stove.", "weight": "125 g", "offers": {"@type": "Offer", "price": "{{ shop.price }}", "priceCurrency": "CAD", "availability": "https://schema.org/InStock", "url": "https://godschai.com/premixes/original-masala/"}, "url": "https://godschai.com/premixes/original-masala/"}</script>
+<div class="sp">
+<section class="pd" aria-labelledby="pname">
+ <nav class="crumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}#shop">Shop</a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg><span aria-current="page">Original Masala</span></nav>
+ <figure class="pd-ph"><img src="{{ sp }}s2-masala.jpg" srcset="{{ sp }}s2-masala-m.jpg 720w, {{ sp }}s2-masala.jpg 864w" sizes="(max-width:900px) 100vw, 46vw" width="864" height="1152" alt="Original Masala premix pouch on a deep maroon backdrop" fetchpriority="high">
+  <ul class="badges" aria-label="On the pouch"><li><span class="ico" style="--i:url({{ sp }}icon-mortar.png);--w:39px"></span>Hand crafted</li><li><span class="ico" style="--i:url({{ sp }}icon-pot.png);--w:28px"></span>Stove top ready</li><li><span class="ico" style="--i:url({{ sp }}icon-leaf.png);--w:25px"></span>Real ingredients</li><li><span class="ico sask" style="--i:url({{ sp }}icon-sask.png);--w:42px"></span>Made in Saskatchewan</li></ul></figure>
+ <div class="pd-info">
+  <p class="kick">Chai premix · 125 g pouch</p>
+  <h1 id="pname">Original Masala</h1>
+  <p class="tnotes"><em>Bold. Warm. Rich.</em></p>
+  <p class="lede">Bold and warm. Cardamom, ginger, cinnamon, clove and pepper with Assam. The same chai we pour at the cart, packed for your stove.</p>
+  <div class="facts"><span class="price" data-gc-price="{{ shop.price }}">${{ shop.price }}</span><span>About 25 cups</span><span>About 72¢ a cup</span></div>
+  <div class="buyrow">{% if shop.open %}<button type="button" class="btn add" data-gc-add="o" id="mainAdd">Add to cart</button>{% endif %}</div>
+  <div class="pairc"><div class="lbl" aria-hidden="true"><img src="{{ sp }}label-masala-sku.jpg" alt=""><img src="{{ sp }}label-rose-sku.jpg" alt=""></div><div><b>Can't pick? Get both.</b><small><span data-gc-pairnote>${{ shop.pair_price }}<s>${{ shop.price | times: 2 }}</s> · </span>about 50 cups</small></div>{% if shop.open %}<button type="button" class="btn rust add" data-gc-add="o,r">Add the pair</button>{% endif %}</div>
+  <p class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><b>Free delivery in Saskatoon.</b> Shipping across Canada is ${{ shop.zones.canada.fee }} under five pouches, free from five.</span></p>
+ </div>
+</section>
+
+<section class="sec inside" aria-labelledby="h-in"><div>
+ <div class="rv"><h2 id="h-in">What's <em>inside.</em></h2>
+  <ul class="chips"><li><span class="bul"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="rotate(-24 36 56)"><path d="M36 28C20 38 18 66 32 80Q36 84 40 80C54 66 52 38 36 28Z" fill="#B4C277" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 32C30 46 30 64 35 80M36 32C42 46 43 64 38 80" fill="none" stroke="#7d8f45" stroke-width="1.6"/><path d="M36 28L38 22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="rotate(20 64 58)"><path d="M64 30C48 40 46 68 60 82Q64 86 68 82C82 68 80 40 64 30Z" fill="#9DB062" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 34C58 48 58 66 63 82M64 34C70 48 71 66 66 82" fill="none" stroke="#6b7d38" stroke-width="1.6"/><path d="M64 30L66 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g fill="#3a2418"><circle cx="46" cy="84" r="2.8"/><circle cx="52" cy="87" r="2.4"/><circle cx="41" cy="88" r="2.2"/></g></svg></span>Cardamom</li><li><span class="bul"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 66C12 56 22 52 30 56C30 44 40 40 46 48C50 36 62 36 64 48C72 44 82 48 80 58C90 60 90 74 80 76C70 82 58 80 50 78C40 82 24 80 16 74C13 72 13 69 14 66Z" fill="#D9B07A" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="none" stroke="#9c7140" stroke-width="1.8" stroke-linecap="round"><path d="M30 62q4 4 0 10"/><path d="M50 56q4 5 0 12"/><path d="M68 60q4 4 0 10"/><path d="M40 47q4 2 6 0"/><path d="M57 45q4 2 6 0"/></g>
+<path d="M60 70C66 66 74 68 76 70" fill="none" stroke="#E9CDA4" stroke-width="3" stroke-linecap="round"/></svg></span>Ginger</li><li><span class="bul"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="rotate(-35 50 50)" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="35" width="76" height="14" rx="7" fill="#9A5530" stroke="currentColor" stroke-width="3"/><path d="M21 40H78" stroke="#C47A4A" stroke-width="2.4"/><ellipse cx="88" cy="42" rx="3.6" ry="7" fill="#7a3f22" stroke="currentColor" stroke-width="2"/><rect x="18" y="53" width="70" height="14" rx="7" fill="#8a4a28" stroke="currentColor" stroke-width="3"/><path d="M27 58H78" stroke="#C47A4A" stroke-width="2.4"/><ellipse cx="88" cy="60" rx="3.6" ry="7" fill="#7a3f22" stroke="currentColor" stroke-width="2"/></g></svg></span>Cinnamon</li><li><span class="bul"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><g transform="translate(38 26) rotate(14)"><path d="M0 4V52" stroke="currentColor" stroke-width="8"/><path d="M0 4V52" stroke="#6b3a22" stroke-width="3.4"/><circle cy="-4" r="11" fill="#6b3a22" stroke="currentColor" stroke-width="3"/><path d="M-9 -9H9M0 -15V-1" stroke="#E39B2D" stroke-width="2.6"/></g><g transform="translate(70 46) rotate(-24)"><path d="M0 4V40" stroke="currentColor" stroke-width="7"/><path d="M0 4V40" stroke="#6b3a22" stroke-width="3"/><circle cy="-3" r="9" fill="#6b3a22" stroke="currentColor" stroke-width="2.6"/><path d="M-7 -7H7M0 -12V-1" stroke="#E39B2D" stroke-width="2.2"/></g></g></svg></span>Clove</li><li><span class="bul"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20 20C34 30 40 44 44 60" fill="none" stroke="#5b3a22" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M30 30C40 22 54 22 60 28C52 36 40 36 30 30Z" fill="#6E8B3D" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="44" cy="58" r="5" fill="#7a2e1a" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="56" r="5" fill="#3a2418" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="65" r="5" fill="#3a2418" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="55" cy="64" r="5" fill="#7a2e1a" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="68" r="5" fill="#3a2418" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="73" r="5" fill="#3a2418" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="71" r="5" fill="#7a2e1a" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="78" r="5" fill="#3a2418" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="81" r="5" fill="#3a2418" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#3a2418"><circle cx="72" cy="80" r="3.6"/><circle cx="80" cy="84" r="3.6"/><circle cx="76" cy="74" r="3.6"/></g></svg></span>Pepper</li><li><span class="bul"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M50 88C50 70 50 50 52 22" fill="none" stroke="#5b3a22" stroke-width="3" stroke-linecap="round"/>
+<path d="M51 62C34 64 20 54 16 38C34 34 48 44 51 62Z" fill="#6E8B3D" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 61C40 54 30 46 20 40" fill="none" stroke="#b9cf8a" stroke-width="1.5"/>
+<path d="M51 48C66 52 82 42 86 26C68 22 54 32 51 48Z" fill="#8FAA55" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 47C62 40 72 33 82 28" fill="none" stroke="#dbe8b8" stroke-width="1.5"/>
+<path d="M52 24C46 18 48 8 54 4C60 10 58 20 52 24Z" fill="#A8C46A" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Assam tea</li></ul>
+  <p><b>Kerala spices and single-origin Assam.</b> No sugar, no syrups, no flavourings. You choose the milk and the sweetness.</p></div>
+</div></section>
+
+<section class="sec" aria-labelledby="h-sh">
+ <div class="rv"><h2 id="h-sh">How <em>strong?</em></h2>
+ <ul class="shade" aria-label="Brew shades, lightest to darkest"><li><span class="cup"><img src="{{ sp }}chai-top.jpg" alt="" style="filter:brightness(1.3) saturate(.62)"></span>Light</li><li><span class="cup"><img src="{{ sp }}chai-top.jpg" alt="" style="filter:brightness(1.14) saturate(.88)"></span>Smooth</li><li class="on"><span class="cup"><img src="{{ sp }}chai-top.jpg" alt="" style="filter:none"></span>Bold<small>Our pick</small></li><li><span class="cup"><img src="{{ sp }}chai-top.jpg" alt="" style="filter:brightness(.66) saturate(1.12) hue-rotate(-6deg)"></span>Extra bold</li></ul>
+ <p class="shnote">We brew it <b>Bold</b> at the cart: deep caramel, strong and spiced.</p></div>
+</section>
+
+<section class="sec" aria-labelledby="h-mk">
+ <h2 id="h-mk" class="rv">Two cups, <em>one pot.</em></h2>
+ <ol class="steps4 rv" style="--d:.1s"><li><div class="im"><img src="{{ sp }}b-boil.jpg" alt="Boil: Bring them to a boil together in a small pot." loading="lazy"></div><div><b>1 cup water, 1 cup milk</b><span>Bring them to a boil together in a small pot.</span></div></li><li><div class="im"><img src="{{ sp }}b-blend.jpg" alt="Blend: Stir in the mix, and sugar if you like." loading="lazy"></div><div><b>2 heaped tbsp God's Chai</b><span>Stir in the mix, and sugar if you like.</span></div></li><li><div class="im"><img src="{{ sp }}b-rise.jpg" alt="Rise: Let it climb, pull it back, repeat. Don't skip this." loading="lazy"></div><div><b>Let it rise 3 times</b><span>Let it climb, pull it back, repeat. Don't skip this.</span></div></li><li><div class="im"><img src="{{ sp }}b-strain.jpg" alt="Strain: Pour through a fine strainer into your cup." loading="lazy"></div><div><b>Strain and enjoy</b><span>Pour through a fine strainer into your cup.</span></div></li></ol>
+ <div class="stepsfoot rv"><span><b>About 8 minutes</b> on the stove, start to cup.</span><a class="btn ghost" href="{{ '/how-to-make-masala-chai/' | relative_url }}?cups=2">Open the brew guide</a></div>
+</section>
+
+<section class="sec" aria-labelledby="h-ot">
+ <h2 id="h-ot" class="rv">Or try <em>the other one.</em></h2>
+ <div class="other rv">
+  <a class="ph" href="{{ '/premixes/rose-cardamom/' | relative_url }}" aria-label="Rose &amp; Cardamom premix"><img src="{{ sp }}s-rose-m.jpg" alt="A pouch of Rose &amp; Cardamom premix" loading="lazy"></a>
+  <div><span class="k">Floral. Warm. Smooth.</span><h3><a href="{{ '/premixes/rose-cardamom/' | relative_url }}">Rose &amp; Cardamom</a></h3><p>Softer. Rose petals lifting the cardamom, for people who say chai is too strong.</p><p class="mono">${{ shop.price }} · 125 g pouch · about 25 cups</p></div>
+  <div class="keys"><a class="btn ghost" href="{{ '/premixes/rose-cardamom/' | relative_url }}">See the blend</a>{% if shop.open %}<button type="button" class="btn add" data-gc-add="r">Add to cart</button>{% endif %}</div>
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="h-qa"><div class="qa">
+ <div class="rv"><h2 id="h-qa">Questions, <em>answered.</em></h2></div>
+ <div class="rv" style="--d:.1s"><details open><summary>Is it sweetened?</summary><p>No, both blends are unsweetened, so you sweeten it how you like. Add sugar with the mix in step 2 and it dissolves into the simmer.</p></details><details><summary>How many cups does a pouch make?</summary><p>About 25. A cup takes one heaped tablespoon, so a ${{ shop.price }} pouch works out to about 72¢ a cup before milk.</p></details><details><summary>Can I make it iced?</summary><p>Yes. Brew it stronger than you would hot, chill it properly before it meets ice, and sweeten while it's still warm.</p></details><details><summary>It didn't taste right?</summary><p>Too weak: let it rise once more or go a shade darker. Too strong: take it off a minute sooner. Boiling over: turn the heat down as it climbs.</p></details><details><summary>Do you deliver?</summary><p>Free delivery anywhere in Saskatoon. Shipping across Canada is ${{ shop.zones.canada.fee }} under five pouches, and free from five. We usually deliver within 3 days.</p></details><p class="qa-more">Anything else? Write to <a href="mailto:sip@godschai.com">sip@godschai.com</a>.</p></div>
+</div></section>
+
+<section class="band club" id="join">
+ <h2 class="words">Join the Chai Club</h2>
+ <p class="rv"><b>{{ shop.welcome_percent }}% off your first premix order</b>, plus new blends and pop-up dates before anyone else. One email when it matters.</p>
+ <form id="club" class="rv" data-gc-code="{{ shop.welcome_code }}" data-gc-signup data-gc-club{% if site.data.club.api != "" %} data-gc-club-api="{{ site.data.club.api }}"{% endif %} action="https://{{ site.mailchimp.host }}/subscribe/post?u={{ site.mailchimp.u }}&amp;id={{ site.mailchimp.id }}&amp;f_id={{ site.mailchimp.f_id }}" method="post" target="_blank">
+  <input type="hidden" name="SOURCE" value="{{ site.data.club.source }}">
+  <div class="c2">
+  <input type="email" name="EMAIL" required autocomplete="email" placeholder="you@email.com" aria-label="Email address">
+  <button class="btn" type="submit">Get {{ shop.welcome_percent }}% off</button>
+  </div>
+  <p data-gc-signup-msg role="status" aria-live="polite" style="display:none"></p>
+ </form>
+</section>
+<div class="pbar" id="pbar" aria-hidden="true"><img src="{{ sp }}s2-masala-m.jpg" alt=""><div><b>Original Masala</b><small>${{ shop.price }} · about 25 cups</small></div>{% if shop.open %}<button type="button" class="btn add" data-gc-add="o" tabindex="-1">Add to cart</button>{% endif %}</div>
+</div>
+<script>
+/* phones: the slim Add bar shows once the main Add key is out of sight and the cart is still empty; after the first add the cart's own Check out pill takes over */
+(()=>{const bar=document.getElementById("pbar"),main=document.getElementById("mainAdd");if(!bar||!main||!("IntersectionObserver" in window))return;
+let away=false;const busy=()=>{const g=window.GCCart,q=g&&g.state?g.state().q:{};return Object.keys(q).some(k=>q[k]>0)||!!document.querySelector(".gk-pill.on,.gk-toast.on,.gk-dw.on,.gc-pay.on")};
+const up=()=>{const on=away&&!busy();bar.classList.toggle("on",on);bar.setAttribute("aria-hidden",String(!on));bar.querySelector("button").tabIndex=on?0:-1};
+new IntersectionObserver(es=>{away=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;up()}).observe(main);
+new MutationObserver(up).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});document.addEventListener("gc:cart",up);})();
+</script>

@@ -1,0 +1,160 @@
+/* God's Chai product pages (Dec 20 2026): one page per pouch, shared by original-masala.html and rose-cardamom.html.
+   Phone first. Uses site.css colours, type and Clay keys; the Add to cart keys feed cart.js (data-gc-add). */
+header{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+main [id]{scroll-margin-top:88px}
+
+/* ---------- top: photo + buy box ---------- */
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start;max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,40px) max(5vw,18px) clamp(48px,6vw,88px)}
+.crumb{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.crumb a{color:var(--soft);text-underline-offset:4px}
+.crumb svg{width:14px;height:14px;opacity:.6}
+.pd-ph{position:relative;margin:0;border-radius:30px;overflow:hidden;background:var(--paper);box-shadow:0 30px 60px -36px #3c2116aa}
+.pd-ph img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;transition:transform 1.2s var(--ease)}
+@media(hover:hover){.pd-ph:hover img{transform:scale(1.04)}}
+
+.pd-info{position:sticky;top:96px}
+.kick{font:600 13.5px/1.2 "Hanken Grotesk",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0 0 12px}
+.pd h1{font:800 clamp(44px,6vw,80px)/.95 "Bricolage Grotesque","Hanken Grotesk",sans-serif;font-variation-settings:"opsz" 96;letter-spacing:-.045em;text-wrap:balance}
+.tnotes{margin:12px 0 0;font:400 clamp(26px,2.6vw,34px)/1.1 "Instrument Serif",Georgia,serif}
+.tnotes em{font-size:inherit}
+.pd .lede{margin:18px 0 0}
+.facts{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:24px 0 0}
+.facts .price{font:600 26px/1 "Hanken Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.facts span{color:var(--soft);font-size:15.5px}
+.buyrow{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 0}
+.buyrow .btn{flex:1 1 220px;min-height:54px}
+.pairc{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin:18px 0 0;padding:12px 12px 12px 14px;border-radius:22px;background:var(--paper)}
+.pairc .lbl{display:flex}
+.pairc .lbl img{width:38px;height:50px;border-radius:9px;object-fit:cover;box-shadow:0 6px 12px -8px #3c2116aa}
+.pairc .lbl img+img{margin-left:-12px;transform:rotate(6deg)}
+.pairc b{display:block;font-weight:700;font-size:15.5px;line-height:1.25}
+.pairc small{display:block;color:var(--soft);font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums}
+.pairc s{color:var(--soft);margin-left:4px}
+.pairc .btn{min-height:46px;padding:0 18px;font-size:15px}
+.ship{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;font-size:15px;line-height:1.45;color:var(--soft)}
+.ship svg{flex:none;width:22px;height:22px;color:var(--rust);margin-top:1px}
+.ship b{color:var(--ink);font-weight:600}
+/* Dec 20 Harsh: the pouch icons sit right under the photo, in the same card, so they show as soon as the page opens */
+.badges{position:relative;z-index:1;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:16px 10px 16px;background:var(--paper);border-top:1px solid #3c211612}
+.badges li{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13.5px;font-weight:700;line-height:1.2;color:var(--ink)}
+.badges .ico{display:block;width:var(--w,30px);height:34px;background:var(--ink);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.badges .ico.sask{height:42px;margin-top:-4px;margin-bottom:-4px}
+
+/* ---------- bands ---------- */
+.sec{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px) clamp(56px,8vw,112px)}
+.sec h2{margin-bottom:clamp(18px,2.4vw,28px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.chips li{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 8px;border-radius:99px;background:var(--paper);font-weight:600;font-size:15.5px}
+/* each ingredient's own little drawing as its bullet (same hand as the loading-screen art) */
+.chips .bul{display:grid;place-items:center;width:34px;height:34px;flex:none;color:var(--ink)}
+.chips .bul svg{width:34px;height:34px;overflow:visible}
+.inside p{margin:18px 0 0;color:var(--soft);font-size:17px;max-width:30em}
+.inside p b{color:var(--ink)}
+.inside .tbc{font-size:13.5px;margin-top:12px}
+.wide{margin:0;border-radius:30px;overflow:hidden;background:var(--paper);box-shadow:0 30px 60px -36px #3c2116aa}
+.wide img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+
+/* shade: where this blend sits */
+.shade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.shade li{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px 14px;border-radius:20px;text-align:center;font-weight:600;font-size:15px;color:var(--soft)}
+/* real chai: the top of our pot from the brew clip, lighter or deeper per shade, in a cup rim */
+.shade .cup{display:block;width:58px;height:58px;border-radius:50%;overflow:hidden;background:#c48f41;box-shadow:0 0 0 4px #fbf7f1,0 0 0 5px #3c211622,0 8px 16px -8px #3c2116aa}
+.shade .cup img{display:block;width:100%;height:100%;object-fit:cover}
+.shade li.on{background:var(--paper);color:var(--ink);box-shadow:0 10px 24px -16px #3c2116aa}
+.shade li.on small{display:block;margin-top:-4px;font-size:12.5px;font-weight:700;color:var(--rust);letter-spacing:.04em;text-transform:uppercase}
+.shnote{margin:16px 0 0;color:var(--soft);font-size:17px;max-width:34em}
+
+/* steps for two cups */
+.steps4{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;counter-reset:s}
+.steps4 li{display:flex;flex-direction:column;gap:12px;padding:10px 10px 16px;border-radius:24px;background:var(--paper)}
+.steps4 .im{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--bg)}
+.steps4 .im img{display:block;width:100%;height:100%;object-fit:cover}
+.steps4 .im::after{counter-increment:s;content:counter(s);position:absolute;left:8px;top:8px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--rust);color:#fff;font:700 13px/1 "Bricolage Grotesque","Hanken Grotesk",sans-serif}
+.steps4 b{display:block;padding:0 6px;font-size:16.5px;line-height:1.25}
+.steps4 span{display:block;padding:0 6px;color:var(--soft);font-size:15px;line-height:1.4}
+.stepsfoot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;margin:22px 0 0;color:var(--soft);font-size:15.5px}
+.stepsfoot b{color:var(--ink)}
+
+/* a closer look: photos at their own shape, nothing cut at the sides */
+.look{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px max(5vw,18px) 18px;margin:0 calc(-1 * max(5vw,18px))}
+.look::-webkit-scrollbar{display:none}
+.look figure{flex:none;margin:0;height:clamp(300px,42vw,560px);scroll-snap-align:center;border-radius:28px;overflow:hidden;background:var(--paper);box-shadow:0 24px 44px -30px #3c2116aa}
+.look img{display:block;height:100%;width:auto}
+.lookhint{margin:4px 0 0;font-size:13.5px;color:var(--soft)}
+
+/* the other blend */
+.other{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(16px,3vw,36px);align-items:center;padding:18px clamp(18px,3vw,32px) 18px 18px;border-radius:32px;background:var(--paper)}
+.other a.ph{display:block;width:118px;border-radius:18px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 12px 22px -14px #3c2116aa}
+.other a.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+@media(hover:hover){.other a.ph:hover img{transform:scale(1.04)}}
+.other .k{font:600 13px/1 "Hanken Grotesk",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.other h3{margin:8px 0 0;font-size:clamp(28px,3vw,36px)}
+.other h3 a{text-decoration:none}
+.other p{margin:6px 0 0;color:var(--soft);font-size:16px;max-width:30em}
+.other .mono{color:var(--ink);font-size:15px;margin-top:8px}
+.other .keys{display:flex;flex-direction:column;gap:12px}
+.other .keys .btn{min-width:190px}
+
+/* questions */
+.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,80px)}
+/* Dec 20 Harsh: the email line sits under the questions */
+.qa-more{margin:22px 0 0;color:var(--soft);font-size:16.5px}
+.qa-more a{color:var(--rust);font-weight:600;text-underline-offset:4px}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:14px 0;cursor:pointer;font-weight:600;font-size:17.5px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--paper);font:500 20px/1 "Hanken Grotesk",sans-serif;transition:transform .3s var(--ease)}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa details p{margin:0 0 18px;color:var(--soft);font-size:16.5px;max-width:36em}
+
+/* (the Chai Club sign-up band uses the site-wide C2 styles in bridge.css) */
+
+/* phones: a slim Add bar once the main Add key scrolls away (steps aside while the Check out pill shows) */
+.pbar{position:fixed;left:max(4vw,12px);right:max(4vw,12px);bottom:calc(14px + env(safe-area-inset-bottom));z-index:49;display:none;align-items:center;gap:12px;padding:8px 8px 8px 10px;border-radius:20px;background:var(--esp);color:var(--cream);box-shadow:0 18px 30px -12px #000b;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.pbar img{width:36px;height:48px;border-radius:9px;object-fit:cover;flex:none}
+.pbar div{flex:1;min-width:0;line-height:1.2}
+.pbar b{display:block;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar small{font-size:13.5px;color:#cbbcae;font-variant-numeric:tabular-nums}
+.clay .pbar .btn{min-height:44px;padding:0 18px;font-size:15px;background:linear-gradient(180deg,#fffdf9,#efe6da);color:var(--esp);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 #3c211614,0 4px 0 #8f7c66;transform:translateY(-2px)}
+.clay .pbar .btn:active{transform:translateY(2px);box-shadow:0 0 0 #8f7c66}
+.pbar.on{opacity:1;pointer-events:auto}
+
+@media(max-width:900px){
+ .pd{grid-template-columns:1fr;gap:18px}
+ .pd-info{position:static}
+ .split,.qa{grid-template-columns:1fr}
+ .steps4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pbar{display:flex}
+}
+@media(max-width:600px){
+ .pd{padding-top:12px}
+ .pd-ph{border-radius:24px;margin:0 calc(-1 * max(5vw,18px) + 8px)}
+ .pd-ph img{aspect-ratio:4/5}
+ .badges{padding:13px 6px 14px}
+ .pd h1{font-size:clamp(40px,12vw,56px)}
+ .tnotes{font-size:26px}
+ .pd .lede{font-size:17px}
+ .buyrow .btn{flex-basis:100%}
+ .pairc{grid-template-columns:auto 1fr;padding:12px}
+ .pairc .btn{grid-column:1/-1}
+ .badges{gap:4px}.badges li{font-size:12.5px}
+ .shade{gap:4px}.shade li{padding:12px 4px;font-size:14px}.shade .cup{width:46px;height:46px}
+ .steps4{grid-template-columns:1fr;gap:8px}
+ .steps4 li{flex-direction:row;align-items:center;padding:8px;border-radius:20px}
+ .steps4 .im{flex:none;width:96px;aspect-ratio:1}
+ .steps4 b{padding:0;font-size:16px}.steps4 span{padding:0;font-size:14.5px}
+ .steps4 li>div{min-width:0}
+ .stepsfoot .btn{width:100%}
+ .look figure{height:64vw;border-radius:22px}
+ .other{grid-template-columns:auto 1fr;padding:14px;gap:14px;border-radius:26px}
+ .other a.ph{width:86px}
+ .other .keys{grid-column:1/-1;flex-direction:row}
+ .other .keys .btn{flex:1;min-width:0;padding:0 12px}
+ .qa summary{font-size:16.5px}
+ }
+@media(prefers-reduced-motion:reduce){.pd-ph img,.other a.ph img{transition:none}.pbar{transition:none}}
+
+/* live site: the header is fixed (bridge.css), so the top of the page starts below it */
+.sp>.pd:first-child{padding-top:calc(var(--hdh,74px) + clamp(18px,3vw,40px))}
+@media(max-width:600px){.sp>.pd:first-child{padding-top:calc(var(--hdh,74px) + 12px)}}
