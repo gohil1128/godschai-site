@@ -129,6 +129,12 @@ html.gk-lock{overflow:hidden}
 .gk-xp:active{transform:scale(.96)}
 .gk-xp.ap{background:#000;color:#fff}.gk-xp.ap svg{width:16px;height:19px;margin-top:-3px}
 .gk-xp.gp{background:#fff;color:#3c4043;box-shadow:inset 0 0 0 1.5px #dadce0}.gk-xp.gp b{font:700 19px/1 "Hanken Grotesk",sans-serif;background:conic-gradient(from -45deg,#ea4335 0 25%,#4285f4 0 50%,#34a853 0 75%,#fbbc05 0);-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:2px}
+/* the real express buttons: Apple Pay ours (Apple's black key), Google Pay Google's own, drawn into .gk-gpb */
+.gk-x[hidden],.gk-xr>[hidden]{display:none!important}
+.gk-xr.one{grid-template-columns:1fr}
+.gk-gpb{height:48px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1.5px #dadce0}
+.gk-ft .gk-gpb{height:40px;border-radius:12px}
+.gk-xp.ap:focus-visible,.gk-gpb:focus-within{outline:2px solid var(--rust);outline-offset:3px}
 
 /* note after each add */
 .gk-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:14px;width:min(440px,calc(100vw - 24px));padding:10px 10px 10px 10px;border-radius:22px;background:var(--esp);color:var(--cream);box-shadow:0 20px 40px -16px #000b;transform:translate(-50%,140%);opacity:0;transition:transform .5s var(--ease),opacity .3s;pointer-events:none}

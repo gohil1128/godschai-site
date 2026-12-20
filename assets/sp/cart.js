@@ -160,6 +160,10 @@
     '<p class="gk-fine gk-cnote" data-codenote hidden></p>' +
     '<button class="btn gk-go" type="button" data-co>Check out</button>' +
     '<p class="gk-fine gk-hint" data-hint aria-live="polite"></p>' +
+    // Apple Pay / Google Pay straight from the cart (assets/sp/express.js shows them where the device has them)
+    '<div class="gk-x" data-xp hidden><span class="gk-or">or pay in one tap</span><div class="gk-xr">' +
+    '<button type="button" class="gk-xp ap" data-xp-ap hidden aria-label="Pay with Apple Pay"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1M11.5 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5"/></svg>Pay</button>' +
+    '<div class="gk-gpb" data-xp-gp hidden></div></div></div>' +
     '<p class="gk-fine gk-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout by Square: card, Apple Pay or Google Pay. No account needed.</p>';
 
   // ---- one view: binds any block built from the markup above ---------------
@@ -331,6 +335,8 @@
     return update;
   }
   function render() { paintPrices(); badge(); views.forEach(function (v) { v(); }); pill(); }
+  // a cart with its buttons is on screen (the drawer opened, or the cart page): express.js wakes up
+  function shown() { try { D.dispatchEvent(new CustomEvent('gc:cart-shown')); } catch (e) {} }
 
   // ---- the brewing screen (_includes/brew-loader.html), for the on-site payment page ----
   W.GCBrew = (function () {
@@ -440,7 +446,7 @@
     if (opened) return;
     opened = true; back = D.activeElement; dw.hidden = false; H.classList.add('gk-lock');
     var cb = D.getElementById('cartBtn'); if (cb) cb.setAttribute('aria-expanded', 'true');
-    hideToast(); render();
+    hideToast(); render(); shown();
     void dw.offsetWidth; dw.classList.add('on');
     setTimeout(function () { pn.querySelector('#gkT').focus({ preventScroll: true }); }, still ? 0 : 60);
   }
@@ -505,6 +511,7 @@
       if (bar) bar.addEventListener('click', function (e) { if (e.target.closest('[data-co]') && main) checkout(main, page); });
       mount(page, { after: barUp });
       if (cb) { cb.setAttribute('aria-current', 'page'); cb.addEventListener('click', openDrawer); }
+      setTimeout(shown, 0);
     } else {
       if (cb) { cb.setAttribute('aria-haspopup', 'dialog'); cb.setAttribute('aria-expanded', 'false'); cb.addEventListener('click', function (e) { e.stopPropagation(); openDrawer(); }); }
       pl = D.createElement('button'); pl.type = 'button'; pl.className = 'gk-pill';
@@ -558,6 +565,7 @@
     setZone: function (z) { if (data.fees.hasOwnProperty(z) && z !== state.z) { state.z = z; save(); } },
     clear: function () { B.forEach(function (k) { state.q[k] = 0; }); save(); },
     open: openDrawer, close: closeDrawer,
+    isOpen: function () { return opened || !!D.getElementById('gkPage'); },
     hosted: hosted,
     code: activeCode,
     // for the checkout page (assets/sp/checkout.js)
