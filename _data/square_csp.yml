@@ -1,0 +1,11 @@
+# Square's Web Payments script, its card fields and Google Pay load from these.
+# The payment page (/checkout/) lists them in its own front matter; every other
+# page gets them from here while pay_on_site is on (_data/shop.yml), because the
+# cart's Apple Pay and Google Pay buttons can pay from any page
+# (assets/sp/express.js). _includes/head.html adds them to the page's policy.
+script: "https://web.squarecdn.com https://pay.google.com"
+style: "https://web.squarecdn.com"
+font: "https://square-fonts-production-f.squarecdn.com https://cash-f.squarecdn.com https://d1g145x70srn7h.cloudfront.net"
+img: "https://*.squarecdn.com https://www.gstatic.com"
+connect: "https://web.squarecdn.com https://pci-connect.squareup.com https://o160250.ingest.sentry.io https://pay.google.com https://google.com/pay"
+frame: "https://web.squarecdn.com https://pay.google.com"

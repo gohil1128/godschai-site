@@ -15,6 +15,8 @@
  "max":{{ shop_max }},
  "api":{{ shop.checkout_api | jsonify }},
  "payPage":{% if shop.pay_on_site and shop.checkout_api != "" %}{{ '/checkout/' | relative_url | jsonify }}{% else %}""{% endif %},
+ "payApi":{% if shop.pay_on_site and shop.checkout_api != "" %}{{ shop.checkout_api | replace: "/api/checkout", "/api/pay" | jsonify }}{% else %}""{% endif %},
+ "thanks":{{ '/order-confirmed/' | relative_url | jsonify }},
  "cartPage":{{ '/cart/' | relative_url | jsonify }},
  "blends":[{% for p in site.data.premixes %}{{ p.key | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}],
  "items":{ {%- for p in site.data.premixes -%}{{ p.key | jsonify }}:{"name":{{ p.name | jsonify }},"url":{{ '/' | relative_url | append: '#shop' | jsonify }},"img":{% if p.key == 'r' %}{{ sp | append: 'p-rose-m.jpg' | jsonify }}{% else %}{{ sp | append: 'sku-masala-m.jpg' | jsonify }}{% endif %},"cut":{% if p.key == 'r' %}{{ sp | append: 'pouch-rose.webp' | jsonify }}{% else %}{{ sp | append: 'pouch-masala.webp' | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor -%} },
@@ -28,3 +30,6 @@
  {%- if shop.promo.percent %},"promo":{"label":{{ shop.promo.label | jsonify }},"percent":{{ shop.promo.percent }},"until":{{ shop.promo.until | jsonify }}}{% endif %}
 }</script>
 <script src="{{ '/assets/sp/cart.js' | relative_url }}" defer></script>
+{%- if shop.pay_on_site and shop.checkout_api != "" %}
+<script src="{{ '/assets/sp/express.js' | relative_url }}" defer></script>
+{%- endif %}

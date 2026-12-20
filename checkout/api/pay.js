@@ -10,6 +10,10 @@
 //   POST { action: "quote" }    → the order's totals, worked out by Square
 //   POST { action: "pay" }      → creates the order and takes the payment
 //
+// The cart's Apple Pay and Google Pay buttons (assets/sp/express.js) use the
+// same two actions from any page; their name and address come from the wallet
+// ("wallet": true), which may hold a one-word name or a full province name.
+//
 // Set in Vercel → Settings → Environment Variables:
 //   SQUARE_ACCESS_TOKEN     already there for the checkout
 //   SQUARE_APPLICATION_ID   the app's Application ID (not a secret; it's on the
@@ -21,6 +25,18 @@
 import { cors, jsonBody, readOrder, squareOrder, square, LOCATION_ID, SHIPPING_NAME } from '../lib/order.js';
 
 const PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT'];
+// Apple Pay and Google Pay pass the province as the buyer saved it, which can
+// be its full name: "Saskatchewan" → "SK".
+const PROVINCE_NAMES = {
+  ALBERTA: 'AB', 'BRITISH COLUMBIA': 'BC', MANITOBA: 'MB', 'NEW BRUNSWICK': 'NB',
+  'NEWFOUNDLAND AND LABRADOR': 'NL', NEWFOUNDLAND: 'NL', 'NOVA SCOTIA': 'NS',
+  'NORTHWEST TERRITORIES': 'NT', NUNAVUT: 'NU', ONTARIO: 'ON', 'PRINCE EDWARD ISLAND': 'PE',
+  QUEBEC: 'QC', 'QUÉBEC': 'QC', SASKATCHEWAN: 'SK', YUKON: 'YT', 'YUKON TERRITORY': 'YT',
+};
+export function provinceCode(v) {
+  const s = (typeof v === 'string' ? v : '').trim().replace(/\s+/g, ' ').replace(/\.$/, '').toUpperCase();
+  return PROVINCE_NAMES[s] || s;
+}
 const POSTAL = /^([ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]) ?(\d[ABCEGHJ-NPRSTV-Z]\d)$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -57,13 +73,14 @@ export function readBuyer(body, zoneKey) {
   if (phone && !/^\+\d{8,15}$/.test(phone)) return { error: 'phone' };
   const first = text(a.first, 60), last = text(a.last, 60);
   if (!first) return { error: 'first' };
-  if (!last) return { error: 'last' };
+  // A wallet may hold a one-word name (Google Pay keeps the whole name in one field).
+  if (!last && !body.wallet) return { error: 'last' };
   const line1 = text(a.line1, 100), line2 = text(a.line2, 100);
   if (!line1) return { error: 'line1' };
   const m = text(a.postal, 8).toUpperCase().replace(/-/, ' ').match(POSTAL);
   if (!m) return { error: 'postal' };
   const postal = m[1] + ' ' + m[2];
-  let city = text(a.city, 60), province = text(a.province, 2).toUpperCase();
+  let city = text(a.city, 60), province = provinceCode(text(a.province, 40));
   if (zoneKey === 'saskatoon') {
     // Free delivery is for Saskatoon addresses, which all start S7.
     if (!/^S7/.test(postal)) return { error: 'not_saskatoon' };
@@ -89,7 +106,7 @@ function orderWithDelivery(o, buyer, optIn) {
       shipment_details: {
         ...(o.deliveryNote ? { shipping_note: o.deliveryNote } : {}),
         recipient: {
-          display_name: buyer.first + ' ' + buyer.last,
+          display_name: (buyer.first + ' ' + buyer.last).trim(),
           email_address: buyer.email,
           phone_number: buyer.phone || undefined,
           address: squareAddress(buyer),
@@ -102,7 +119,7 @@ function orderWithDelivery(o, buyer, optIn) {
 
 function squareAddress(b) {
   return {
-    first_name: b.first, last_name: b.last,
+    first_name: b.first, last_name: b.last || undefined,
     address_line_1: b.line1, address_line_2: b.line2 || undefined,
     locality: b.city, administrative_district_level_1: b.province, postal_code: b.postal, country: 'CA',
   };

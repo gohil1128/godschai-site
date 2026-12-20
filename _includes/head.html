@@ -6,8 +6,10 @@
     og_alt       — optional, describes og_image
     theme_color  — optional, defaults to the dark palette
     csp          — optional extra sources for the Content-Security-Policy, per
-                   directive (script, style, font, img, connect, frame). Only
-                   the payment page uses it, for Square's card fields.
+                   directive (script, style, font, img, connect, frame). The
+                   payment page sets Square's; while pay_on_site is on, every
+                   other page gets the same from _data/square_csp.yml, for the
+                   cart's Apple Pay and Google Pay buttons.
 {%- endcomment -%}
 {%- assign og_img = page.og_image | default: "uploads/og-image.jpg" -%}
 {%- assign theme = page.theme_color | default: "#F2EBE1" -%}
@@ -29,6 +31,7 @@
      meta tag. 'unsafe-inline' covers the inline styles the design relies on; there is no
      'unsafe-eval' because the site no longer evaluates JS at runtime. -->
 {%- assign csp = page.csp -%}
+{%- if csp == nil and site.data.shop.pay_on_site and site.data.shop.checkout_api != "" -%}{%- assign csp = site.data.square_csp -%}{%- endif -%}
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.list-manage.com https://www.clarity.ms https://scripts.clarity.ms{% if csp.script %} {{ csp.script }}{% endif %}; style-src 'self' 'unsafe-inline'{% if csp.style %} {{ csp.style }}{% endif %}; font-src 'self'{% if csp.font %} {{ csp.font }}{% endif %}; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com{{ ig_img }}{% if csp.img %} {{ csp.img }}{% endif %}; media-src 'self'; connect-src 'self'{{ api_origin }} https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.clarity.ms https://c.bing.com{% if csp.connect %} {{ csp.connect }}{% endif %}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src {% if csp.frame %}{{ csp.frame }}{% else %}'none'{% endif %}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
