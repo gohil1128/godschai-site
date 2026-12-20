@@ -1,0 +1,89 @@
+/* Join the Chai Club, "Bounce" (Harsh picked it Dec 20): one key that shrinks to the right with a soft spring and uncovers the email box behind it,
+   so the box opens at exactly the key's speed; after the email it springs back across and becomes the CHAI10 code ticket. */
+.jb{--kw:132px;--spr:cubic-bezier(.3,1.25,.5,1);--t:.72s}
+@supports (transition-timing-function:linear(0,1)){.jb{--spr:linear(0.0,0.0204,0.0737,0.1493,0.2386,0.3345,0.4316,0.5259,0.6143,0.695,0.7668,0.8292,0.8822,0.9261,0.9616,0.9895,1.0106,1.0259,1.0362,1.0424,1.0454,1.0459,1.0445,1.0416,1.0379,1.0337,1.0293,1.0248,1.0206,1.0166,1.013,1.0098,1)}}
+.jb .jsurf{position:relative;width:100%;justify-self:stretch;height:60px;border-radius:18px;background:#f2ebe1;box-shadow:inset 0 2px 5px #3c211630}
+.jb .jsurf:focus-within{box-shadow:inset 0 2px 5px #3c211630,0 0 0 3px #F2A27E88}
+.jb .jfm{position:absolute;inset:0;display:flex;align-items:center;margin:0;padding:6px calc(var(--kw) + 12px) 6px 6px}
+.jb .jfm input{flex:1 1 auto;min-width:0;height:48px;border:0;border-radius:12px;background:none;color:#3C2116;padding:0 12px;font:16px "Hanken Grotesk",sans-serif}
+.jb .jfm input::placeholder{color:#8b7365}.jb .jfm input:focus{outline:0}
+.jb .jkey{position:absolute;z-index:2;top:0;right:0;bottom:0;width:100%;overflow:hidden;border:0;border-radius:18px;cursor:pointer;padding:0;color:#3C2116;background:#f7f0e6;
+ font:700 16px/1 "Bricolage Grotesque","Hanken Grotesk",sans-serif;letter-spacing:-.01em;white-space:nowrap;
+ box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 #3c211614,0 5px 0 #8f7c66,0 12px 18px -6px #0008;transform:translateY(-3px);
+ transition:width var(--t) var(--spr),top var(--t) var(--spr),right var(--t) var(--spr),bottom var(--t) var(--spr),border-radius .45s ease,background-color .3s ease,color .3s ease,box-shadow .35s ease,transform .35s ease}
+.jb .jkey::before,.jb .jkey::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;transition:opacity .3s ease}
+.jb .jkey::before{background:linear-gradient(180deg,#fffdf9,#efe6da)}
+.jb .jkey::after{opacity:0;background:linear-gradient(180deg,#6a4130,#3c2116 62%)}
+.jb .jkey span{position:absolute;inset:0;z-index:1;display:grid;place-items:center;transition:opacity .16s ease}
+.jb .jkey span{background:none;border-radius:0;padding:0;font-weight:inherit}
+.jb .jkey .l2,.jb .jkey .l3{opacity:0}
+.jb .jkey:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff,0 0 0 #8f7c66}
+/* open: the key springs to the right edge and turns brown */
+.jb.open .jkey{top:6px;right:6px;bottom:6px;width:var(--kw);border-radius:13px;color:#F2EBE1;transform:translateY(-2px);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -2px 0 #0000003a,0 4px 0 #1d0f08,0 10px 16px -6px #0008}
+.jb.open .jkey::after{opacity:1}
+.jb.open .jkey .l1{opacity:0}
+.jb.open .jkey .l2{opacity:1;transition:opacity .22s ease calc(var(--t) * .35)}
+.jb.open .jkey:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #ffffff2e,0 0 0 #1d0f08}
+/* joined (Dec 20 v2, Harsh: "looks so empty"): the same spring carries the key back across and it lands as a paper ticket.
+   Rust tick, "Your 10% code" over a stamped CHAI10 chip, a perforated stub holding the rust Copy key; notches cut in once it settles. */
+@property --nr{syntax:"<length>";inherits:false;initial-value:0px}
+.jb{--stub:98px}
+.jb .jsurf{transition:height var(--t) var(--spr),box-shadow .2s ease}
+.jb.joined .jsurf{height:74px}
+.jb.joined .jkey{top:0;right:0;bottom:0;width:100%;border-radius:18px;color:#3C2116;cursor:default;pointer-events:none;transform:none;
+ background:radial-gradient(120% 140% at 0 0,#fffdf8 0,#fbf3e7 55%,#f6e9d8 100%);
+ box-shadow:inset 0 0 0 1.5px #ae583938,inset 0 0 0 5px #fffaf2,inset 0 0 0 6px #ae58391f;
+ -webkit-mask:radial-gradient(circle at calc(100% - var(--stub)) 0,#0000 var(--nr),#000 calc(var(--nr) + .5px)),radial-gradient(circle at calc(100% - var(--stub)) 100%,#0000 var(--nr),#000 calc(var(--nr) + .5px));
+ -webkit-mask-composite:source-in;mask:radial-gradient(circle at calc(100% - var(--stub)) 0,#0000 var(--nr),#000 calc(var(--nr) + .5px)),radial-gradient(circle at calc(100% - var(--stub)) 100%,#0000 var(--nr),#000 calc(var(--nr) + .5px));mask-composite:intersect}
+.jb.done .jkey{--nr:8px;transition:--nr .5s var(--spr)}
+.jb.joined .jkey::before{opacity:0}.jb.joined .jkey::after{opacity:0}
+.jb.joined .jkey .l2{opacity:0;transition-delay:0s}
+.jb .jkey .l3{display:flex;align-items:center;justify-content:flex-start;gap:11px;padding:0 calc(var(--stub) + 10px) 0 14px;overflow:hidden;border-radius:inherit;
+ background:linear-gradient(90deg,#0000 calc(100% - var(--stub)),#ae58390f calc(100% - var(--stub)))}
+.jb.joined .jkey .l3{opacity:1;transition:opacity .25s ease calc(var(--t) * .38)}
+/* the perforation between ticket and stub */
+.jb .jkey .jperf{position:absolute;top:12px;bottom:12px;right:var(--stub);width:0;border-left:2px dotted #ae583966;opacity:0;transform:scaleY(.2);transition:opacity .2s ease,transform .5s var(--spr)}
+.jb.done .jkey .jperf{opacity:1;transform:none}
+/* rust tick */
+.jb .jkey .jtick{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;
+ background:linear-gradient(180deg,#d07752,#ae5839);box-shadow:inset 0 1px 0 #ffffff55,0 2px 0 #7c3a22,0 6px 10px -4px #ae5839aa;transform:scale(0);transition:transform .35s ease}
+.jb .jkey .jtick svg{width:17px;height:17px;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .3s ease}
+.jb.joined .jkey .jtick{transform:scale(1);transition:transform var(--t) var(--spr) calc(var(--t) * .5)}
+.jb.joined .jkey .jtick svg{stroke-dashoffset:0;transition:stroke-dashoffset .35s cubic-bezier(.3,.7,.3,1) calc(var(--t) * .85)}
+/* label and the stamped code */
+.jb .jkey .jcol{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;font-style:normal}
+.jb .jkey .jcol em{font:700 10.5px/1 "Hanken Grotesk",sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#ae5839;opacity:0;transform:translateY(4px);transition:opacity .2s ease,transform .3s ease}
+.jb .jkey .jcol b{display:inline-block;padding:5px 11px 4px;border:1.5px dashed #ae583980;border-radius:9px;background:#fffdf9cc;color:#3C2116;
+ font:800 25px/1 "Bricolage Grotesque","Hanken Grotesk",sans-serif;letter-spacing:.09em;font-variant-numeric:tabular-nums;
+ text-shadow:0 1px 0 #fff;box-shadow:0 1px 0 #fff,0 3px 8px -5px #3c211640;transform:scale(.55) rotate(-5deg);opacity:0;transform-origin:30% 60%;transition:opacity .2s ease,transform .3s ease}
+.jb.joined .jkey .jcol em{opacity:1;transform:none;transition:opacity .3s ease calc(var(--t) * .62),transform .45s var(--spr) calc(var(--t) * .62)}
+.jb.joined .jkey .jcol b{opacity:1;transform:none;transition:opacity .18s ease calc(var(--t) * .48),transform var(--t) var(--spr) calc(var(--t) * .48)}
+/* one soft light pass across the ticket once it lands */
+.jb .jkey .l3::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,#0000 35%,#ffffffb0 50%,#0000 65%);transform:translateX(-110%);opacity:0}
+.jb.done .jkey .l3::after{animation:jsheen 1.1s cubic-bezier(.3,.6,.3,1) .1s 1}
+@keyframes jsheen{0%{transform:translateX(-110%);opacity:1}100%{transform:translateX(110%);opacity:1}}
+/* rust Copy key in the stub */
+.jb .jcopy{position:absolute;z-index:3;top:50%;right:9px;bottom:auto;width:calc(var(--stub) - 19px);height:46px;margin-top:-23px;padding:0;border:0;border-radius:13px;cursor:pointer;color:#fff;
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;font:700 15px/1 "Bricolage Grotesque","Hanken Grotesk",sans-serif;
+ background:linear-gradient(180deg,#d07752,#ae5839 62%);box-shadow:inset 0 1px 0 #ffffff40,inset 0 -2px 0 #0000002e,0 4px 0 #7c3a22,0 10px 14px -8px #7c3a22;
+ opacity:0;visibility:hidden;transform:translateY(-2px) scale(.6);transform-origin:center;transition:opacity .2s ease,transform .45s var(--spr),visibility 0s .45s}
+.jb.joined .jcopy{opacity:1;visibility:visible;transform:translateY(-2px);transition:opacity .2s ease calc(var(--t) * .6),transform var(--t) var(--spr) calc(var(--t) * .55),visibility 0s}
+.jb .jcopy:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #ffffff40,0 0 0 #7c3a22}
+.jb .jcopy svg{width:15px;height:15px}
+.jb .jsr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Dec 20 Harsh picked D · Clay letters (chai10-options.html): each letter of CHAI10 is a mini cream Clay key, springing up in turn */
+.jb.v-d .jkey .jtick{display:none}
+.jb.v-d .jkey .l3{padding-left:16px}
+.jb.v-d .jkey .jcol{gap:6px}
+.jb.v-d .jkey .jcol b.tiles{display:flex;gap:4px;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;transition:none}
+.jb.v-d .jkey .tiles i{display:grid;place-items:center;width:27px;height:34px;border-radius:8px;font:800 20px/1 "Bricolage Grotesque","Hanken Grotesk",sans-serif;font-style:normal;color:#3C2116;
+ background:linear-gradient(180deg,#fffdf9,#efe6da);box-shadow:inset 0 1px 0 #fff,inset 0 -1.5px 0 #3c211614,0 3px 0 #b9a68f,0 6px 8px -5px #3c211680;
+ opacity:0;transform:translateY(14px) scale(.7);transition:opacity .15s ease,transform .3s ease}
+.jb.v-d .jkey .tiles i:nth-child(5),.jb.v-d .jkey .tiles i:nth-child(6){color:#ae5839}
+.jb.v-d.joined .jkey .tiles i{opacity:1;transform:translateY(-1px);transition:opacity .18s ease var(--d),transform .62s var(--spr) var(--d)}
+.jb.v-d .tiles i:nth-child(1){--d:calc(var(--t) * .5)}.jb.v-d .tiles i:nth-child(2){--d:calc(var(--t) * .5 + 60ms)}.jb.v-d .tiles i:nth-child(3){--d:calc(var(--t) * .5 + 120ms)}
+.jb.v-d .tiles i:nth-child(4){--d:calc(var(--t) * .5 + 180ms)}.jb.v-d .tiles i:nth-child(5){--d:calc(var(--t) * .5 + 240ms)}.jb.v-d .tiles i:nth-child(6){--d:calc(var(--t) * .5 + 300ms)}
+
+@media(max-width:380px){.jb{--kw:120px;--stub:88px}.jb .jkey,.jb .jcopy{font-size:14.5px}.jb .jkey .jcol b{font-size:21px;padding:4px 8px 3px;letter-spacing:.07em}.jb.v-d .jkey .tiles i{width:25px;height:32px;font-size:18.5px}.jb .jkey .l3{gap:9px;padding-left:11px}.jb .jkey .jtick{width:26px;height:26px}.jb .jkey .jtick svg{width:15px;height:15px}}
+.jb .jkey .jstamp{display:none}
+@media(prefers-reduced-motion:reduce){.jb .jkey .tiles i{transition:none!important}.jb .jsurf,.jb .jkey,.jb .jkey *,.jb .jkey::before,.jb .jkey::after,.jb .jcopy{transition:none!important}.jb .jkey .l3::after{animation:none!important}}
