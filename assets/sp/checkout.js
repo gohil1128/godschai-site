@@ -67,7 +67,7 @@
     // the cart's own sums, in cents, until Square's quote is in (they match)
     function local(s) {
       var t = C.totals(), c = function (x) { return Math.round(x * 100); };
-      return { subtotal: c(t.sub), pairDiscount: c(t.saving), saleDiscount: 0, codeDiscount: 0, tax: c(t.tax), shipping: s.z ? c(t.fee) : 0, total: c(t.total) };
+      return { subtotal: c(t.sub), pairDiscount: c(t.saving), saleDiscount: 0, codeDiscount: c(t.code || 0), tax: c(t.tax), shipping: s.z ? c(t.fee) : 0, total: c(t.total) };
     }
     function thumb(k, n) { return '<span class="co-th"><img src="' + data.items[k].img + '" alt="" loading="lazy">' + (n > 1 ? '<b>' + n + '</b>' : '') + '</span>'; }
 

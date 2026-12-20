@@ -82,11 +82,13 @@
     var pairs = data.pair && !promoOn() ? Math.min.apply(null, B.map(function (k) { return state.q[k]; })) : 0;
     var disc = pairs * data.pair;
     if (promoOn()) disc = Math.round(n * priceC * promo.percent / 100);
+    // a Chai Club code: Square takes its percentage off the pouches' full price, rounded once
+    var c = activeCode(), off = c ? halfEven(n * priceC * data.codes[c] / 100) : 0;
     var rate = z ? data.tax[z] : 0;
-    var tax = rate ? halfEven((n * priceC - disc) * rate) : 0;
-    var sub = n * data.price, saving = disc / 100;
+    var tax = rate ? halfEven((n * priceC - disc - off) * rate) : 0;
+    var sub = n * data.price, saving = disc / 100, code = off / 100;
     tax /= 100;
-    return { n: n, pairs: pairs, sub: sub, saving: saving, fee: fee, tax: tax, total: sub - saving + tax + fee };
+    return { n: n, pairs: pairs, sub: sub, saving: saving, code: code, fee: fee, tax: tax, total: sub - saving - code + tax + fee };
   }
 
   // ---- Google Analytics (head.html sets up the queue) ---------------------
@@ -147,6 +149,7 @@
     '<dl class="gk-sum">' +
     ' <div><dt data-sl>Pouches</dt><dd data-s></dd></div>' +
     ' <div class="gk-dr" data-drow hidden><dt data-dl>Pair price</dt><dd data-d></dd></div>' +
+    ' <div class="gk-dr" data-crow hidden><dt data-cl>Chai Club 10% off</dt><dd data-cd></dd></div>' +
     ' <div data-taxrow hidden><dt>' + esc(data.taxName) + '</dt><dd data-tax></dd></div>' +
     ' <div><dt>Delivery</dt><dd data-ship></dd></div>' +
     '</dl>' +
@@ -256,12 +259,15 @@
       if (codeBox) codeBox.hidden = promoOn();
       if (cf) { cf.hidden = !!code; con.hidden = !code; if (code) q('[data-cn]').textContent = code + ' · ' + data.codes[code] + '% off'; }
       var cn = q('[data-codenote]');
-      if (cn) { cn.hidden = !code || !n; cn.textContent = code ? 'Your ' + data.codes[code] + '% Chai Club discount comes off this total on the payment page. One use per customer.' : ''; }
+      if (cn) { cn.hidden = !code || !n; cn.textContent = code ? 'One use per customer.' : ''; }
       // the numbers
       var set = function (s, v) { $$(s, root).forEach(function (x) { x.textContent = v; }); };
       set('[data-sl]', n === 1 ? '1 pouch' : n + ' pouches');
       set('[data-s]', money(t.sub));
       $$('[data-drow]', root).forEach(function (x) { x.hidden = !t.saving; });
+      $$('[data-crow]', root).forEach(function (x) { x.hidden = !t.code; });
+      set('[data-cl]', code ? 'Chai Club ' + data.codes[code] + '% off' : '');
+      set('[data-cd]', '−' + money(t.code));
       set('[data-dl]', promoOn() ? promo.label + ' · ' + promo.percent + '% off' : (t.pairs > 1 ? 'Pair price ×' + t.pairs : 'Pair price'));
       set('[data-d]', '−' + money(t.saving));
       $$('[data-taxrow]', root).forEach(function (x) { x.hidden = !t.tax; });
@@ -329,7 +335,7 @@
       e.preventDefault();
       var i = f.querySelector('[data-ci]'), msg = q('[data-cmsg]'), v = (i.value || '').trim().toUpperCase().slice(0, 24);
       if (!v) { msg.textContent = 'Type your Chai Club code first.'; i.focus(); return; }
-      if (data.codes && data.codes[v]) { ls.set('gc_code', v); i.value = ''; msg.textContent = data.codes[v] + '% off added. It comes off on the payment page.'; save(); }
+      if (data.codes && data.codes[v]) { ls.set('gc_code', v); i.value = ''; msg.textContent = data.codes[v] + '% off added.'; save(); }
       else msg.textContent = 'That isn\'t a code we know. A Square gift card or coupon can go in on the payment page.';
     });
     views.push(update); update();
@@ -472,7 +478,7 @@
     }
     var n = count(), t = totals(), k = keys[0];
     var what = keys.length > 1 ? 'Both blends' : esc(NAME(k));
-    toast.querySelector('.gk-tt').innerHTML = thumb(k) + '<span><b>' + what + '</b> added<small>' + n + ' pouch' + (n === 1 ? '' : 'es') + ' · ' + money(t.sub - t.saving) + '</small></span>';
+    toast.querySelector('.gk-tt').innerHTML = thumb(k) + '<span><b>' + what + '</b> added<small>' + n + ' pouch' + (n === 1 ? '' : 'es') + ' · ' + money(t.sub - t.saving - t.code) + '</small></span>';
     clearTimeout(tt); void toast.offsetWidth; toast.classList.add('on'); pill();
     tt = setTimeout(hideToast, 4200);
   }
@@ -484,7 +490,7 @@
     var hd = D.getElementById('hd'), t = totals();
     var show = count() > 0 && !opened && !(toast && toast.classList.contains('on')) && hd && hd.classList.contains('hide');
     pl.classList.toggle('on', !!show);
-    pl.querySelector('[data-pt]').textContent = count() + ' pouch' + (count() === 1 ? '' : 'es') + ' · ' + money(t.sub - t.saving);
+    pl.querySelector('[data-pt]').textContent = count() + ' pouch' + (count() === 1 ? '' : 'es') + ' · ' + money(t.sub - t.saving - t.code);
   }
 
   // ---- product pages: quantity pickers and the buy bar ---------------------------

@@ -250,7 +250,10 @@
           apEl.addEventListener('click', function (e) { e.preventDefault(); payWith(ap, 'Apple Pay'); });
         }).catch(function () {});
         Promise.resolve().then(function () { return payments.googlePay(req); }).then(function (gp) {
-          return gp.attach(gpEl, { buttonColor: 'white', buttonSizeMode: 'fill', buttonType: 'plain' }).then(function () {
+          // Google's own white button, rounded like the Apple Pay key beside it (its slot's radius)
+          // (the soft outline is the slot's own border, as in the design)
+          var radius = (parseInt(getComputedStyle(gpEl).borderTopLeftRadius, 10) || 12) - 1;
+          return gp.attach(gpEl, { buttonColor: 'white', buttonSizeMode: 'fill', buttonType: 'plain', buttonBorderType: 'no_border', buttonRadius: radius }).then(function () {
             has.gp = gp; paint();
             gpEl.addEventListener('click', function (e) { e.preventDefault(); payWith(gp, 'Google Pay'); });
           });
