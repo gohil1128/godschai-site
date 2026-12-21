@@ -252,3 +252,6 @@ html.gk-lock{overflow:hidden}
 .gk-swhint[hidden]{display:none}
 @media(hover:hover) and (pointer:fine){.gk-swhint{display:none}}
 @media(prefers-reduced-motion:reduce){.gk-in{transition:none}}
+
+/* Dec 21 Harsh: no dark tile behind the pair's two pouches, just the two photos */
+.gk-th.two{background:none;overflow:visible;box-shadow:none}

@@ -1,0 +1,10 @@
+{%- comment -%}
+  The Chai Club pop-up ("slow pour" design, Dec 21): a small card 15 seconds in that shrinks to a 10% dot when closed.
+  On the home page, the brew guide and both product pages. assets/sp/club-pop.js builds it from these settings;
+  join-bounce.js (after it) runs its Join key, and the sign-up is the live Chai Club one (assets/js/site.js).
+{%- endcomment -%}
+{%- assign shop = site.data.shop -%}
+<link rel="stylesheet" href="{{ '/assets/sp/join-bounce.css' | relative_url }}"><link rel="stylesheet" href="{{ '/assets/sp/club-pop.css' | relative_url }}">
+<script type="application/json" id="gcClubPop">{"code":{{ shop.welcome_code | jsonify }},"pct":{{ shop.welcome_percent | jsonify }},"api":{{ site.data.club.api | jsonify }},"source":{{ site.data.club.source | jsonify }},"action":{{ "https://" | append: site.mailchimp.host | append: "/subscribe/post?u=" | append: site.mailchimp.u | append: "&id=" | append: site.mailchimp.id | append: "&f_id=" | append: site.mailchimp.f_id | jsonify }}}</script>
+<script src="{{ '/assets/sp/club-pop.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/sp/join-bounce.js' | relative_url }}" defer></script>

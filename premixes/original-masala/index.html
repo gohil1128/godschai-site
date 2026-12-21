@@ -93,3 +93,5 @@ const up=()=>{const on=away&&!busy();bar.classList.toggle("on",on);bar.setAttrib
 new IntersectionObserver(es=>{away=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;up()}).observe(main);
 new MutationObserver(up).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});document.addEventListener("gc:cart",up);})();
 </script>
+
+{% include club-pop.html %}

@@ -1,0 +1,19 @@
+/* The blend picker under "Out of premix?" on the brew guide ("slow pour" design, Dec 21: Harsh picked
+   the Underline look, subtle and minimal). Shared rules and the Underline look (.v-a) from the design's blend.css. */
+.blend[class*="v-"]{display:flex;flex-wrap:nowrap;gap:0;margin-top:14px;padding:0;border-radius:0;width:fit-content;max-width:100%;background:none;box-shadow:none}
+.blend[class*="v-"] button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;transform:none;cursor:pointer;color:var(--soft);font:600 14px/1 "Hanken Grotesk",sans-serif;letter-spacing:0;white-space:nowrap;transition:color .25s var(--ease)}
+.blend[class*="v-"] button[aria-checked=true]{background:none;box-shadow:none;transform:none;color:var(--ink)}
+.blend[class*="v-"] button:focus-visible{outline:2px solid var(--rust);outline-offset:3px;border-radius:8px}
+.blend[class*="v-"] i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:none;transition:box-shadow .25s var(--ease),transform .25s var(--ease)}
+
+/* A, Underline: two quiet words on one hairline; a thin rust line grows under the one you pick */
+.blend.v-a{gap:24px;border-bottom:1px solid var(--line)}
+.blend.v-a button{position:relative;padding:4px 0 10px}
+.blend.v-a button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--rust);transform:scaleX(0);transform-origin:0 50%;transition:transform .32s var(--ease)}
+.blend.v-a button[aria-checked=true]::after{transform:scaleX(1)}
+
+@media (max-width:600px){
+ .blend[class*="v-"]:not(.v-b){width:100%}
+ .blend[class*="v-"]:not(.v-b) button{flex:none;justify-content:flex-start;font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){.blend.v-a button::after{transition:none}}

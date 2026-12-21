@@ -1,0 +1,42 @@
+/* Dec 21 Harsh picked colour 8, Stamped label, without the inner cream line: espresso card, cream words, cream dot */
+/* Dec 21, third pass: paper looked too bright, rust too orange; Harsh asked for a mix: toasted clay card and dot with espresso text. */
+/* Dec 21 later: Harsh asked for a subtler colour (the rust read as orange) and a little faster motion: paper card, espresso dot. */
+/* Chai Club pop-up (Dec 21, Harsh): the email sign-up leaves the shop row and arrives as a small card 15 seconds after the site opens.
+   "Maybe later" shrinks the card into a rust 10% dot at the bottom right, which opens it again. Uses the Bounce key with the Clay letters code. */
+.cp-card{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:420px;margin:0 0 0 auto;display:flex;flex-direction:column;gap:14px;
+ padding:20px 18px 18px;border-radius:24px;color:#F2EBE1;text-align:left;background:#3C2116;
+ box-shadow:0 5px 0 #1d0f08,0 24px 44px -18px #000a;transform-origin:center;will-change:transform}
+.cp-card[hidden]{display:none}
+.cp-card>*{transition:opacity .11s ease}
+.cp-card.shrink>*{opacity:0}
+.cp-h{display:block;padding-right:44px;font:400 26px/1.08 "Instrument Serif",Georgia,serif;text-wrap:balance}
+.cp-sub{margin:-6px 0 2px;color:#F2EBE1;opacity:.78;font:400 15px/1.45 "Hanken Grotesk",sans-serif;max-width:30em}
+.cp-x{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:12px;cursor:pointer;color:#3C2116;
+ background:linear-gradient(180deg,#fffdf9,#efe6da);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 #3c211614,0 3px 0 #8f7c66;transform:translateY(-1px)}
+.cp-x svg{width:16px;height:16px}
+.cp-x:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff,0 0 0 #8f7c66}
+.cp-card .jb{width:100%}
+/* entrance: a fade and a small rise, no slide (fades only on phones) */
+.cp-card.in{animation:cpIn .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cpIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* the dot it shrinks into */
+.cp-dot{position:fixed;z-index:59;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;cursor:pointer;color:#fff;
+ font:800 15px/1 "Bricolage Grotesque","Hanken Grotesk",sans-serif;letter-spacing:-.02em;background:#F2EBE1;color:#3C2116;
+ box-shadow:inset 0 1px 0 #fff,0 4px 0 #cdbca7,0 12px 20px -8px #3c2116aa;transition:bottom .3s cubic-bezier(.2,.8,.2,1)}
+.cp-dot[hidden]{display:none}
+.cp-dot:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #fff,0 1px 0 #cdbca7}
+.cp-dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #3c211666;opacity:0;pointer-events:none}
+.cp-dot.pop{animation:cpPop .34s cubic-bezier(.3,1.5,.5,1) both}
+.cp-dot.pop::after{animation:cpRing .9s ease-out .3s 1}
+@keyframes cpPop{from{transform:scale(.6)}to{transform:none}}
+@keyframes cpRing{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+.cp-x:focus-visible,.cp-dot:focus-visible{outline:3px solid #AE5839;outline-offset:3px}
+/* keep clear of the Check out pill and the product page Add bar */
+body:has(.gk-pill.on) .cp-dot,body:has(.pbar.on) .cp-dot{bottom:calc(88px + env(safe-area-inset-bottom))}
+body:has(.gk-pill.on) .cp-card,body:has(.pbar.on) .cp-card{bottom:calc(84px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.cp-card{left:auto;right:24px;bottom:24px;width:420px}.cp-dot{right:24px;bottom:24px}}
+@media(prefers-reduced-motion:reduce){.cp-card.in,.cp-dot.pop,.cp-dot.pop::after{animation:none}.cp-card>*{transition:none}}
+/* live site: the sign-up's error note, in the card (join-bounce.js fills it) */
+.cp-card .oerr{margin:-4px 0 0;color:#F2EBE1;font:600 14px/1.4 "Hanken Grotesk",sans-serif}
+.cp-card .oerr[hidden]{display:none}
+.cp .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

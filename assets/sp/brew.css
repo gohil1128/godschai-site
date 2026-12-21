@@ -155,6 +155,8 @@ main [id]{scroll-margin-top:calc(var(--hdh,74px) + 14px)}
 .blend button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border:0;border-radius:12px;cursor:pointer;background:linear-gradient(180deg,var(--l-top),var(--l-bot));color:var(--l-fg);box-shadow:inset 0 1px 0 #ffffff59,0 3px 0 var(--l-base);font:700 13.5px/1 "Bricolage Grotesque","Hanken Grotesk",sans-serif;transition:transform .12s ease,box-shadow .12s ease}
 .blend button[aria-checked=true]{background:linear-gradient(180deg,var(--k-bot),var(--k-top));color:var(--k-fg);box-shadow:inset 0 2px 5px #0006;transform:translateY(3px)}
 .blend i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff6}
+/* Dec 21: the picker sits on its own row under the price, so both blend names fit on one line on a phone */
+.buy{grid-template-areas:"im tx bt" "im bl bt"}.buy>img{grid-area:im}.buy-t{grid-area:tx;align-self:end}.buy>.blend{grid-area:bl;align-self:start;margin-top:4px}.buy>.btn{grid-area:bt}
 .buy img{transition:opacity .25s}.buy img.swap{opacity:0}
 .buy img{width:88px;height:117px;border-radius:16px;object-fit:cover;object-position:50% 46%;box-shadow:0 10px 20px -12px #3c211699}
 
@@ -203,9 +205,9 @@ main [id]{scroll-margin-top:calc(var(--hdh,74px) + 14px)}
  .cmp tbody th{grid-column:1/-1;font:400 20px "Instrument Serif",Georgia,serif;margin-bottom:6px}
  .cmp td{padding:9px 8px;color:var(--soft);background:none}
  .cmp td:nth-child(2){background:var(--paper);border-radius:12px!important;color:var(--ink)}
- .buy{grid-template-columns:auto 1fr;padding:16px;gap:14px 16px;border-radius:26px}.buy .btn{grid-column:1/-1}
+ .buy{grid-template-columns:auto 1fr;grid-template-areas:"im tx" "bl bl" "bt bt";padding:16px;gap:14px 16px;border-radius:26px}.buy .btn{grid-column:1/-1}.buy-t{align-self:center}.buy>.blend{margin-top:0}
  .buy img{width:78px;height:104px;align-self:start}
- .blend{width:100%}.blend button{flex:1;justify-content:center;padding:0 8px;font-size:13px}
+ .blend:not([class*=v-]){width:100%}.blend:not([class*=v-]) button{flex:1;justify-content:center;padding:0 8px;font-size:13px}
 }
 
 @media(max-width:600px){.txt{transform:none!important;transition:opacity .6s var(--ease)}.vid video,.steps li.in .vid video{transform:none;transition:none}}
