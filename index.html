@@ -3,7 +3,7 @@ layout: default
 title: "Masala Chai in Saskatoon | God's Chai"
 description: "Real Indian masala chai in Saskatoon: whole Kerala spices and single-origin Assam tea, served at pop-ups and events. Premixes shipped across Canada."
 og_image: "uploads/og-image.jpg"
-head_extra: '<link rel="preload" href="/assets/sp/img/g-hero-sunset.webp" as="image" type="image/webp" media="(min-width:901px)"><link rel="preload" href="/assets/sp/img/g-hero-sunset-m.webp" as="image" type="image/webp" media="(max-width:900px)"><link rel="stylesheet" href="/assets/sp/home.css"><link rel="stylesheet" href="/assets/sp/join-bounce.css"><script src="/assets/sp/join-bounce.js" defer></script>'
+head_extra: '<link rel="preload" href="/assets/sp/img/g-hero-sunset.webp" as="image" type="image/webp" media="(min-width:901px)"><link rel="preload" href="/assets/sp/img/g-hero-sunset-m.webp" as="image" type="image/webp" media="(max-width:900px)"><link rel="stylesheet" href="/assets/sp/home.css">'
 ---
 {%- comment -%}
   The homepage ("slow pour" design, Dec 2026). Styles: assets/sp/home.css.
@@ -50,20 +50,6 @@ head_extra: '<link rel="preload" href="/assets/sp/img/g-hero-sunset.webp" as="im
  {%- if shop.pair_price %}
  <div class="pair rv"><div class="lbl"><img src="{{ sp }}label-masala-sku.jpg" alt="" loading="lazy" width="88" height="152"><img src="{{ sp }}label-rose-sku.jpg" alt="" loading="lazy" width="88" height="152"></div><div><h3>Can't pick? Try both.</h3><p class="mono" style="margin-top:4px"><span data-gc-pairnote>${{ shop.pair_price }}<s>${{ shop.price | times: 2 }}</s> · </span>about 50 cups</p></div>{% if shop.open %}<button class="btn rust add" type="button" data-gc-add="{% for p in site.data.premixes %}{{ p.key }}{% unless forloop.last %},{% endunless %}{% endfor %}">Add the pair</button>{% endif %}</div>
  {%- endif %}
- <div class="offer rv" id="offer"><b>New here? Take {{ shop.welcome_percent }}% off your first order.</b>
-  {%- comment -%} The Bounce key (assets/sp/join-bounce.js + .css): it opens into the email box, the sign-up is the live Chai Club one
-  (assets/js/site.js: data-gc-signup data-gc-club), and once someone's in it turns into the code, letter by letter, with Copy. {%- endcomment %}
-  <div class="ojw jb v-d" data-pct="{{ shop.welcome_percent }}"><div class="jsurf">
-   <form class="jfm" id="ofm" novalidate data-gc-code="{{ shop.welcome_code }}" data-gc-signup data-gc-club{% if site.data.club.api != "" %} data-gc-club-api="{{ site.data.club.api }}"{% endif %} action="https://{{ site.mailchimp.host }}/subscribe/post?u={{ site.mailchimp.u }}&amp;id={{ site.mailchimp.id }}&amp;f_id={{ site.mailchimp.f_id }}" method="post" target="_blank">
-    <input type="hidden" name="SOURCE" value="{{ site.data.club.source }}">
-    <input type="email" name="EMAIL" required placeholder="you@email.com" aria-label="Email address for the Chai Club" autocomplete="email" tabindex="-1">
-    <p class="vh" data-gc-signup-msg aria-hidden="true" style="display:none"></p>
-   </form>
-   <button class="jkey" type="button" aria-expanded="false" aria-controls="ofm"><span class="l1">Join the Chai Club →</span><span class="l2">Get {{ shop.welcome_percent }}% off</span><span class="l3"><i class="jperf" aria-hidden="true"></i><i class="jtick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 12.5 4 4 9-9"/></svg></i><i class="jcol"><em>Your {{ shop.welcome_percent }}% code</em><b class="tiles">{%- assign letters = shop.welcome_code | split: "" -%}{%- for l in letters -%}<i>{{ l }}</i>{%- endfor -%}</b></i></span></button>
-   <button class="jcopy" type="button" tabindex="-1">Copy</button>
-  </div><p class="jsr" role="status" aria-live="polite"></p></div>
-  <p class="oerr" id="oerr" role="alert" hidden></p>
- </div>
 </div></section>
 
 <section class="band" id="story"><div class="wrap story">
@@ -293,3 +279,5 @@ if(!still){addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFr
   ]
 }
 </script>
+
+{% include club-pop.html %}

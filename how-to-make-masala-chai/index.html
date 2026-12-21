@@ -5,7 +5,7 @@ description: "Make masala chai at home the God's Chai way: pick how many cups an
 breadcrumb: "How to Make Masala Chai"
 og_image: "uploads/og-brew.jpg"
 og_alt: "Masala chai poured from a steel pot"
-head_extra: '<link rel="stylesheet" href="/assets/sp/brew.css">'
+head_extra: '<link rel="stylesheet" href="/assets/sp/brew.css"><link rel="stylesheet" href="/assets/sp/blend.css">'
 ---
 {%- comment -%} The brew guide ("slow pour" design), as the design has it. Styles:
   assets/sp/brew.css. The recipe numbers in the script match _data/brew.yml. {%- endcomment -%}
@@ -28,7 +28,6 @@ head_extra: '<link rel="stylesheet" href="/assets/sp/brew.css">'
    <p class="shnote" id="shnote"></p>
    <p class="bigpot" id="bigpot" aria-live="polite"></p>
    <div class="amt" aria-live="polite"><span class="amt-h">You'll need</span><span><b id="aW"></b> water</span><span><b id="aM"></b> whole milk</span><span><b id="aX"></b> God's Chai</span><span><b id="aT"></b> start to cup</span></div>
-   <a class="seeclips" href="#step1"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg>Watch the four steps</a>
   </div>
  </div>
 </div></section>
@@ -59,8 +58,8 @@ head_extra: '<link rel="stylesheet" href="/assets/sp/brew.css">'
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
- <div class="buy rv" id="buy"><img id="buyImg" src="/assets/sp/img/s2-masala-m.jpg" alt="A pouch of Original Masala premix" loading="lazy"><div><h3>Out of premix?</h3><p class="mono" style="margin-top:4px"><span data-gc-price="{{ shop.price }}">${{ shop.price }}</span> · 125 g · 25 cups a pouch</p>
-  <div class="blend" role="radiogroup" aria-label="Which blend"><button type="button" role="radio" aria-checked="true" data-b="masala"><i style="--c:#8c2f2a"></i>Original Masala</button><button type="button" role="radio" aria-checked="false" data-b="rose"><i style="--c:#d98fa0"></i>Rose &amp; Cardamom</button></div></div>
+ <div class="buy rv" id="buy"><img id="buyImg" src="/assets/sp/img/s2-masala-m.jpg" alt="A pouch of Original Masala premix" loading="lazy"><div class="buy-t"><h3>Out of premix?</h3><p class="mono" style="margin-top:4px"><span data-gc-price="{{ shop.price }}">${{ shop.price }}</span> · 125 g · 25 cups a pouch</p></div>
+  <div class="blend v-a" role="radiogroup" aria-label="Which blend"><button type="button" role="radio" aria-checked="true" data-b="masala"><i style="--c:#8c2f2a"></i>Original Masala</button><button type="button" role="radio" aria-checked="false" data-b="rose"><i style="--c:#d98fa0"></i>Rose &amp; Cardamom</button></div>
   {% if shop.open %}<button class="btn rust add" type="button" data-gc-add="o" id="buyBtn">Add Original Masala</button>{% endif %}</div>
 </div></section>
 
@@ -207,3 +206,5 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>$("top").classList.add("go")
   ]
 }
 </script>
+
+{% include club-pop.html %}
