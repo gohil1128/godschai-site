@@ -130,14 +130,23 @@
 
   // ---- markup ---------------------------------------------------------
   var thumb = function (k) { return '<div class="gk-th"><img src="' + data.items[k].img + '" alt="" loading="lazy"></div>'; };
+  var SHELF_NOTE = { o: 'bold and warm', r: 'softer, floral' };
   var slot = '<span class="gk-ps"><img class="gk-pd" src="' + data.items[B[0]].cut + '" alt="" decoding="async"><img class="gk-pc" alt="" decoding="async"></span>';
   var partA =
     '<div class="gk-undo" data-undo hidden><span data-ut></span><button type="button" data-undo-btn>Undo</button></div>' +
     '<ul class="gk-list" data-list aria-label="Items in your cart"></ul>' +
     '<p class="gk-swhint" data-swhint hidden>Swipe an item left to delete it.</p>' +
+    // the empty cart: the E2 pouch shelf (Dec 21, "Pick your pouch."): each pouch with its own Add, the pair under them,
+    // and the five dull pouches of the free-shipping goal
     '<div class="gk-empty" data-empty hidden>' +
-    ' <svg class="gk-steam" viewBox="0 0 70 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 56c-8-10 8-16 0-30"/><path d="M35 56c-8-11 8-18 0-36"/><path d="M52 56c-8-10 8-16 0-30"/></svg>' +
-    ' <h3>Your cart\'s empty.</h3><p>The kettle\'s on, though. Pick a blend and it lands right here.</p></div>' +
+    ' <h3>Pick your pouch.</h3><p>Each one makes about 25 cups.</p>' +
+    ' <div class="gk-shelf">' + B.map(function (k) {
+      return '<div class="gk-pcard"><img src="' + data.items[k].cut + '" alt="' + esc(NAME(k)) + ' pouch"><b>' + esc(NAME(k)) + '</b><small><span data-gc-price="' + data.price.toFixed(2) + '">' + money(data.price) + '</span> · ' + (SHELF_NOTE[k] || '') + '</small>' +
+        '<button class="btn" type="button" data-add="' + k + '" aria-label="Add ' + esc(NAME(k)) + ', ' + money(data.price) + '">+ Add</button></div>';
+    }).join('') + '</div>' +
+    (data.pair && B.length > 1 ? ' <div class="gk-pairrow" data-pairrow><div><b>Can\'t pick? The pair</b><small>' + money(data.price * 2 - data.pair / 100) + ' · save ' + money(data.pair / 100) + '</small></div><button class="btn ghost" type="button" data-add="' + B.join(',') + '" aria-label="Add the pair, ' + money(data.price * 2 - data.pair / 100) + '">+ Add</button></div>' : '') +
+    (FREE_AT ? ' <div class="gk-goal"><div class="gk-pouches" aria-hidden="true">' + new Array(FREE_AT + 1).join(slot) + '</div><p><b>' + FREE_AT + ' pouches</b> ship free across Canada. Saskatoon delivery is always free.</p></div>' : '') +
+    '</div>' +
     (FREE_AT ? '<div class="gk-meter" data-meter><div class="gk-pouches" aria-hidden="true">' + new Array(FREE_AT + 1).join(slot) + '</div><p data-mt></p></div>' : '') +
     '<div class="gk-more" data-more></div>';
   var partB =
@@ -227,6 +236,7 @@
       var u = q('[data-undo]');
       if (u) { u.hidden = !lastRm; if (lastRm) q('[data-ut]').textContent = 'Removed ' + NAME(lastRm.k) + '.'; }
       var em = q('[data-empty]'); if (em) em.hidden = keys.length > 0;
+      $$('[data-pairrow]', root).forEach(function (x) { x.hidden = promoOn(); });
       var sh = q('[data-swhint]'); if (sh) sh.hidden = !keys.length;
       var m = q('[data-meter]');
       if (m) {
@@ -247,7 +257,7 @@
       var more = q('[data-more]');
       if (more) {
         var miss = B.filter(function (k) { return !state.q[k]; });
-        more.hidden = !miss.length;
+        more.hidden = !miss.length || !keys.length; // the empty cart has its own pouch shelf
         var pairTip = data.pair && !promoOn() && keys.length === 1 ? ' · makes it the pair price' : '';
         var h = miss.length ? '<p class="gk-mh">' + (keys.length ? 'Add another blend' : 'Start with a blend') + '</p><div class="gk-mr">' + miss.map(function (k) {
           return '<button type="button" class="gk-add" data-add="' + k + '" aria-label="Add ' + esc(NAME(k)) + ', ' + money(each) + '">' + thumb(k) + '<span><b>' + esc(NAME(k)) + '</b><small>' + money(each) + pairTip + '</small></span><i aria-hidden="true">+</i></button>';
@@ -292,7 +302,7 @@
       var li = t.closest('li[data-k]'), k = li && li.dataset.k;
       if (t.dataset.q && k) setQty(k, state.q[k] + (+t.dataset.q));
       else if (t.dataset.add) {
-        addKeys([t.dataset.add], 1);
+        addKeys(t.dataset.add.split(','), 1);
         var nb = root.querySelector('li[data-k="' + t.dataset.add + '"] [data-q="1"]'); if (nb) nb.focus({ preventScroll: true });
       } else if (t.hasAttribute('data-undo-btn')) { if (lastRm) { state.q[lastRm.k] = lastRm.q; lastRm = null; save(); } }
       else if (t.dataset.how) { state.z = t.dataset.how; save(); }

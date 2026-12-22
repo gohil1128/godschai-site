@@ -255,3 +255,32 @@ html.gk-lock{overflow:hidden}
 
 /* Dec 21 Harsh: no dark tile behind the pair's two pouches, just the two photos */
 .gk-th.two{background:none;overflow:visible;box-shadow:none}
+
+/* Dec 21: empty cart = E2 pouch shelf (Harsh liked it, heading "Pick your pouch.") */
+.gk-empty{padding:22px 0 6px}
+.gk-empty h3{font-size:32px}.gk-empty p{margin-top:4px}
+.gk-shelf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.gk-pcard{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 10px 12px;border-radius:20px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.gk-pcard img{width:72px;height:120px;object-fit:contain;filter:drop-shadow(0 10px 10px #3c211633);animation:gkBob 4.5s ease-in-out infinite;transition:transform .5s var(--spring)}
+.gk-pcard:nth-child(2) img{animation-delay:-2.2s}
+.gk-pcard:hover img{transform:rotate(-4deg) scale(1.04)}
+@keyframes gkBob{50%{translate:0 -5px}}
+.gk-pcard b{font:700 14.5px/1.2 "Bricolage Grotesque","Hanken Grotesk",sans-serif;margin-top:6px}
+.gk-pcard small{font-size:12.5px;color:var(--soft)}
+.gk-pcard .btn{min-height:40px;padding:0 16px;font-size:14px;margin-top:8px}
+.gk-pairrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 10px 10px 14px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--line);text-align:left}
+.gk-pairrow b{font:700 14.5px "Bricolage Grotesque","Hanken Grotesk",sans-serif}.gk-pairrow small{display:block;font-size:12.5px;color:var(--soft)}
+.gk-pairrow .btn{min-height:38px;padding:0 14px;font-size:13.5px;flex:none}
+.gk-goal{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 12px;border-radius:16px;background:var(--paper);text-align:left}
+.gk-goal p{font-size:13.5px;line-height:1.35;color:var(--soft)}.gk-goal b{color:var(--ink)}
+.gk-goal .gk-ps{width:18px;height:30px}
+/* the full cart page: a wider shelf */
+.gkp-l .gk-empty{padding:40px 0 10px;text-align:left}
+.gkp-l .gk-shelf{grid-template-columns:repeat(2,minmax(0,240px))}
+.gkp-l .gk-pcard img{width:92px;height:152px}
+.gkp-l .gk-pairrow,.gkp-l .gk-goal{max-width:490px}
+@media(prefers-reduced-motion:reduce){.gk-pcard img{animation:none}}
+.gkp-l .gk-empty p{margin-left:0}
+.gk-pairrow[hidden]{display:none}
+/* live site: the slide-out cart sits outside the page's .sp wrapper, so its heading takes the design's serif here */
+.gk-empty h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:normal}
