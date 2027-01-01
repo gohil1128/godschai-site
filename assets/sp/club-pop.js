@@ -40,14 +40,17 @@
    const a=card.animate([{transform:"none",borderRadius:"24px"},{transform:toDot(c,d),borderRadius:"50%"}],{duration:380,easing:"cubic-bezier(.55,0,.25,1)",fill:"forwards"});
    a.onfinish=()=>{card.hidden=true;a.cancel();card.classList.remove("shrink");busy=false;showDot(true);if(card.contains(D.activeElement)||D.activeElement===D.body)dot.focus({preventScroll:true})}},100)};
  fm.addEventListener("gc:signup",e=>{if(e.detail==="done")ss.set("gc-club","1")});
- w.querySelector(".cp-x").addEventListener("click",close);
- dot.addEventListener("click",()=>open(true));
+ w.querySelector(".cp-x").addEventListener("click",()=>{hold(500);close()});
+ dot.addEventListener("click",()=>{hold(560);open(true)});
  card.addEventListener("keydown",e=>{if(e.key==="Escape"&&!jb.classList.contains("open"))close()});
  /* a sign-up anywhere else on the page (the Chai Club band) means no dot */
  D.addEventListener("submit",e=>{const f=e.target;if(f===fm||!f.matches||!f.matches("#club,[data-club]"))return;const i=f.querySelector("input");if(i&&i.value.trim()&&i.checkValidity()){ss.set("gc-pop","done");setTimeout(()=>{if(card.hidden)dot.hidden=true},0)}},true);
  /* wait for a quiet moment: not while the cart, payment screen or a loading screen is up */
- const quiet=()=>!D.querySelector(".gk-dw.on,.gc-pay.on,.gc-veil.on,.gk-toast.on")&&!(D.activeElement&&/INPUT|TEXTAREA|SELECT/.test(D.activeElement.tagName));
- const tryOpen=()=>{if(joined())return;if(quiet())open(false);else setTimeout(tryOpen,3000)};
+ let lastTouch=0;["pointerdown","keydown","wheel","touchmove"].forEach(t=>D.addEventListener(t,()=>{lastTouch=Date.now()},{capture:true,passive:true}));
+ const quiet=()=>Date.now()-lastTouch>4000&&!D.documentElement.hasAttribute("data-gc-timer")&&!D.querySelector(".gk-dw.on,.gc-pay.on,.gc-veil.on,.gk-toast.on,#hd.open,.nav.open")&&!(D.activeElement&&/INPUT|TEXTAREA|SELECT/.test(D.activeElement.tagName));
+ const tryOpen=()=>{if(joined())return;if(quiet())open(false);else setTimeout(tryOpen,2000)};
+ /* a second tap on the dot or the X lands on what just appeared or went away under it: hold it */
+ const hold=ms=>{if(window.GCTap)window.GCTap.hold(null,ms)};
  if(ss.get("gc-pop")==="dot")setTimeout(()=>{if(!joined())showDot(true)},900);
  else setTimeout(tryOpen,WAIT);
  w.gcShow=()=>open(false)})();

@@ -80,3 +80,13 @@
     watchVideos(); window.GC.watchVideos = watchVideos;
   }
 })();
+
+// the away note (_includes/away-note.html, _data/shop.yml: away): shown only between its dates.
+// GCAway.fill(root) is also called by the cart once it has built its own copy.
+window.GCAway = {
+  on: function (from, until) { var n = Date.now(), a = Date.parse(from), b = Date.parse(until); return (isNaN(a) || n >= a) && (isNaN(b) || n <= b); },
+  fill: function (root) {
+    [].forEach.call((root || document).querySelectorAll('[data-gc-away]'), function (el) { el.hidden = !window.GCAway.on(el.getAttribute('data-from'), el.getAttribute('data-until')); });
+  }
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { window.GCAway.fill(); }); else window.GCAway.fill();

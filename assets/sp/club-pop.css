@@ -40,3 +40,5 @@ body:has(.gk-pill.on) .cp-card,body:has(.pbar.on) .cp-card{bottom:calc(84px + en
 .cp-card .oerr{margin:-4px 0 0;color:#F2EBE1;font:600 14px/1.4 "Hanken Grotesk",sans-serif}
 .cp-card .oerr[hidden]{display:none}
 .cp .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Jan 2027 tap test: the added note (and its Check out) is never under the card or the dot */
+body:has(.gk-toast.on) .cp-dot{opacity:0;pointer-events:none;transition:opacity .15s ease}

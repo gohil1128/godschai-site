@@ -49,6 +49,7 @@ head_extra: '<link rel="preload" href="/assets/sp/img/g-hero-sunset.webp" as="im
  </div>
  {%- if shop.pair_price %}
  <div class="pair rv"><div class="lbl"><img src="{{ sp }}label-masala-sku.jpg" alt="" loading="lazy" width="88" height="152"><img src="{{ sp }}label-rose-sku.jpg" alt="" loading="lazy" width="88" height="152"></div><div><h3>Can't pick? Try both.</h3><p class="mono" style="margin-top:4px"><span data-gc-pairnote>${{ shop.pair_price }}<s>${{ shop.price | times: 2 }}</s> · </span>about 50 cups</p></div>{% if shop.open %}<button class="btn rust add" type="button" data-gc-add="{% for p in site.data.premixes %}{{ p.key }}{% unless forloop.last %},{% endunless %}{% endfor %}">Add the pair</button>{% endif %}</div>
+ {% include away-note.html %}
  {%- endif %}
 </div></section>
 

@@ -205,3 +205,9 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
  .zoom img,.zoom.in img{transform:none;transition:none}
  header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--bg) 96%,transparent)}
 }
+/* the away note (_includes/away-note.html) */
+.gc-away{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:11px 14px;border-radius:14px;background:#F6E6DA;color:#3C2116;border:1px solid #AE583933;font:500 14px/1.45 "Hanken Grotesk",sans-serif;text-align:left}
+.gc-away[hidden]{display:none}
+.gc-away svg{flex:none;width:18px;height:18px;margin-top:1px;color:#AE5839}
+.gk-pn .gc-away,#gkPage .gc-away{margin:10px 0 4px;font-size:13.5px}
+.co-card>.gc-away{grid-column:1/-1;margin:2px 0 0}

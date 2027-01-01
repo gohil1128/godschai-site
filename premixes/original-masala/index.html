@@ -24,6 +24,7 @@ head_extra: '<link rel="preload" as="image" href="/assets/sp/img/s2-masala.jpg" 
   <p class="lede">Bold and warm. Cardamom, ginger, cinnamon, clove and pepper with Assam. The same chai we pour at the cart, packed for your stove.</p>
   <div class="facts"><span class="price" data-gc-price="{{ shop.price }}">${{ shop.price }}</span><span>About 25 cups</span><span>About 72¢ a cup</span></div>
   <div class="buyrow">{% if shop.open %}<button type="button" class="btn add" data-gc-add="o" id="mainAdd">Add to cart</button>{% endif %}</div>
+  {% include away-note.html %}
   <div class="pairc"><div class="lbl" aria-hidden="true"><img src="{{ sp }}label-masala-sku.jpg" alt=""><img src="{{ sp }}label-rose-sku.jpg" alt=""></div><div><b>Can't pick? Get both.</b><small><span data-gc-pairnote>${{ shop.pair_price }}<s>${{ shop.price | times: 2 }}</s> · </span>about 50 cups</small></div>{% if shop.open %}<button type="button" class="btn rust add" data-gc-add="o,r">Add the pair</button>{% endif %}</div>
   <p class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><b>Free delivery in Saskatoon.</b> Shipping across Canada is ${{ shop.zones.canada.fee }} under five pouches, free from five.</span></p>
  </div>
