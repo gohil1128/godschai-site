@@ -138,7 +138,7 @@ html.gk-lock{overflow:hidden}
 .gk-xp.ap:focus-visible,.gk-gpb:focus-within{outline:2px solid var(--rust);outline-offset:3px}
 
 /* note after each add */
-.gk-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:14px;width:min(440px,calc(100vw - 24px));padding:10px 10px 10px 10px;border-radius:22px;background:var(--esp);color:var(--cream);box-shadow:0 20px 40px -16px #000b;transform:translate(-50%,140%);opacity:0;transition:transform .5s var(--ease),opacity .3s;pointer-events:none}
+.gk-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:61;display:flex;align-items:center;gap:14px;width:min(440px,calc(100vw - 24px));padding:10px 10px 10px 10px;border-radius:22px;background:var(--esp);color:var(--cream);box-shadow:0 20px 40px -16px #000b;transform:translate(-50%,140%);opacity:0;transition:transform .5s var(--ease),opacity .3s;pointer-events:none}
 .gk-toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .gk-tt{flex:1;display:flex;align-items:center;gap:12px;line-height:1.3;font-size:15px}
 .gk-tt .gk-th{width:40px;height:50px;border-radius:10px;flex:none}

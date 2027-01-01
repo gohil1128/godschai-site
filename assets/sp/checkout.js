@@ -78,14 +78,19 @@
       ['coForm'].forEach(function (id) { $(id).hidden = empty; });
       if (empty) { $('coX').hidden = true; $('coOr').hidden = true; }
       else { $('coX').hidden = !walletsShown(); $('coOr').hidden = !walletsShown(); }
-      $('coEmpty').hidden = !empty; $('coSumBtn').hidden = empty; $('coSide').hidden = empty; $('coBar').hidden = empty;
+      $('coEmpty').hidden = !empty; $('coSumBtn').hidden = empty; $('coSide').hidden = empty; $('coBar').hidden = empty || handed;
       if (empty) return;
       var t = quote && quote.key === key(s) ? quote : local(s);
-      $('coItems').innerHTML = keys.map(function (k) {
+      var itemsHTML = keys.map(function (k) {
         return '<li data-k="' + k + '">' + thumb(k, 1) + '<span class="nm"><b>' + esc(data.items[k].name) + '</b><small>125 g pouch · about 25 cups</small>' +
           '<span class="co-q"><button type="button" data-q="-1" aria-label="' + (s.q[k] === 1 ? 'Remove ' : 'One less ') + esc(data.items[k].name) + '">−</button><output>' + s.q[k] + '</output><button type="button" data-q="1" aria-label="One more ' + esc(data.items[k].name) + '">+</button></span></span>' +
           '<span class="pr">' + money(s.q[k] * PRICE) + '</span></li>';
       }).join('');
+      if ($('coItems').dataset.h !== itemsHTML) {
+        var fa = D.activeElement, fk = fa && fa.closest && fa.closest('#coItems li[data-k]'), fq = fa && fa.dataset && fa.dataset.q;
+        $('coItems').innerHTML = itemsHTML; $('coItems').dataset.h = itemsHTML;
+        if (fk && fq) { var nb = $('coItems').querySelector('li[data-k="' + fk.dataset.k + '"] [data-q="' + fq + '"]') || $('coItems').querySelector('[data-q]'); if (nb) nb.focus({ preventScroll: true }); }
+      }
       $('coN').textContent = n + ' pouch' + (n === 1 ? '' : 'es');
       $('tSub').textContent = money(t.subtotal);
       var pair = (t.pairDiscount || 0) + (t.saleDiscount || 0);
@@ -99,7 +104,8 @@
       $('tAll').textContent = money(t.total);
       var freeAt = data.free.canada || 0, left = freeAt - n;
       $('coFree').innerHTML = s.z === 'canada' ? (left > 0 ? 'Add <b>' + left + ' more pouch' + (left === 1 ? '' : 'es') + '</b> and shipping is free.' : '<b>Free shipping</b> on this order.') : s.z === 'saskatoon' ? 'Free delivery anywhere in Saskatoon.' : 'Free delivery in Saskatoon, or free shipping in Canada from ' + freeAt + ' pouches.';
-        $('coCode').innerHTML = code
+      var codeKey = code || '';
+      if ($('coCode').dataset.c !== codeKey) $('coCode').dataset.c = codeKey, $('coCode').innerHTML = code
         ? '<p class="on"><span>' + esc(code) + ' · ' + (data.codes[code] || '') + '% off' + (quote && quote.key === key(s) && quote.codeDiscount ? '' : '') + '</span><button type="button" data-cx>Remove</button></p>'
         : '<form data-cf><input data-ci placeholder="Chai Club code" aria-label="Chai Club code" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done"><button class="btn ghost" type="submit">Apply</button></form><p data-cm aria-live="polite"></p>';
       $('coSumTh').innerHTML = '<img src="' + data.items[keys[0]].img + '" alt="">' + (n > 1 ? '<b>' + n + '</b>' : '');
@@ -118,11 +124,11 @@
         : 'Choose Saskatoon delivery or shipping in Canada.';
       saskatoon(s.z === 'saskatoon');
     }
-    var wasYxe = null, cityBefore = '';
+    var wasYxe = null, cityBefore = '', provBefore = '';
     function saskatoon(on) {
       if (on === wasYxe) return;
-      if (on) { cityBefore = F.city.value; F.city.value = 'Saskatoon'; F.prov.value = 'SK'; }
-      else if (wasYxe) F.city.value = cityBefore;
+      if (on) { cityBefore = F.city.value; provBefore = F.prov.value; F.city.value = 'Saskatoon'; F.prov.value = 'SK'; }
+      else if (wasYxe) { F.city.value = cityBefore; F.prov.value = provBefore; }
       F.city.readOnly = on; F.prov.disabled = on; wasYxe = on;
     }
 
@@ -151,7 +157,8 @@
       clearTimeout(quoteTimer);
       quoteTimer = setTimeout(function () { requote().catch(function () { msg('Couldn’t work out your total just now. Check your connection, then try again.'); }); }, 250);
     }
-    function msg(t) { $('coMsg').textContent = t || ''; }
+    function msg(t) { if (handed && !t) return; $('coMsg').textContent = t || ''; }
+    var handed = false;
 
     // ---- the form ---------------------------------------------------------
     function bad(f, text) {
@@ -298,6 +305,7 @@
     }
     // Square's own checkout page, as before
     function handOver() {
+      handed = true;
       $('coForm').hidden = true; $('coBar').hidden = true;
       $('coH').innerHTML = 'Off to <em>Square…</em>';
       C.hosted(function (m) { $('coForm').hidden = false; msg(m); });
@@ -347,7 +355,7 @@
       var o = $('coSumBtn').getAttribute('aria-expanded') !== 'true';
       $('coSumBtn').setAttribute('aria-expanded', String(o)); $('coSide').dataset.open = String(o); paint();
     });
-    $('coTry').addEventListener('click', function () { C.add(data.blends[0], 1); });
+    $('coTry').addEventListener('click', function () { if (W.GCTap) W.GCTap.hold(null, 500); C.add(data.blends[0], 1); });
     // the sticky Pay bar on phones, while the real button is out of sight
     if ('IntersectionObserver' in W) {
       var seen = true, top = true, up = function () { $('coBar').classList.toggle('on', !seen && !top && !busy); };

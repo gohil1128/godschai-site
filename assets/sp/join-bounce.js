@@ -10,7 +10,8 @@ D.querySelectorAll(".jb").forEach(jb=>{const k=jb.querySelector(".jkey"),f=jb.qu
  const oops=t=>{if(!er)return;er.textContent=t||"";er.hidden=!t};
  const set=s=>{clearTimeout(dt);jb.classList.toggle("open",s!=="closed");jb.classList.toggle("joined",s==="joined");if(s!=="joined")jb.classList.remove("done");else dt=setTimeout(()=>jb.classList.add("done"),T*.92);head(s==="joined"?HJ:h0);k.setAttribute("aria-expanded",String(s!=="closed"));
   i.tabIndex=s==="open"?0:-1;c.tabIndex=s==="joined"?0:-1;k.setAttribute("aria-label",s==="open"?"Get "+pct+"% off":s==="joined"?"Your code is "+code+", "+pct+"% off your first order":"Join the Chai Club");if(sr)sr.textContent=s==="joined"?"You're in. Your code is "+code+", for "+pct+"% off your first order.":""};
- k.addEventListener("click",()=>{if(jb.classList.contains("joined")||busy)return;if(!jb.classList.contains("open")){set("open");setTimeout(()=>i.focus({preventScroll:true}),T*.45);return}f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}))});
+ let openedAt=0;
+ k.addEventListener("click",()=>{if(jb.classList.contains("joined")||busy)return;if(!jb.classList.contains("open")){openedAt=Date.now();set("open");setTimeout(()=>i.focus({preventScroll:true}),T*.45);return}if(Date.now()-openedAt<700&&!i.value.trim())return;f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}))});
  // a bad or empty email stops here; a good one goes on to the live sign-up (assets/js/site.js)
  f.addEventListener("submit",e=>{oops("");if(busy){e.preventDefault();e.stopPropagation();return}if(!i.value.trim()||!i.checkValidity()){e.preventDefault();e.stopPropagation();i.setCustomValidity(i.value.trim()?"":"Add your email to join.");i.reportValidity();i.setCustomValidity("");i.focus()}});
  f.addEventListener("gc:signup",e=>{
@@ -18,7 +19,7 @@ D.querySelectorAll(".jb").forEach(jb=>{const k=jb.querySelector(".jkey"),f=jb.qu
   busy=false;k.removeAttribute("aria-busy");
   if(e.detail==="done"){set("joined");i.blur();setTimeout(()=>{f.reset();c.focus({preventScroll:true})},T)}
   else if(e.detail==="error"){oops("That didn't go through. Check your email and try again.");i.focus()}});
- f.addEventListener("keydown",e=>{if(e.key==="Escape"&&jb.classList.contains("open")&&!jb.classList.contains("joined")&&!busy){set("closed");oops("");k.focus()}});
+ f.addEventListener("keydown",e=>{if(e.key==="Escape"&&jb.classList.contains("open")&&!jb.classList.contains("joined")&&!busy){e.stopPropagation();set("closed");oops("");k.focus()}});
  const TK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.5 12.5 4 4 9-9"/></svg>';
  c.addEventListener("click",()=>{const ok=()=>{c.innerHTML=TK+"Copied";if(sr)sr.textContent="Copied "+code+".";setTimeout(()=>c.textContent="Copy",1600)};try{navigator.clipboard.writeText(code).then(ok,()=>{c.textContent=code})}catch(x){c.textContent=code}});
  set("closed")})})();

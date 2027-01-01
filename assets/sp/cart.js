@@ -25,6 +25,22 @@
     del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
   function $$(s, r) { return [].slice.call((r || D).querySelectorAll(s)); }
+  // A tap that changes what sits under the finger (an add, a remove, the cart opening) holds the
+  // next half second of taps, unless they land on the same control again. Stops a quick second tap
+  // from hitting whatever just slid into place: the other blend's Add, a row's name link, the
+  // drawer's backdrop, the added note's Check out. Shared with club-pop.js (window.GCTap).
+  var TAP = W.GCTap || (W.GCTap = (function () {
+    var until = 0, keep = null;
+    var stop = function (e) {
+      if (Date.now() >= until) return;
+      if (e.type === 'click' && e.detail === 0) return; // Enter or Space on a key: not a tap
+      if (keep && e.target && keep.contains && keep.contains(e.target)) return;
+      e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    };
+    D.addEventListener('click', stop, true);
+    D.addEventListener('mousedown', stop, true);
+    return { hold: function (el, ms) { until = Date.now() + (ms || 450); keep = el || null; } };
+  })());
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(n) { return '$' + n.toFixed(2); }
   var B = data.blends, NAME = function (k) { return data.items[k].name; };
@@ -98,7 +114,11 @@
   }
 
   // ---- the thank-you page: report the order just paid for, once, and empty the cart ----
-  if (D.querySelector('[data-gc-clear-cart]')) {
+  var doneId = (function () { try { var q0 = new URLSearchParams(location.search); return q0.get('order') || q0.get('orderId') || q0.get('transactionId') || ''; } catch (e) { return ''; } })();
+  var clearedFor = ls.get('gc_cleared_order');
+  // (a reload of the page, or coming Back to it, must not empty a cart filled since)
+  if (D.querySelector('[data-gc-clear-cart]') && !(doneId && clearedFor === doneId)) {
+    if (doneId) ls.set('gc_cleared_order', doneId);
     if (count() > 0) {
       var t0 = totals(), qs = new URLSearchParams(location.search);
       var id = qs.get('order') || qs.get('orderId') || qs.get('transactionId') || ('gc-' + Date.now());
@@ -120,7 +140,11 @@
   }
   function addKeys(keys, howMany) {
     var added = {};
-    keys.forEach(function (k) { if (state.q.hasOwnProperty(k)) { state.q[k] = Math.min(data.max, state.q[k] + howMany); added[k] = howMany; } });
+    keys.forEach(function (k) {
+      if (!state.q.hasOwnProperty(k)) return;
+      var v = Math.min(data.max, state.q[k] + howMany);
+      if (v > state.q[k]) { added[k] = v - state.q[k]; state.q[k] = v; }
+    });
     lastRm = null;
     var it = gaItems(added);
     track('add_to_cart', { currency: 'CAD', value: +(it.reduce(function (s, i) { return s + i.quantity; }, 0) * data.price).toFixed(2), items: it });
@@ -165,7 +189,7 @@
     '<div class="gk-how" role="radiogroup" aria-label="Delivery">' +
     ' <button type="button" role="radio" data-how="saskatoon"><b>Saskatoon delivery</b><small>Free</small></button>' +
     ' <button type="button" role="radio" data-how="canada"><b>Ship in Canada</b><small data-cal></small></button></div>' +
-    '<p class="gk-fine gk-sn" data-shipnote></p>' +
+    '<p class="gk-fine gk-sn" data-shipnote></p>' + (data.away || '') +
     '<details class="gk-note" data-noted><summary>Add a delivery note</summary><label><span class="gc-vh">Delivery note (optional)</span>' +
     '<input type="text" data-note maxlength="' + NOTE_MAX + '" autocomplete="off" enterkeyhint="done" placeholder="Buzzer code, leave at the door…"></label></details>';
   var partC =
@@ -188,11 +212,12 @@
     var rowHTML = function (k) {
       var nm = esc(NAME(k));
       return '<li class="gk-it" data-k="' + k + '"><div class="gk-in">' + thumb(k) +
-        '<div class="gk-tx"><h3><a href="' + data.items[k].url + '">' + nm + '</a></h3><p>125 g pouch · about 25 cups</p><p class="gk-each" data-each></p></div>' +
+        '<div class="gk-tx"><h3><a href="' + (data.items[k].page || data.items[k].url) + '">' + nm + '</a></h3><p>125 g pouch · about 25 cups</p><p class="gk-each" data-each></p></div>' +
         '<div class="gk-qty" role="group" aria-label="How many ' + nm + '"><button type="button" data-q="-1" aria-label="One less ' + nm + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output data-o></output><button type="button" data-q="1" aria-label="One more ' + nm + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div>' +
         '<b class="gk-lt" data-l></b></div><span class="gk-del" aria-hidden="true">Delete</span></li>';
     };
     var make = function (h) { var t = D.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+    if (W.GCAway) W.GCAway.fill(root);
     var note = q('[data-note]');
     if (note) {
       note.value = state.n || '';
@@ -202,6 +227,7 @@
     }
     var update = function () {
       var keys = B.filter(function (k) { return state.q[k] > 0; }), n = count(), t = totals();
+      if (note && D.activeElement !== note && note.value !== (state.n || '')) { note.value = state.n || ''; if (note.value) q('[data-noted]').open = true; }
       var each = promoOn() ? (saleCents() / 100) : data.price;
       if (list) {
         [].slice.call(list.children).forEach(function (li) {
@@ -300,13 +326,31 @@
     root.addEventListener('click', function (e) {
       var t = e.target.closest('button'); if (!t || !root.contains(t)) return;
       var li = t.closest('li[data-k]'), k = li && li.dataset.k;
-      if (t.dataset.q && k) setQty(k, state.q[k] + (+t.dataset.q));
-      else if (t.dataset.add) {
-        addKeys(t.dataset.add.split(','), 1);
-        var nb = root.querySelector('li[data-k="' + t.dataset.add + '"] [data-q="1"]'); if (nb) nb.focus({ preventScroll: true });
-      } else if (t.hasAttribute('data-undo-btn')) { if (lastRm) { state.q[lastRm.k] = lastRm.q; lastRm = null; save(); } }
-      else if (t.dataset.how) { state.z = t.dataset.how; save(); }
-      else if (t.hasAttribute('data-cx')) { ls.del('gc_code'); ls.del('gc_welcome'); save(); var i = q('[data-ci]'); if (i) i.focus(); }
+      if (t.dataset.q && k) {
+        var to = state.q[k] + (+t.dataset.q);
+        // removing a row moves the rows below (and the Undo bar) under the finger
+        if (to <= 0) TAP.hold(null, 500);
+        setQty(k, to);
+      } else if (t.dataset.add) {
+        var ks = t.dataset.add.split(',');
+        // the shelf or the add-another card gives way to the list: hold the second tap
+        TAP.hold(null, 500);
+        addKeys(ks, 1);
+        var nb = root.querySelector('li[data-k="' + ks[0] + '"] [data-q="1"]'); if (nb) nb.focus({ preventScroll: true });
+      } else if (t.hasAttribute('data-undo-btn')) {
+        if (lastRm) {
+          var rk = lastRm.k;
+          if (!state.q[rk]) state.q[rk] = lastRm.q;
+          lastRm = null; TAP.hold(null, 400); save();
+          var back = root.querySelector('li[data-k="' + rk + '"] [data-q="1"]'); if (back) back.focus({ preventScroll: true });
+        }
+      }
+      else if (t.dataset.how) {
+        // choosing Saskatoon adds the PST row above and moves the buttons down a little
+        if (state.z !== t.dataset.how) TAP.hold(t, 450);
+        state.z = t.dataset.how; save();
+      }
+      else if (t.hasAttribute('data-cx')) { ls.del('gc_code'); ls.del('gc_welcome'); var cm = q('[data-cmsg]'); if (cm) cm.textContent = ''; save(); var i = q('[data-ci]'); if (i) i.focus(); }
       else if (t.hasAttribute('data-co')) checkout(t, root);
     });
     // swipe an item left to delete it (Undo brings it back). The minus button at 1 also removes it.
@@ -351,7 +395,10 @@
     views.push(update); update();
     return update;
   }
-  function render() { paintPrices(); badge(); views.forEach(function (v) { v(); }); pill(); }
+  function render() {
+    if (lastRm && state.q[lastRm.k] > 0) lastRm = null;
+    paintPrices(); badge(); views.forEach(function (v) { v(); }); pill();
+  }
   // a cart with its buttons is on screen (the drawer opened, or the cart page): express.js wakes up
   function shown() { try { D.dispatchEvent(new CustomEvent('gc:cart-shown')); } catch (e) {} }
 
@@ -461,6 +508,7 @@
     if (D.getElementById('gkPage')) { var h = D.querySelector('#gkPage h1'); if (h) { h.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); h.focus({ preventScroll: true }); } return; }
     if (!dw) buildDrawer();
     if (opened) return;
+    TAP.hold(null, 450);
     opened = true; back = D.activeElement; dw.hidden = false; H.classList.add('gk-lock');
     var cb = D.getElementById('cartBtn'); if (cb) cb.setAttribute('aria-expanded', 'true');
     hideToast(); render(); shown();
@@ -479,7 +527,7 @@
   // ---- the note after each add ----------------------------------------------
   var toast = null, tt = 0;
   function hideToast() { if (toast) toast.classList.remove('on'); pill(); }
-  function showToast(keys) {
+  function showToast(keys, max) {
     if (!toast) {
       toast = D.createElement('div'); toast.className = 'gk-toast'; toast.setAttribute('role', 'status');
       toast.innerHTML = '<div class="gk-tt"></div><button class="btn gk-tb" type="button">Check out</button>';
@@ -488,7 +536,7 @@
     }
     var n = count(), t = totals(), k = keys[0];
     var what = keys.length > 1 ? 'Both blends' : esc(NAME(k));
-    toast.querySelector('.gk-tt').innerHTML = thumb(k) + '<span><b>' + what + '</b> added<small>' + n + ' pouch' + (n === 1 ? '' : 'es') + ' · ' + money(t.sub - t.saving - t.code) + '</small></span>';
+    toast.querySelector('.gk-tt').innerHTML = thumb(k) + '<span>' + (max ? '<b>' + data.max + ' of each</b> is the most one order holds' : '<b>' + what + '</b> added') + '<small>' + n + ' pouch' + (n === 1 ? '' : 'es') + ' · ' + money(t.sub - t.saving - t.code) + '</small></span>';
     clearTimeout(tt); void toast.offsetWidth; toast.classList.add('on'); pill();
     tt = setTimeout(hideToast, 4200);
   }
@@ -525,7 +573,6 @@
       var bar = page.querySelector('.gkp-bar'), main = Bx && Bx.querySelector('[data-co]'), mainSeen = true;
       var barUp = function () { if (bar) bar.classList.toggle('on', count() > 0 && !mainSeen); };
       if (main && 'IntersectionObserver' in W) new IntersectionObserver(function (es) { mainSeen = es[0].isIntersecting; barUp(); }, { rootMargin: '0px 0px -40px 0px' }).observe(main);
-      if (bar) bar.addEventListener('click', function (e) { if (e.target.closest('[data-co]') && main) checkout(main, page); });
       mount(page, { after: barUp });
       if (cb) { cb.setAttribute('aria-current', 'page'); cb.addEventListener('click', openDrawer); }
       setTimeout(shown, 0);
@@ -546,14 +593,28 @@
       var howMany = pick ? parseInt(pick.textContent, 10) || 1 : 1;
       var keys = el.getAttribute('data-gc-add').split(',').filter(function (k) { return state.q.hasOwnProperty(k); });
       if (!keys.length) return;
-      addKeys(keys, howMany); pop();
-      if (!el.classList.contains('done')) {
-        var was = el.innerHTML; el.classList.add('done'); el.textContent = 'Added ✓';
-        setTimeout(function () { el.innerHTML = was; el.classList.remove('done'); paintPrices(); }, 1400);
+      var added = addKeys(keys, howMany);
+      // the added note (and its Check out) slides in where the phone Add bar was: hold other taps
+      TAP.hold(el, 500);
+      var got = Object.keys(added);
+      if (!got.length) {
+        // already at the most one order can hold
+        flash(el, 'Max ' + data.max + ' each');
+        if (!page) showToast(keys, 'max');
+        return;
       }
+      pop();
+      flash(el, 'Added ✓');
       if (page) return;
-      showToast(keys);
+      showToast(got);
     });
+    // the button's own label comes back after a moment; a label changed meanwhile (the brew guide's
+    // blend picker sets data-was) is the one that comes back
+    function flash(el, text) {
+      if (!el.classList.contains('done')) el.dataset.was = el.innerHTML;
+      clearTimeout(el._gcT); el.classList.add('done'); el.textContent = text;
+      el._gcT = setTimeout(function () { el.innerHTML = el.dataset.was; delete el.dataset.was; el.classList.remove('done'); paintPrices(); }, 1400);
+    }
     D.addEventListener('gc:welcome', render);
     $$('[data-gc-add],[data-gc-cart-open]').forEach(function (b) { b.hidden = false; });
     render();
@@ -567,11 +628,12 @@
     $$('[data-co]').forEach(function (b) { delete b.dataset.busy; b.textContent = 'Check out'; });
     try { var s = JSON.parse(ls.get(KEY) || 'null'); if (s && s.q) { state = s; if (typeof state.n !== 'string') state.n = ''; } } catch (x) {}
     render();
+    try { D.dispatchEvent(new CustomEvent('gc:cart')); } catch (y) {}
   });
   // another tab changed the cart
   W.addEventListener('storage', function (e) {
     if (e.key !== KEY) return;
-    try { var s = JSON.parse(e.newValue || 'null'); if (s && s.q) { if (typeof s.n !== 'string') s.n = ''; state = s; render(); } } catch (x) {}
+    try { var s = JSON.parse(e.newValue || 'null'); if (s && s.q) { if (typeof s.n !== 'string') s.n = ''; state = s; render(); try { D.dispatchEvent(new CustomEvent('gc:cart')); } catch (y) {} } } catch (x) {}
   });
 
   // ---- for the on-site payment page (assets/js/pay.js), when it's switched on ----

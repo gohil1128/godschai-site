@@ -1,0 +1,3 @@
+{%- comment -%} The away note (_data/shop.yml: away). Hidden until assets/sp/site.js finds today inside the dates. {%- endcomment -%}
+{%- assign aw = site.data.shop.away -%}
+{%- if aw and aw.text %}<p class="gc-away" data-gc-away data-from="{{ aw.show_from }}" data-until="{{ aw.until }}" role="note" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>{{ aw.text | escape }}</span></p>{% endif -%}

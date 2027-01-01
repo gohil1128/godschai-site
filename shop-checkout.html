@@ -59,6 +59,7 @@ head_extra: '<link rel="stylesheet" href="/assets/sp/checkout.css">'
      <button type="button" role="radio" data-how="ca"><b>Ship in Canada</b><small id="coCa"></small></button>
     </div>
     <p class="co-note" id="coShipNote"></p>
+    {% include away-note.html %}
     <div class="grp">
     <label class="fld h nm" data-f="first"><span>First name</span><input name="first" autocomplete="given-name" required><em class="err">Add a first name.</em></label>
     <label class="fld h nm" data-f="last"><span>Last name</span><input name="last" autocomplete="family-name" required><em class="err">Add a last name.</em></label>

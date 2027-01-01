@@ -34,6 +34,16 @@ pair_price: 32.99
 #   percent: 25
 #   until: "2026-11-30T23:59:59-06:00"
 
+# Away note (Jan 2027, Harsh): while we're away, people can still order, and
+# a short note says when it will arrive. It shows from show_from until the end
+# of until (Saskatoon time) in the cart, at checkout, on the premix pages and
+# on the home shop, then hides by itself. Delete the block, or change the dates
+# and text, for the next break.
+away:
+  show_from: "2027-01-01T00:00:00-06:00"
+  until: "2027-01-15T23:59:59-06:00"
+  text: "Heads up: we're away from Jan 6 to 13. You can still order, and orders placed from Jan 6 will be delivered or shipped after Jan 15."
+
 # Most pouches of one blend in a single order. Each extra step means more
 # checkout links below, so raise it with care.
 max_each: 3
