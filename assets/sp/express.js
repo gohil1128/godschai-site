@@ -41,6 +41,16 @@
   var status = 'idle', payments = null, req = null, busy = false, waitT = 0, refreshT = 0;
   var has = { ap: null, gp: null }, chosen = 'saskatoon', zonesNow = ['saskatoon', 'canada'], quotes = {};
 
+  // the delivery picked in the cart: the wallet sheet opens on it (Saskatoon when none is picked yet)
+  function cartZone() { var z = C.state().z; return ZONE[z] ? z : 'saskatoon'; }
+  // the sheet's figures for the cart's delivery, sent before it opens
+  function syncSheet() {
+    var t = quotes[key(chosen)];
+    if (!req || !t) return false;
+    var u = sheet(t, chosen); u.shippingOptions = options(zonesNow);
+    try { req.update(u); } catch (e) {}
+    return true;
+  }
   function count() { var s = C.state(), n = 0; for (var k in s.q) n += s.q[k]; return n; }
   function cents(c) { return (c / 100).toFixed(2); }
   function money(c) { return '$' + cents(c); }
@@ -130,6 +140,7 @@
   function payWith(method, name) {
     if (busy || status !== 'ready' || !count()) return;
     hint(''); busy = true;
+    if (chosen !== cartZone()) { chosen = cartZone(); zonesNow = ['saskatoon', 'canada']; syncSheet(); }
     var cart = C.state(), tokenizing;
     // Apple Pay: tokenize() has to run right inside the tap, before anything else waits
     try { tokenizing = method.tokenize(); } catch (e) { busy = false; return; }
@@ -239,7 +250,7 @@
         if (!cfg || !cfg.ready || !cfg.applicationId) throw new Error('not ready');
         return loadSDK().then(function (Sq) { return Sq.payments(cfg.applicationId, cfg.locationId); });
       })
-      .then(function (p) { payments = p; chosen = 'saskatoon'; zonesNow = ['saskatoon', 'canada']; return quote(chosen); })
+      .then(function (p) { payments = p; chosen = cartZone(); zonesNow = ['saskatoon', 'canada']; return quote(chosen); })
       .then(function (q) {
         var opt = sheet(q, chosen);
         opt.countryCode = 'CA'; opt.currencyCode = 'CAD';
@@ -272,6 +283,8 @@
   D.addEventListener('gc:cart', function () {
     quotes = {};
     if (busy) return;
+    // a new delivery picked in the cart: the sheet follows it
+    chosen = cartZone(); zonesNow = ['saskatoon', 'canada'];
     hint('');
     if (status === 'idle' && C.isOpen && C.isOpen()) start(); else refresh();
   });
