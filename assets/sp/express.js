@@ -39,7 +39,7 @@
   var MISSING = { email: 'email', first: 'name', last: 'name', line1: 'street address', city: 'city', province: 'province', postal: 'postal code', phone: 'phone number' };
 
   var status = 'idle', payments = null, req = null, busy = false, waitT = 0, refreshT = 0;
-  var has = { ap: null, gp: null }, chosen = 'saskatoon', quotes = {};
+  var has = { ap: null, gp: null }, chosen = 'saskatoon', zonesNow = ['saskatoon', 'canada'], quotes = {};
 
   function count() { var s = C.state(), n = 0; for (var k in s.q) n += s.q[k]; return n; }
   function cents(c) { return (c / 100).toFixed(2); }
@@ -84,8 +84,11 @@
     var n = count(), free = data.free[zone] || 0;
     return free && n >= free ? 0 : Math.round((data.fees[zone] || 0) * 100);
   }
+  // the choices the sheet offers, the one that's ticked first: the wallet keeps whatever is ticked,
+  // and the total we hand back must be for that same choice
+  function ordered(zones) { return zones.indexOf(chosen) > 0 ? [chosen].concat(zones.filter(function (z) { return z !== chosen; })) : zones.slice(); }
   function options(zones) {
-    return zones.map(function (z) {
+    return ordered(zones).map(function (z) {
       var c = shipCents(z);
       return { id: z, label: ZONE[z] + (z === 'canada' ? ' (tracked)' : ''), amount: cents(c) };
     });
@@ -106,8 +109,11 @@
     if (c && c.countryCode && c.countryCode !== 'CA') {
       return { error: 'We deliver in Canada only.', shippingErrors: { country: 'We deliver in Canada only.' } };
     }
-    var zones = zonesFor(c && c.postalCode);
-    chosen = zones[0];
+    // Google Pay sends the address again whenever the sheet changes. Keep the delivery the buyer
+    // ticked (it used to snap back to Saskatoon, so the sheet showed Saskatoon's total beside
+    // "Shipping in Canada"); pick the first one only if the ticked one isn't offered here.
+    var zones = zonesNow = zonesFor(c && c.postalCode);
+    if (zones.indexOf(chosen) < 0) chosen = zones[0];
     return quote(chosen).then(function (t) { var u = sheet(t, chosen); u.shippingOptions = options(zones); return u; }, function () { return { error: OOPS }; });
   }
   function onOption(o) {
@@ -205,7 +211,7 @@
     if (status !== 'ready' || !req || !count()) { paint(); return; }
     refreshT = setTimeout(function () {
       quote(chosen).then(function (t) {
-        var u = sheet(t, chosen); u.shippingOptions = options(chosen === 'saskatoon' ? ['saskatoon', 'canada'] : ['canada', 'saskatoon']);
+        var u = sheet(t, chosen); u.shippingOptions = options(zonesNow);
         try { req.update(u); } catch (e) {}
       }).catch(function () {});
     }, 300);
@@ -233,7 +239,7 @@
         if (!cfg || !cfg.ready || !cfg.applicationId) throw new Error('not ready');
         return loadSDK().then(function (Sq) { return Sq.payments(cfg.applicationId, cfg.locationId); });
       })
-      .then(function (p) { payments = p; chosen = 'saskatoon'; return quote(chosen); })
+      .then(function (p) { payments = p; chosen = 'saskatoon'; zonesNow = ['saskatoon', 'canada']; return quote(chosen); })
       .then(function (q) {
         var opt = sheet(q, chosen);
         opt.countryCode = 'CA'; opt.currencyCode = 'CAD';
